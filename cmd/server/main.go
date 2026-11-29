@@ -172,6 +172,7 @@ func main() {
 
 	// Start daily Key Electrical supplier sync if enabled via KEY_ELECTRIC_SYNC_ENABLED=true
 	catalogsync.StartDailyScheduler(context.Background())
+	catalogsync.StartImageURLBackfill(context.Background())
 
 	// 2. Initialize HTML Templates
 	if err := templates.InitTemplates(); err != nil {

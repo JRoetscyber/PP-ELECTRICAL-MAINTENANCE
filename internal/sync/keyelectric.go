@@ -213,13 +213,55 @@ func TriggerAsyncSync() bool {
 	go func() {
 		ctx, cancel := context.WithTimeout(context.Background(), 12*time.Hour)
 		defer cancel()
-		if err := runSyncInternal(ctx); err != nil {
+		if err := runSyncInternal(ctx, true); err != nil {
 			log.Printf("Key Electrical manual sync error: %v", err)
 			setSyncError(err)
 		}
 		setSyncRunning(false)
 	}()
 	return true
+}
+
+// StartImageURLBackfill fills in missing supplier image URLs shortly after startup by running a
+// catalog-only sync (no image downloads, ~122 API requests at the normal rate limit).
+// This lets the shop show supplier images immediately after a deploy.
+func StartImageURLBackfill(ctx context.Context) {
+	go func() {
+		t := time.NewTimer(20 * time.Second)
+		defer t.Stop()
+		select {
+		case <-ctx.Done():
+			return
+		case <-t.C:
+		}
+
+		var missing int
+		if err := database.DB.QueryRow(
+			"SELECT COUNT(*) FROM products WHERE source = 'keyelectric' AND (image_url IS NULL OR image_url = '')",
+		).Scan(&missing); err != nil {
+			return
+		}
+
+		var total int
+		_ = database.DB.QueryRow("SELECT COUNT(*) FROM products WHERE source = 'keyelectric'").Scan(&total)
+		// Run when there are no synced products yet with URLs, or any existing ones are missing a URL
+		if missing == 0 && total > 0 {
+			return
+		}
+		if !strings.EqualFold(strings.TrimSpace(os.Getenv("KEY_ELECTRIC_SYNC_ENABLED")), "true") && total == 0 {
+			return
+		}
+
+		if !setSyncRunning(true) {
+			return
+		}
+		defer setSyncRunning(false)
+		log.Printf("Key Electrical image URL backfill starting (%d products missing image URLs)", missing)
+		if err := runSyncInternal(ctx, false); err != nil {
+			log.Printf("Key Electrical image URL backfill error: %v", err)
+			setSyncError(err)
+		}
+	}()
 }
 
 // RunKeyElectricSync runs a full rate-limited sync synchronously.
@@ -229,14 +271,14 @@ func RunKeyElectricSync(ctx context.Context) error {
 	}
 	defer setSyncRunning(false)
 
-	err := runSyncInternal(ctx)
+	err := runSyncInternal(ctx, true)
 	if err != nil {
 		setSyncError(err)
 	}
 	return err
 }
 
-func runSyncInternal(ctx context.Context) error {
+func runSyncInternal(ctx context.Context, withImages bool) error {
 	baseURL := strings.TrimRight(strings.TrimSpace(os.Getenv("KEY_ELECTRIC_BASE_URL")), "/")
 	if baseURL == "" {
 		baseURL = defaultBaseURL
@@ -414,6 +456,9 @@ func runSyncInternal(ctx context.Context) error {
 	}
 
 	// Phase 2: download images into the persistent uploads volume (skips files already on disk)
+	if !withImages {
+		pendingImages = nil
+	}
 	for i, pi := range pendingImages {
 		if ctx.Err() != nil {
 			return ctx.Err()
