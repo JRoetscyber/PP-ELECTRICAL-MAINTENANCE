@@ -23,16 +23,17 @@ import (
 
 // BaseData holds common template variables
 type BaseData struct {
-	Title        string
-	ActiveNav    string
-	Business     config.BusinessInfo
-	CMS          map[string]database.SiteContent
-	CartCount    int
-	User         *database.User
-	IsAdmin      bool
-	FlashMessage string
-	FlashError   string
-	Data         interface{}
+	Title            string
+	ActiveNav        string
+	Business         config.BusinessInfo
+	CMS              map[string]database.SiteContent
+	TurnstileSiteKey string
+	CartCount        int
+	User             *database.User
+	IsAdmin          bool
+	FlashMessage     string
+	FlashError       string
+	Data             interface{}
 }
 
 func Render(w http.ResponseWriter, r *http.Request, tmplName string, data interface{}, activeNav string, title string) {
@@ -40,14 +41,15 @@ func Render(w http.ResponseWriter, r *http.Request, tmplName string, data interf
 	user := GetUserFromSession(r)
 
 	baseData := BaseData{
-		Title:     title,
-		ActiveNav: activeNav,
-		Business:  config.Business,
-		CMS:       GetSiteContentsMap(),
-		CartCount: CartItemCount(cart),
-		User:      user,
-		IsAdmin:   user != nil,
-		Data:      data,
+		Title:            title,
+		ActiveNav:        activeNav,
+		Business:         config.Business,
+		CMS:              GetSiteContentsMap(),
+		TurnstileSiteKey: GetTurnstileSiteKey(),
+		CartCount:        CartItemCount(cart),
+		User:             user,
+		IsAdmin:          user != nil,
+		Data:             data,
 	}
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")

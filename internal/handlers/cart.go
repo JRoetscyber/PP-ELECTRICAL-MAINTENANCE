@@ -10,14 +10,15 @@ import (
 )
 
 type CartViewData struct {
-	Items       []database.CartItem
-	CartCount   int
-	Total       float64
-	SubtotalZAR string
-	TotalZAR    string
-	Shipping    PUDOShippingEstimate
-	Business    config.BusinessInfo
-	OrderSaved  *database.Order
+	Items            []database.CartItem
+	CartCount        int
+	Total            float64
+	SubtotalZAR      string
+	TotalZAR         string
+	Shipping         PUDOShippingEstimate
+	TurnstileSiteKey string
+	Business         config.BusinessInfo
+	OrderSaved       *database.Order
 }
 
 func HandleAddToCart(w http.ResponseWriter, r *http.Request) {
@@ -83,13 +84,14 @@ func HandleViewCart(w http.ResponseWriter, r *http.Request) {
 	est := CalculatePUDOShipping(cart, "pudo_locker_to_door", "Gauteng", "")
 
 	data := CartViewData{
-		Items:       cart,
-		CartCount:   CartItemCount(cart),
-		Total:       est.GrandTotal,
-		SubtotalZAR: est.SubtotalZAR,
-		TotalZAR:    est.GrandTotalZAR,
-		Shipping:    est,
-		Business:    config.Business,
+		Items:            cart,
+		CartCount:        CartItemCount(cart),
+		Total:            est.GrandTotal,
+		SubtotalZAR:      est.SubtotalZAR,
+		TotalZAR:         est.GrandTotalZAR,
+		Shipping:         est,
+		TurnstileSiteKey: GetTurnstileSiteKey(),
+		Business:         config.Business,
 	}
 
 	Render(w, r, "cart.html", data, "cart", "Your Cart & EFT Order — PP Electrical")
@@ -127,13 +129,14 @@ func HandleUpdateCartQty(w http.ResponseWriter, r *http.Request) {
 
 	est := CalculatePUDOShipping(newCart, r.FormValue("shipping_method"), r.FormValue("province"), r.FormValue("pudo_locker"))
 	data := CartViewData{
-		Items:       newCart,
-		CartCount:   CartItemCount(newCart),
-		Total:       est.GrandTotal,
-		SubtotalZAR: est.SubtotalZAR,
-		TotalZAR:    est.GrandTotalZAR,
-		Shipping:    est,
-		Business:    config.Business,
+		Items:            newCart,
+		CartCount:        CartItemCount(newCart),
+		Total:            est.GrandTotal,
+		SubtotalZAR:      est.SubtotalZAR,
+		TotalZAR:         est.GrandTotalZAR,
+		Shipping:         est,
+		TurnstileSiteKey: GetTurnstileSiteKey(),
+		Business:         config.Business,
 	}
 
 	RenderPartial(w, "cart_table.html", data)
@@ -159,13 +162,14 @@ func HandleRemoveFromCart(w http.ResponseWriter, r *http.Request) {
 
 	est := CalculatePUDOShipping(newCart, r.FormValue("shipping_method"), r.FormValue("province"), r.FormValue("pudo_locker"))
 	data := CartViewData{
-		Items:       newCart,
-		CartCount:   CartItemCount(newCart),
-		Total:       est.GrandTotal,
-		SubtotalZAR: est.SubtotalZAR,
-		TotalZAR:    est.GrandTotalZAR,
-		Shipping:    est,
-		Business:    config.Business,
+		Items:            newCart,
+		CartCount:        CartItemCount(newCart),
+		Total:            est.GrandTotal,
+		SubtotalZAR:      est.SubtotalZAR,
+		TotalZAR:         est.GrandTotalZAR,
+		Shipping:         est,
+		TurnstileSiteKey: GetTurnstileSiteKey(),
+		Business:         config.Business,
 	}
 
 	RenderPartial(w, "cart_table.html", data)
@@ -174,6 +178,11 @@ func HandleRemoveFromCart(w http.ResponseWriter, r *http.Request) {
 func HandleCheckoutEFT(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	if !VerifyTurnstile(r) {
+		http.Error(w, "Please complete the human verification check and try again.", http.StatusBadRequest)
 		return
 	}
 

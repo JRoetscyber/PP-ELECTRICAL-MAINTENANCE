@@ -117,6 +117,11 @@ func HandleSaveQuote(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if !VerifyTurnstile(r) {
+		http.Error(w, "Please complete the human verification check and try again.", http.StatusBadRequest)
+		return
+	}
+
 	customer := r.FormValue("customer")
 	email := r.FormValue("email")
 	phone := r.FormValue("phone")

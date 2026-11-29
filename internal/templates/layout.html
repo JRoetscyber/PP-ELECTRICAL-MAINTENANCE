@@ -33,6 +33,9 @@
   }
   </script>
   <script src="/static/js/htmx.min.js"></script>
+  {{if .TurnstileSiteKey}}
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer onload="if(window.renderTurnstiles)window.renderTurnstiles()"></script>
+  {{end}}
 </head>
 <body hx-boost="true">
 
@@ -269,7 +272,23 @@
     }
   }
 
-  // Update mobile cart badges when HTMX swaps cartCount
+  function renderTurnstiles() {
+    if (typeof turnstile === 'undefined') return;
+    document.querySelectorAll('.cf-turnstile-slot').forEach(function(el) {
+      if (el.dataset.rendered) return;
+      var sitekey = el.dataset.sitekey;
+      if (!sitekey) return;
+      el.dataset.rendered = '1';
+      turnstile.render(el, {
+        sitekey: sitekey,
+        theme: el.dataset.theme || 'dark'
+      });
+    });
+  }
+  window.renderTurnstiles = renderTurnstiles;
+  document.addEventListener('DOMContentLoaded', renderTurnstiles);
+
+  // Update mobile cart badges when HTMX swaps cartCount & re-render Turnstile widgets
   document.body.addEventListener('htmx:afterSwap', function(evt) {
     const countEl = document.getElementById('cartCount');
     if (countEl) {
@@ -279,6 +298,7 @@
       if (mTop) mTop.textContent = val;
       if (mBottom) mBottom.textContent = val;
     }
+    renderTurnstiles();
   });
 </script>
 

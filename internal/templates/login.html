@@ -19,6 +19,10 @@
         <label>Password</label>
         <input type="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
 
+        {{if .TurnstileSiteKey}}
+        <div class="cf-turnstile-slot" data-sitekey="{{.TurnstileSiteKey}}" data-theme="dark" style="margin:14px 0;"></div>
+        {{end}}
+
         <button type="submit" class="btn orange" style="width:100%;margin-top:20px;padding:12px;font-size:15px;">
           <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Sign In to Store Manager
         </button>

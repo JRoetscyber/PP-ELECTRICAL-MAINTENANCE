@@ -232,6 +232,13 @@ func HandleLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if !VerifyTurnstile(r) {
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		w.WriteHeader(http.StatusBadRequest)
+		_, _ = w.Write([]byte(`<div class="notice" style="background:#3a1717;border-color:#713131;color:#ff9b9b;margin-bottom:14px;">Please complete the human verification check and try again.</div>`))
+		return
+	}
+
 	email := r.FormValue("email")
 	password := r.FormValue("password")
 

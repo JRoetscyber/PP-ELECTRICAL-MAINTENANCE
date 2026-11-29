@@ -63,6 +63,10 @@
       <label>Job Description / Notes</label>
       <textarea name="notes" placeholder="Please describe the work required or issues you are experiencing..."></textarea>
 
+      {{if .TurnstileSiteKey}}
+      <div class="cf-turnstile-slot" data-sitekey="{{.TurnstileSiteKey}}" data-theme="dark" style="margin:14px 0;"></div>
+      {{end}}
+
       <div style="margin-top:20px;">
         <button type="submit" class="btn orange" style="width:100%;padding:14px;font-size:15px;">
           <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Confirm Booking Request

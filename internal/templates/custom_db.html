@@ -72,6 +72,10 @@
         <small style="color:var(--muted);display:block;margin-top:4px;">Supported: PDF, PNG, JPG, DWG, DXF (max 20MB)</small>
 
         <div style="margin-top:20px;">
+          {{if .TurnstileSiteKey}}
+          <div class="cf-turnstile-slot" data-sitekey="{{.TurnstileSiteKey}}" data-theme="dark" style="margin:14px 0;"></div>
+          {{end}}
+
           <button type="submit" class="btn orange" style="width:100%;padding:14px;font-size:15px;">
             <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Submit Custom DB Request
           </button>
