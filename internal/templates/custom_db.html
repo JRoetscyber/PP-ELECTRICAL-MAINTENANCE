@@ -1,0 +1,83 @@
+{{define "content"}}
+<div class="wrap">
+  <div class="title">
+    <div>
+      <h1>Custom DB & Electrical Board Request</h1>
+      <p>Tell PP Electrical & Maintenance what you need. For specialist and large projects, submit drawings and specifications for a formal quotation.</p>
+    </div>
+  </div>
+
+  <div class="notice">
+    <b><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Engineered for Custom Work:</b> 4-way, 12-way, 100-way, 1000-way or a completely custom board. Single-phase, three-phase, AC, DC, automation and specialist industrial applications can all be submitted for review.
+  </div>
+
+  <div id="dbResult"></div>
+
+  <form hx-post="/custom-db" hx-encoding="multipart/form-data" hx-target="#dbResult" hx-swap="innerHTML">
+    <div class="grid">
+      <section class="panel form">
+        <h2>1. Project & Customer Details</h2>
+        <label>Customer / Company Name *</label>
+        <input type="text" name="customer" required placeholder="Your name or company name">
+
+        <label>Contact Phone (WhatsApp / Calls) *</label>
+        <input type="tel" name="phone" required placeholder="082 123 4567">
+
+        <label>Email Address *</label>
+        <input type="email" name="email" required placeholder="customer@example.com">
+
+        <label>Application Type</label>
+        <select name="application">
+          <option>Residential</option>
+          <option>Commercial</option>
+          <option>Industrial</option>
+          <option>Automation / Control</option>
+          <option>Server Room / Data Centre</option>
+          <option>Solar / Renewable</option>
+          <option>Other / Specialist</option>
+        </select>
+
+        <label>Electrical Supply</label>
+        <select name="supply">
+          <option>Single Phase (230V)</option>
+          <option>Three Phase (400V)</option>
+          <option>DC Supply</option>
+          <option>Combined AC / DC</option>
+          <option>Other / Specialist</option>
+        </select>
+
+        <label>Board Size / Way Count *</label>
+        <input type="text" name="board_size" required placeholder="e.g. 4-way, 48-way, 100-way, 1000-way, or custom dimensions">
+
+        <label>Board Type</label>
+        <input type="text" name="board_type" placeholder="e.g. Distribution Board, MCC, Control Panel, Sub-DB, DC Combiner">
+      </section>
+
+      <section class="panel form">
+        <h2>2. Technical Specifications</h2>
+        <label>Circuits / Loads Required</label>
+        <textarea name="circuits" placeholder="e.g. Lights, Plugs, Geysers, Motors, Pumps, HVAC, VSD feeds, Server equipment..."></textarea>
+
+        <label>Protection / Switching Requirements</label>
+        <textarea name="protection" placeholder="Main switch size (e.g. 63A / 100A / 250A), Earth Leakage, Surge Protection (SPD Type 1/2), Isolators, Contactors..."></textarea>
+
+        <label>Automation & Controls</label>
+        <textarea name="automation" placeholder="PLC model, HMI screen, Control Relays, VSDs, Interlocks, 24VDC power supply, Modbus/Ethernet..."></textarea>
+
+        <label>Special Requirements & Enclosure Specs</label>
+        <textarea name="special" placeholder="Surface or flush mount, IP rating (e.g. IP65 outdoor), Powder-coated orange/grey, Metering, Engraved labels, SANS standards..."></textarea>
+
+        <label>Upload Single Line Diagrams / Drawings / Photos</label>
+        <input type="file" name="file" accept=".pdf,.png,.jpg,.jpeg,.dwg,.dxf" style="background:#080c11;padding:8px;">
+        <small style="color:var(--muted);display:block;margin-top:4px;">Supported: PDF, PNG, JPG, DWG, DXF (max 20MB)</small>
+
+        <div style="margin-top:20px;">
+          <button type="submit" class="btn orange" style="width:100%;padding:14px;font-size:15px;">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Submit Custom DB Request
+          </button>
+        </div>
+      </section>
+    </div>
+  </form>
+</div>
+{{end}}

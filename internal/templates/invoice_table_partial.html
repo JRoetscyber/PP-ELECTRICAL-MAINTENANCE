@@ -1,0 +1,66 @@
+<div style="overflow-x:auto;">
+  <table>
+    <thead>
+      <tr>
+        <th>Invoice #</th>
+        <th>Customer</th>
+        <th>Amount</th>
+        <th>Due Date</th>
+        <th>Status</th>
+        <th style="text-align:right;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .Invoices}}
+      <tr>
+        <td>
+          <b>{{.Number}}</b>
+          {{if .QuoteNumber}}<div class="meta">From {{.QuoteNumber}}</div>{{end}}
+        </td>
+        <td>
+          <b>{{.Customer}}</b>
+          <div class="meta">{{.Phone}} • {{.Email}}</div>
+        </td>
+        <td>
+          <b style="color:var(--orange);">{{.FormattedTotal}}</b>
+        </td>
+        <td>
+          {{if .DueDate}}
+            <span {{if .IsOverdue}}style="color:var(--red);font-weight:bold;"{{end}}>{{.DueDate}}</span>
+          {{else}}
+            <span style="color:var(--muted);">Not set</span>
+          {{end}}
+        </td>
+        <td>
+          {{if eq .Status "Paid"}}
+            <span class="tag green">Paid <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+            {{if .PaymentReference}}<div class="meta">Ref: {{.PaymentReference}}</div>{{end}}
+          {{else if .IsOverdue}}
+            <span class="tag red">Overdue</span>
+          {{else}}
+            <span class="tag orange">Unpaid</span>
+          {{end}}
+        </td>
+        <td style="text-align:right;white-space:nowrap;">
+          <button type="button" class="btn sm blue"
+            hx-get="/invoices/preview?id={{.ID}}"
+            hx-target="#modalContainer">View / Print</button>
+
+          {{if ne .Status "Paid"}}
+            <button type="button" class="btn sm dark"
+              onclick="promptDueDate({{.ID}})">Due Date</button>
+            <button type="button" class="btn sm orange"
+              onclick="promptPayment({{.ID}}, '{{.Number}}')">Record Payment</button>
+          {{end}}
+        </td>
+      </tr>
+      {{else}}
+      <tr>
+        <td colspan="6" style="text-align:center;color:var(--muted);padding:30px;">
+          No invoices recorded yet. Accept a quotation to generate an invoice.
+        </td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>

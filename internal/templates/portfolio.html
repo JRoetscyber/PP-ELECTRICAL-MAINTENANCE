@@ -1,0 +1,115 @@
+{{define "content"}}
+<div class="portfolioPage">
+
+  <!-- PAGE HERO -->
+  <section class="pageHero">
+    <div class="heroAtmosphere">
+      <div class="heroGlow glowAmber" style="left:8%;top:-100px;"></div>
+      <div class="heroGlow glowBlue" style="right:8%;top:-80px;"></div>
+    </div>
+    <div class="wrap pageHeroContent">
+      <div class="heroBadge">
+        <span class="badgePulse"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+        <span>VERIFIED CASE STUDIES &amp; CLIENT INSTALLATIONS</span>
+      </div>
+      <h1 class="pageHeroTitle">Completed Electrical &amp; Solar Projects</h1>
+      <p class="pageHeroSubtitle">
+        From custom 48-way commercial distribution boards and 10kW off-grid solar systems to factory PLC automation lines, inspect our code-compliant engineering work across South Africa.
+      </p>
+
+      <!-- Trust Metrics -->
+      <div class="shopTrustStrip">
+        <div class="shopTrustItem">
+          <span class="tIcon"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>
+          <div>
+            <b>1,250+ Projects</b>
+            <small>Completed across Gauteng</small>
+          </div>
+        </div>
+        <div class="shopTrustItem">
+          <span class="tIcon"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+          <div>
+            <b>100% SANS COC Pass</b>
+            <small>Rigorous safety sign-off</small>
+          </div>
+        </div>
+        <div class="shopTrustItem">
+          <span class="tIcon"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
+          <div>
+            <b>Custom DB Builders</b>
+            <small>Din-rail &amp; busbar design</small>
+          </div>
+        </div>
+        <div class="shopTrustItem">
+          <span class="tIcon"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="18" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><line x1="6" y1="11" x2="6" y2="13"/><line x1="10" y1="11" x2="10" y2="13"/></svg></span>
+          <div>
+            <b>Solar &amp; Storage</b>
+            <small>Tier 1 inverters &amp; lithium</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap portfolioContainer">
+
+    <!-- Category Filter Bar -->
+    <div class="portfolioFilterBar">
+      <div class="categoryPillBar">
+        <button type="button" 
+                class="catPill {{if eq .Data.SelectedCat ""}}active{{end}}"
+                hx-get="/portfolio?partial=true"
+                hx-target="#portfolioList"
+                onclick="setActivePortfolioPill('', this)">
+          All Case Studies ({{len .Data.Items}})
+        </button>
+        {{range .Data.Categories}}
+          <button type="button" 
+                  class="catPill {{if eq . $.Data.SelectedCat}}active{{end}}"
+                  hx-get="/portfolio?cat={{.}}&partial=true"
+                  hx-target="#portfolioList"
+                  onclick="setActivePortfolioPill('{{.}}', this)">
+            {{.}}
+          </button>
+        {{end}}
+      </div>
+    </div>
+
+    <!-- Portfolio Grid -->
+    <div id="portfolioList" class="portfolioGridFigma">
+      {{template "portfolio_cards.html" .Data.Items}}
+    </div>
+
+    <!-- Lead Funnel Conversion Banner -->
+    <div class="portfolioFunnelBanner">
+      <div class="pfbContent">
+        <div class="sectionTag">START YOUR PROJECT</div>
+        <h2>Need a Similar Electrical or Solar Installation?</h2>
+        <p>
+          Our licensed master installation electricians provide rapid on-site assessments, custom distribution board design, and fully itemized quotations with 15% VAT and Capitec banking options.
+        </p>
+        <div class="pfbActions">
+          <a href="/quotes" class="btnHero ctaPrimary">
+            <span><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Launch Instant Quote Builder</span>
+          </a>
+          <a href="/custom-db" class="btnHero ctaSecondary">
+            <span><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> Custom DB Configurator</span>
+          </a>
+          <a href="/bookings" class="btnHero ctaOutline">
+            <span><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Book Site Inspection</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function setActivePortfolioPill(cat, btn) {
+  document.querySelectorAll('.portfolioFilterBar .catPill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+{{end}}

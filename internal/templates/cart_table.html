@@ -1,0 +1,191 @@
+<span id="cartCount" hx-swap-oob="true">{{.CartCount}}</span>
+{{if .Items}}
+<div class="panel">
+  <div style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th style="text-align:center;">Price</th>
+          <th style="text-align:center;">Quantity</th>
+          <th style="text-align:right;">Subtotal</th>
+          <th style="text-align:right;">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .Items}}
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-size:24px;">{{.Symbol}}</span>
+              <div>
+                <b>{{.Name}}</b>
+              </div>
+            </div>
+          </td>
+          <td style="text-align:center;">{{.FormattedPrice}}</td>
+          <td style="text-align:center;">
+            <div style="display:inline-flex;align-items:center;gap:6px;">
+              <button type="button" class="btn sm dark" 
+                hx-post="/cart/update"
+                hx-vals='{"id": {{.ProductID}}, "delta": -1}'
+                hx-include="[name='shipping_method']:checked, #pudoProvince, #pudoLockerInput"
+                hx-target="#cartContainer">-</button>
+              <span style="padding:0 8px;font-weight:bold;">{{.Qty}}</span>
+              <button type="button" class="btn sm dark" 
+                hx-post="/cart/update"
+                hx-vals='{"id": {{.ProductID}}, "delta": 1}'
+                hx-include="[name='shipping_method']:checked, #pudoProvince, #pudoLockerInput"
+                hx-target="#cartContainer">+</button>
+            </div>
+          </td>
+          <td style="text-align:right;font-weight:bold;">{{.FormattedLineTotal}}</td>
+          <td style="text-align:right;">
+            <button type="button" class="btn sm danger"
+              hx-post="/cart/remove"
+              hx-vals='{"id": {{.ProductID}}}'
+              hx-include="[name='shipping_method']:checked, #pudoProvince, #pudoLockerInput"
+              hx-target="#cartContainer">Remove</button>
+          </td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="total" style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:16px;">
+    <span style="font-size:16px;color:var(--muted);font-weight:normal;">Equipment Subtotal (incl. VAT where applicable):</span>
+    <span style="color:var(--orange);">{{.SubtotalZAR}}</span>
+  </div>
+</div>
+
+<div class="panel form" style="margin-top:20px;">
+  <h2>EFT Order &amp; PUDO Smart Shipping</h2>
+  <p style="color:var(--muted);margin-bottom:18px;">
+    Select your preferred South African delivery option (PUDO Locker-to-Door, PUDO Locker-to-Locker, or Workshop Collection) and complete your order for instant Capitec EFT banking details.
+  </p>
+
+  <form hx-post="/cart/checkout" hx-target="#cartContainer">
+    <!-- PUDO Smart Shipping Calculator -->
+    <div class="pudoCalcBox">
+      <div class="pudoCalcHeader">
+        <div>
+          <div class="sectionTag" style="margin-bottom:4px;">PUDO SMART SHIPPING CALCULATOR</div>
+          <h3 style="margin:0;font-size:17px;color:white;">The Courier Guy / PUDO Locker-to-Door</h3>
+        </div>
+      </div>
+
+      <div class="pudoMethodGrid">
+        <label class="pudoMethodCard">
+          <input type="radio" name="shipping_method" value="pudo_locker_to_door" {{if eq .Shipping.Method "pudo_locker_to_door"}}checked{{end}}
+            hx-post="/cart/shipping"
+            hx-target="#pudoShippingSummary"
+            hx-include="#pudoProvince, #pudoLockerInput"
+            onchange="toggleLockerField(false)">
+          <div>
+            <strong>PUDO Locker-to-Door</strong>
+            <small>Delivered straight to your home, site, or office address</small>
+          </div>
+        </label>
+
+        <label class="pudoMethodCard">
+          <input type="radio" name="shipping_method" value="pudo_locker_to_locker" {{if eq .Shipping.Method "pudo_locker_to_locker"}}checked{{end}}
+            hx-post="/cart/shipping"
+            hx-target="#pudoShippingSummary"
+            hx-include="#pudoProvince, #pudoLockerInput"
+            onchange="toggleLockerField(true)">
+          <div>
+            <strong>PUDO Locker-to-Locker</strong>
+            <small>Collect 24/7 from your nearest PUDO smart locker</small>
+          </div>
+        </label>
+
+        <label class="pudoMethodCard">
+          <input type="radio" name="shipping_method" value="collection" {{if eq .Shipping.Method "collection"}}checked{{end}}
+            hx-post="/cart/shipping"
+            hx-target="#pudoShippingSummary"
+            hx-include="#pudoProvince, #pudoLockerInput"
+            onchange="toggleLockerField(false)">
+          <div>
+            <strong>Workshop Collection (FREE)</strong>
+            <small>Pick up directly from our Nigel workshop, Gauteng</small>
+          </div>
+        </label>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:15px;margin-top:12px;">
+        <div>
+          <label>Destination Province *</label>
+          <select id="pudoProvince" name="province"
+            hx-post="/cart/shipping"
+            hx-target="#pudoShippingSummary"
+            hx-include="[name='shipping_method']:checked, #pudoLockerInput">
+            <option value="Gauteng" {{if eq .Shipping.Province "Gauteng"}}selected{{end}}>Gauteng (1–2 business days)</option>
+            <option value="Western Cape" {{if eq .Shipping.Province "Western Cape"}}selected{{end}}>Western Cape (2–4 business days)</option>
+            <option value="KwaZulu-Natal" {{if eq .Shipping.Province "KwaZulu-Natal"}}selected{{end}}>KwaZulu-Natal (2–4 business days)</option>
+            <option value="Mpumalanga" {{if eq .Shipping.Province "Mpumalanga"}}selected{{end}}>Mpumalanga (2–3 business days)</option>
+            <option value="Limpopo" {{if eq .Shipping.Province "Limpopo"}}selected{{end}}>Limpopo (2–3 business days)</option>
+            <option value="North West" {{if eq .Shipping.Province "North West"}}selected{{end}}>North West (2–3 business days)</option>
+            <option value="Free State" {{if eq .Shipping.Province "Free State"}}selected{{end}}>Free State (2–3 business days)</option>
+            <option value="Eastern Cape" {{if eq .Shipping.Province "Eastern Cape"}}selected{{end}}>Eastern Cape (2–4 business days)</option>
+            <option value="Northern Cape" {{if eq .Shipping.Province "Northern Cape"}}selected{{end}}>Northern Cape (3–4 business days)</option>
+          </select>
+        </div>
+        <div id="pudoLockerWrap" style="display:{{if eq .Shipping.Method "pudo_locker_to_locker"}}block{{else}}none{{end}};">
+          <label>Preferred PUDO Locker Name / Mall</label>
+          <input type="text" id="pudoLockerInput" name="pudo_locker" value="{{.Shipping.LockerName}}" placeholder="e.g. Nigel Mall, Centurion Mall, Sandton City">
+        </div>
+      </div>
+
+      <div id="pudoShippingSummary" style="margin-top:14px;">
+        {{template "cart_shipping_summary.html" .Shipping}}
+      </div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:15px;margin-top:16px;">
+      <div>
+        <label>Full Name / Company Name *</label>
+        <input type="text" name="name" required placeholder="e.g. John Smith or ABC Engineering">
+      </div>
+      <div>
+        <label>Contact Phone (WhatsApp / Calls) *</label>
+        <input type="tel" name="phone" required placeholder="082 123 4567">
+      </div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:15px;">
+      <div>
+        <label>Email Address *</label>
+        <input type="email" name="email" required placeholder="you@example.com">
+      </div>
+      <div>
+        <label>Job / Site / Delivery Address *</label>
+        <input type="text" name="address" required placeholder="Physical delivery or collection address">
+      </div>
+    </div>
+
+    <label>Special Instructions / Notes</label>
+    <textarea name="notes" placeholder="Optional delivery instructions, gate code, or order notes..."></textarea>
+
+    <div style="margin-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <a href="/shop" class="btn dark"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Continue Shopping</a>
+      <button type="submit" class="btn orange" style="padding:12px 24px;font-size:15px;">
+        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Place EFT Order (<span id="checkoutBtnTotal">{{.TotalZAR}}</span>)
+      </button>
+    </div>
+  </form>
+</div>
+<script>
+function toggleLockerField(show) {
+  const wrap = document.getElementById('pudoLockerWrap');
+  if (wrap) wrap.style.display = show ? 'block' : 'none';
+}
+</script>
+{{else}}
+<div class="panel" style="text-align:center;padding:50px 20px;">
+  <div style="margin-bottom:14px;color:var(--muted);"><svg class="icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+  <h2>Your cart is currently empty</h2>
+  <p style="color:var(--muted);max-width:400px;margin:10px auto 24px;">Browse our electrical, solar, distribution boards, and automation products to add items to your cart.</p>
+  <a href="/shop" class="btn orange">Browse Products</a>
+</div>
+{{end}}

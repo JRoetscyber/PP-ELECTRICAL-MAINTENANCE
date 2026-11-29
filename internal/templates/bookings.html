@@ -1,0 +1,74 @@
+{{define "content"}}
+<div class="wrap">
+  <div class="title">
+    <div>
+      <h1>Bookings & Appointments</h1>
+      <p>Schedule site visits, solar assessments, electrical inspections, DB consultations, or maintenance call-outs.</p>
+    </div>
+  </div>
+
+  <div id="bookingResult"></div>
+
+  <section class="panel form" style="max-width:760px;margin:auto;">
+    <h2>Schedule a Site Visit or Inspection</h2>
+    <form hx-post="/bookings" hx-target="#bookingResult" hx-swap="innerHTML" hx-on::after-request="if(event.detail.successful) this.reset()">
+      
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:15px;">
+        <div>
+          <label>Full Name / Company *</label>
+          <input type="text" name="customer" required placeholder="Customer or company">
+        </div>
+        <div>
+          <label>Contact Phone (WhatsApp / Calls) *</label>
+          <input type="tel" name="phone" required placeholder="082 123 4567">
+        </div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:15px;">
+        <div>
+          <label>Email Address *</label>
+          <input type="email" name="email" required placeholder="customer@example.com">
+        </div>
+        <div>
+          <label>Service Required *</label>
+          <select name="service">
+            <option>Solar Assessment & Design</option>
+            <option>Electrical Compliance Inspection (COC)</option>
+            <option>Fault Finding & Urgent Repair</option>
+            <option>Electrical Installation</option>
+            <option>Lighting & LED Retrofits</option>
+            <option>Custom DB Consultation</option>
+            <option>Industrial / Automation Site Visit</option>
+            <option>Routine Maintenance</option>
+            <option>On-Site Meeting</option>
+            <option>Other / Custom</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:15px;">
+        <div>
+          <label>Preferred Date *</label>
+          <input type="date" name="preferred_date" required>
+        </div>
+        <div>
+          <label>Preferred Time *</label>
+          <input type="time" name="preferred_time" required>
+        </div>
+      </div>
+
+      <label>Site Address *</label>
+      <textarea name="address" required placeholder="Where should the technician visit? Full physical address..."></textarea>
+
+      <label>Job Description / Notes</label>
+      <textarea name="notes" placeholder="Please describe the work required or issues you are experiencing..."></textarea>
+
+      <div style="margin-top:20px;">
+        <button type="submit" class="btn orange" style="width:100%;padding:14px;font-size:15px;">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Confirm Booking Request
+        </button>
+      </div>
+    </form>
+  </section>
+</div>
+{{end}}

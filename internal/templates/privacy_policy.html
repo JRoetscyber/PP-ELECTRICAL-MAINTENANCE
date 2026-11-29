@@ -1,0 +1,73 @@
+{{define "content"}}
+<div class="aboutPage">
+  <section class="pageHero">
+    <div class="heroAtmosphere">
+      <div class="heroGlow glowBlue" style="left:10%;top:-100px;"></div>
+      <div class="heroGlow glowAmber" style="right:10%;top:-100px;"></div>
+    </div>
+    <div class="wrap pageHeroContent">
+      <div class="heroBadge">
+        <span class="badgePulse"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+        <span>SOUTH AFRICA • POPIA ACT 4 OF 2013 COMPLIANCE</span>
+      </div>
+      <h1 class="pageHeroTitle">Privacy Policy &amp; POPIA Notice</h1>
+      <p class="pageHeroSubtitle">
+        How {{.Business.Name}} collects, processes, stores, and protects your personal information in accordance with the Protection of Personal Information Act (POPIA), Act 4 of 2013.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding: 40px 0 60px;">
+    <div class="panel" style="max-width: 920px; margin: 0 auto; line-height: 1.75; color: var(--muted-light);">
+      <h2>1. Responsible Party &amp; Information Officer</h2>
+      <p>
+        <strong>{{.Business.Name}}</strong><br>
+        Address: {{.Business.Address}}<br>
+        Phone: {{cmsVal .CMS "emergency_phone" .Business.Phone}}<br>
+        Email: <a href="mailto:{{cmsVal .CMS "contact_email" .Business.Email}}" style="color:var(--orange);">{{cmsVal .CMS "contact_email" .Business.Email}}</a>
+      </p>
+
+      <h2>2. Personal Information We Collect</h2>
+      <p>We only collect personal information that you voluntarily provide when using our website or requesting electrical services, including:</p>
+      <ul>
+        <li><strong>Contact Details:</strong> Full name, company name, phone/WhatsApp number, and email address.</li>
+        <li><strong>Site &amp; Delivery Information:</strong> Physical street address for electrical call-outs, site inspections, Certificate of Compliance (COC) issuance, or hardware courier delivery.</li>
+        <li><strong>Project &amp; Technical Files:</strong> Single-line diagrams (SLDs), distribution board specifications, and project notes uploaded via our Custom DB Configurator or Quote Builder.</li>
+        <li><strong>Transaction Records:</strong> Order references, quote/invoice records, and EFT payment confirmation statuses (we do not store credit card numbers on our servers).</li>
+      </ul>
+
+      <h2>3. Purpose &amp; Lawful Basis Under POPIA</h2>
+      <p>Your personal information is processed strictly for legitimate business and contractual purposes:</p>
+      <ul>
+        <li>Preparing itemized electrical quotations and 15% VAT invoices.</li>
+        <li>Scheduling on-site inspections, repairs, and 24/7 emergency call-outs.</li>
+        <li>Issuing and verifying statutory SANS 10142-1 Certificates of Compliance (COCs).</li>
+        <li>Fulfilling hardware orders placed through our online shop and verifying Capitec EFT payments.</li>
+      </ul>
+      <p><strong>We never sell, rent, or trade your personal information to third parties or marketing brokers.</strong></p>
+
+      <h2>4. Data Security &amp; Retention</h2>
+      <p>
+        All website traffic is encrypted in transit via HTTPS (TLS). Uploaded schematics and customer records are stored in access-controlled storage on our server and retained only for as long as necessary to fulfil service obligations, statutory SANS 10142-1 COC recordkeeping, and South African tax/accounting requirements.
+      </p>
+
+      <h2>5. Your Rights Under POPIA</h2>
+      <p>As a Data Subject under the Protection of Personal Information Act (POPIA), you have the right to:</p>
+      <ul>
+        <li>Request confirmation of what personal information we hold about you.</li>
+        <li>Request correction, updating, or deletion of inaccurate or outdated personal information.</li>
+        <li>Object to the processing of your personal information where applicable.</li>
+        <li>Lodge a complaint with the Information Regulator of South Africa (<a href="https://inforegulator.org.za" target="_blank" rel="noopener" style="color:var(--blue);">inforegulator.org.za</a>).</li>
+      </ul>
+      <p>
+        To exercise any of these rights, email our Information Officer at <a href="mailto:{{cmsVal .CMS "contact_email" .Business.Email}}" style="color:var(--orange);">{{cmsVal .CMS "contact_email" .Business.Email}}</a> or call {{cmsVal .CMS "emergency_phone" .Business.Phone}}.
+      </p>
+
+      <div style="margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap;">
+        <a href="/cookie-policy" class="btn blue">View Cookie Policy</a>
+        <a href="/" class="btn dark">Return Home</a>
+      </div>
+    </div>
+  </section>
+</div>
+{{end}}

@@ -1,0 +1,170 @@
+{{define "content"}}
+<div class="portfolioDetailPage">
+
+  <div class="wrap" style="padding-top:24px;">
+
+    <!-- Breadcrumb Navigation -->
+    <nav class="breadcrumbFigma">
+      <a href="/portfolio">Engineering Portfolio</a>
+      <span class="bSep">/</span>
+      <a href="/portfolio?cat={{.Data.Item.Category}}">{{.Data.Item.Category}}</a>
+      <span class="bSep">/</span>
+      <span class="bCurrent">{{.Data.Item.Title}}</span>
+    </nav>
+
+    <!-- Case Study Header Banner -->
+    <div class="caseStudyHero">
+      <div class="caseStudyBadges">
+        <span class="tag orange">{{.Data.Item.Badge}}</span>
+        <span class="tag">{{.Data.Item.Category}}</span>
+        {{if .Data.Item.Location}}
+          <span class="locTag"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> {{.Data.Item.Location}}</span>
+        {{end}}
+      </div>
+      <h1 class="caseStudyTitle">{{.Data.Item.Title}}</h1>
+      <p class="caseStudyLead">{{.Data.Item.Description}}</p>
+    </div>
+
+    {{if .Data.Item.ImageURL}}
+    <div style="margin-bottom:24px;border-radius:14px;overflow:hidden;border:1px solid var(--line);">
+      <img src="{{.Data.Item.ImageURL}}" alt="{{.Data.Item.Title}}" style="width:100%;max-height:440px;object-fit:cover;display:block;">
+    </div>
+    {{end}}
+
+    <!-- Main Content & Sticky Lead Grid -->
+    <div class="caseStudyLayout">
+      
+      <!-- Left Column: Engineering Details -->
+      <div class="caseStudyMain">
+        
+        <!-- Challenge vs Solution Grid -->
+        <div class="challengeSolutionGrid">
+          <div class="csCard challengeCard">
+            <div class="csCardHeader">
+              <span class="csIcon redGlow"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+              <h3>The Engineering Challenge</h3>
+            </div>
+            <p>{{.Data.Item.Challenge}}</p>
+          </div>
+
+          <div class="csCard solutionCard">
+            <div class="csCardHeader">
+              <span class="csIcon greenGlow"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <h3>The Solution &amp; Implementation</h3>
+            </div>
+            <p>{{.Data.Item.Solution}}</p>
+          </div>
+        </div>
+
+        <!-- Specifications Breakdown Panel -->
+        <div class="specsBreakdownPanel">
+          <div class="panelHeader">
+            <span class="phIcon"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
+            <div>
+              <h3>Bill of Materials &amp; Technical Specifications</h3>
+              <p>Hardware, protection switchgear, and safety standards deployed.</p>
+            </div>
+          </div>
+          <div class="specsContentBlock">
+            <p>{{.Data.Item.Specs}}</p>
+          </div>
+        </div>
+
+        <!-- SANS Compliance & Standards Strip -->
+        <div class="complianceStrip">
+          <div class="cStripItem">
+            <span class="cCheck"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <div>
+              <b>SANS 10142-1 Certified</b>
+              <small>Full insulation, loop impedance, and polarity testing passed.</small>
+            </div>
+          </div>
+          <div class="cStripItem">
+            <span class="cCheck"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <div>
+              <b>Official COC Issued</b>
+              <small>Legally compliant Certificate of Compliance logged.</small>
+            </div>
+          </div>
+          <div class="cStripItem">
+            <span class="cCheck"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <div>
+              <b>DoL Registered Electricians</b>
+              <small>Installation overseen by accredited master wireman.</small>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Sticky Lead Capture Funnel Card -->
+      <div class="caseStudySidebar">
+        <div class="stickyLeadCardFigma">
+          <div class="slcHeader">
+            <span class="slcIcon"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+            <div>
+              <h3>Need a Similar Setup?</h3>
+              <p>Get a formal proposal or on-site assessment.</p>
+            </div>
+          </div>
+
+          <p class="slcDesc">
+            PP Electrical provides end-to-end electrical design, custom DB fabrication, solar backup installations, and COC certification across South Africa.
+          </p>
+
+          <div class="slcButtons">
+            <a href="/quotes?job_type={{.Data.Item.JobType}}&notes=Inquiry regarding completed project: {{.Data.Item.Title}}" 
+               class="btnHero ctaPrimary fullWidth">
+              <span><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Generate Quote for This Scope</span>
+            </a>
+
+            <a href="/custom-db?notes=Inspired by: {{.Data.Item.Title}}" 
+               class="btnHero ctaSecondary fullWidth">
+              <span><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> Custom DB Configurator</span>
+            </a>
+
+            <a href="/bookings?service={{.Data.Item.JobType}}&notes=Site assessment for work similar to: {{.Data.Item.Title}}" 
+               class="btnHero ctaOutline fullWidth">
+              <span><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Schedule On-Site Assessment</span>
+            </a>
+
+            <a href="https://wa.me/27826101136?text=Hi%20Pedrie,%20I'm%20interested%20in%20a%20project%20like%20'{{.Data.Item.Title}}'.%20Can%20we%20discuss?" 
+               target="_blank" class="btnWhatsapp fullWidth">
+              <span><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Chat with Pedrie on WhatsApp</span>
+            </a>
+          </div>
+
+          <div class="slcFooterTrust">
+            <div class="sftItem"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Capitec EFT Banking Enabled</div>
+            <div class="sftItem"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> 15% VAT Invoicing Included</div>
+            <div class="sftItem"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> 24/7 Emergency Support Available</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Related Projects -->
+    {{if .Data.Related}}
+      <section class="relatedProjectsSection">
+        <div class="sectionHeader flexHeader">
+          <div>
+            <div class="sectionTag">RELATED INSTALLATIONS</div>
+            <h2>More Completed Case Studies in {{.Data.Item.Category}}</h2>
+            <p>Similar electrical, backup, or automation setups engineered by PP Electrical.</p>
+          </div>
+          <div>
+            <a href="/portfolio?cat={{.Data.Item.Category}}" class="btn dark sm">View Full Category <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          </div>
+        </div>
+
+        <div class="portfolioGridFigma" style="margin-top:20px;">
+          {{template "portfolio_cards.html" .Data.Related}}
+        </div>
+      </section>
+    {{end}}
+
+  </div>
+
+</div>
+{{end}}

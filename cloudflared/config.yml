@@ -1,0 +1,12 @@
+# Example Cloudflare Tunnel (cloudflared) ingress configuration.
+# Replace <YOUR_TUNNEL_ID> with your actual Cloudflare Tunnel UUID.
+
+tunnel: <YOUR_TUNNEL_ID>
+credentials-file: /etc/cloudflared/<YOUR_TUNNEL_ID>.json
+
+ingress:
+  - hostname: ppelectrical.co.za
+    service: http://nginx:80
+  - hostname: www.ppelectrical.co.za
+    service: http://nginx:80
+  - service: http_status:404

@@ -1,0 +1,112 @@
+<div class="modal-overlay" onclick="if(event.target === this) closeModal()">
+  <div class="modal-box" style="background:white;color:#111;max-width:850px;padding:32px;">
+    
+    <!-- Printable Header -->
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #111;padding-bottom:18px;margin-bottom:20px;">
+      <div>
+        <div style="font-size:26px;font-weight:900;letter-spacing:-0.5px;">
+          <span style="color:#ff7417;">PP</span> ELECTRICAL & MAINTENANCE
+        </div>
+        <div style="font-size:12px;color:#555;margin-top:2px;">
+          {{.Business.Tagline}}
+        </div>
+        <div style="font-size:12px;color:#555;">
+          {{.Business.Address}} • {{.Business.Phone}} • {{.Business.Email}}
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:20px;font-weight:900;color:#111;">TAX INVOICE</div>
+        <div style="font-size:16px;font-weight:bold;color:#0878ff;">{{.Invoice.Number}}</div>
+        {{if .Invoice.QuoteNumber}}<div style="font-size:12px;color:#666;">Ref Quote: {{.Invoice.QuoteNumber}}</div>{{end}}
+        <div style="font-size:12px;color:#666;margin-top:2px;">Date: {{.Invoice.CreatedAt.Format "2006-01-02"}}</div>
+        {{if .Invoice.DueDate}}<div style="font-size:12px;color:#d9534f;">Due Date: <b>{{.Invoice.DueDate}}</b></div>{{end}}
+        <div style="font-size:12px;margin-top:4px;">
+          Status: 
+          <b style="{{if eq .Invoice.Status "Paid"}}color:#20c77a;{{else}}color:#ff7417;{{end}}">
+            {{.Invoice.Status}}
+          </b>
+        </div>
+      </div>
+    </div>
+
+    <!-- Client & Project Details -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;background:#f8f9fa;padding:14px;border-radius:6px;font-size:13px;">
+      <div>
+        <b style="color:#333;text-transform:uppercase;font-size:11px;">Billed To</b>
+        <div style="font-weight:bold;font-size:14px;margin-top:4px;">{{.Invoice.Customer}}</div>
+        <div>Email: {{.Invoice.Email}}</div>
+        <div>Phone: {{.Invoice.Phone}}</div>
+        {{if .Invoice.Address}}<div>Address: {{.Invoice.Address}}</div>{{end}}
+      </div>
+      <div>
+        <b style="color:#333;text-transform:uppercase;font-size:11px;">Job Information</b>
+        <div style="font-weight:bold;font-size:14px;margin-top:4px;">{{.Invoice.JobType}}</div>
+        {{if .Invoice.PaidDate}}
+          <div style="color:#20c77a;font-weight:bold;margin-top:4px;">Paid on: {{.Invoice.PaidDate}}</div>
+          {{if .Invoice.PaymentReference}}<div>Payment Ref: {{.Invoice.PaymentReference}}</div>{{end}}
+        {{end}}
+      </div>
+    </div>
+
+    <!-- Line Items Table -->
+    <table style="width:100%;border-collapse:collapse;margin-bottom:20px;font-size:13px;">
+      <thead>
+        <tr style="background:#e9ecef;border-bottom:2px solid #ccc;">
+          <th style="padding:10px 8px;text-align:left;color:#333;">Description</th>
+          <th style="padding:10px 8px;text-align:center;width:60px;color:#333;">Qty</th>
+          <th style="padding:10px 8px;text-align:right;width:120px;color:#333;">Unit Price</th>
+          <th style="padding:10px 8px;text-align:right;width:130px;color:#333;">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{range .Invoice.Items}}
+        <tr style="border-bottom:1px solid #ddd;">
+          <td style="padding:10px 8px;color:#111;">{{.Description}}</td>
+          <td style="padding:10px 8px;text-align:center;color:#111;">{{.Qty}}</td>
+          <td style="padding:10px 8px;text-align:right;color:#111;">{{.FormattedUnitPrice}}</td>
+          <td style="padding:10px 8px;text-align:right;font-weight:bold;color:#111;">{{.FormattedTotalPrice}}</td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+
+    <!-- Totals -->
+    <div style="margin-left:auto;width:300px;margin-bottom:24px;font-size:13px;">
+      <div style="display:flex;justify-content:space-between;padding:4px 0;">
+        <span style="color:#555;">Subtotal:</span>
+        <b>{{.Invoice.FormattedSubtotal}}</b>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:4px 0;">
+        <span style="color:#555;">VAT ({{.Invoice.VATRate}}%):</span>
+        <b>{{.Invoice.FormattedVAT}}</b>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-top:2px solid #111;margin-top:6px;font-size:18px;">
+        <span>Invoice Total:</span>
+        <b style="color:#ff7417;">{{.Invoice.FormattedTotal}}</b>
+      </div>
+    </div>
+
+    <!-- Capitec EFT Banking Details -->
+    <div style="background:#f4f6f8;border:1px solid #e1e4e8;border-radius:6px;padding:16px;margin-bottom:24px;font-size:12px;color:#333;">
+      <b style="font-size:13px;display:block;margin-bottom:6px;color:#111;">EFT Banking Details for Payment:</b>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;line-height:1.6;">
+        <div><b>Bank:</b> {{.Business.BankName}}</div>
+        <div><b>Account Holder:</b> {{.Business.AccountHolder}}</div>
+        <div><b>Account Type:</b> {{.Business.AccountType}}</div>
+        <div><b>Account Number:</b> {{.Business.AccountNumber}}</div>
+        <div><b>Branch Code:</b> {{.Business.BranchCode}}</div>
+        <div><b>SWIFT / BIC:</b> {{.Business.SwiftBic}}</div>
+      </div>
+      <div style="margin-top:8px;color:#555;">
+        Please use invoice number <b>{{.Invoice.Number}}</b> as payment reference and send proof of payment to <b>{{.Business.Email}}</b>.
+      </div>
+    </div>
+
+    <!-- Modal Controls -->
+    <div style="display:flex;justify-content:flex-end;gap:10px;" class="print-hide">
+      <button type="button" class="btn dark" onclick="closeModal()">Close</button>
+      <button type="button" class="btn orange" onclick="window.print()"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Print / Save as PDF</button>
+    </div>
+
+  </div>
+</div>

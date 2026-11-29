@@ -1,0 +1,15 @@
+.git
+.gitignore
+.dockerignore
+data/
+uploads/
+server
+server.exe
+*.db
+*.db-shm
+*.db-wal
+README.md
+cloudflared/
+nginx/
+docker-compose*.yml
+deploy-blue-green.sh

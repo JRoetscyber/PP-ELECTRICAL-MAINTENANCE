@@ -1,0 +1,255 @@
+{{define "content"}}
+<div class="wrap">
+  <div class="title">
+    <div>
+      <h1>Universal Quote Builder</h1>
+      <p>Instant quoting for solar, electrical installations, lighting, custom DBs, automation, and industrial maintenance.</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- Form Side -->
+    <section class="panel form" id="quoteFormCard">
+      <h2>Create New Quote</h2>
+      <form id="createQuoteForm" hx-post="/quotes/save" hx-target="#quoteTableContainer" hx-on::after-request="resetQuoteForm(event)">
+        
+        <label>Customer / Company Name *</label>
+        <input type="text" name="customer" id="qCustomer" required placeholder="Customer or company name">
+
+        <div class="row">
+          <div>
+            <label>Customer Email *</label>
+            <input type="email" name="email" id="qEmail" required placeholder="customer@example.com">
+          </div>
+          <div>
+            <label>Phone Number *</label>
+            <input type="tel" name="phone" id="qPhone" required placeholder="082 123 4567">
+          </div>
+        </div>
+
+        <label>Job / Site Address</label>
+        <textarea name="address" id="qAddress" placeholder="Physical location of the installation or assessment..."></textarea>
+
+        <label>Job Type</label>
+        <select name="job_type" id="qType">
+          <option {{if eq .Data.PrefillType "Solar Installation"}}selected{{end}}>Solar Installation</option>
+          <option {{if eq .Data.PrefillType "Electrical Installation"}}selected{{end}}>Electrical Installation</option>
+          <option {{if eq .Data.PrefillType "Lighting & Upgrades"}}selected{{end}}>Lighting & Upgrades</option>
+          <option {{if eq .Data.PrefillType "Custom Distribution Board"}}selected{{end}}>Custom Distribution Board</option>
+          <option {{if eq .Data.PrefillType "Industrial Electrical"}}selected{{end}}>Industrial Electrical</option>
+          <option {{if eq .Data.PrefillType "Automation / PLC / HMI"}}selected{{end}}>Automation / PLC / HMI</option>
+          <option {{if eq .Data.PrefillType "Server Room / Data Centre"}}selected{{end}}>Server Room / Data Centre</option>
+          <option {{if eq .Data.PrefillType "Maintenance & Fault Finding"}}selected{{end}}>Maintenance & Fault Finding</option>
+          <option {{if eq .Data.PrefillType "Electrical Compliance Inspection (COC)"}}selected{{end}}>Electrical Compliance Inspection (COC)</option>
+          <option {{if eq .Data.PrefillType "Equipment Supply"}}selected{{end}}>Equipment Supply</option>
+          <option {{if eq .Data.PrefillType "Other / Custom"}}selected{{end}}>Other / Custom</option>
+        </select>
+
+        <label>Technical / Scope Notes</label>
+        <textarea name="notes" id="qNotes" placeholder="Optional scope of work, technical requirements, exclusions, warranty...">{{.Data.PrefillNotes}}</textarea>
+
+        <div class="row">
+          <div>
+            <label>VAT Rate (%)</label>
+            <input type="number" step="0.1" name="vat_rate" id="qVat" value="15.0" oninput="recalcQuote()">
+          </div>
+        </div>
+
+        <!-- Hidden inputs container for line items -->
+        <div id="hiddenItemsInputs"></div>
+
+        <div style="margin-top:20px;" class="row">
+          <button type="submit" class="btn orange" style="padding:12px;"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Save &amp; Generate Quote</button>
+          <button type="button" class="btn dark" onclick="clearQuoteBuilder()">Clear Form</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Line Items Side -->
+    <section class="panel">
+      <h2>Line Items & Cost Breakdown</h2>
+      
+      <!-- New Item Input Row -->
+      <div class="form" style="background:#090d14;padding:16px;border-radius:8px;border:1px solid #28374a;">
+        <label style="margin-top:0;">Item Description</label>
+        <input type="text" id="tempDesc" placeholder="e.g. 5kW Hybrid Inverter, 12-Way DB, Labour & Testing">
+
+        <div class="row" style="margin-top:10px;">
+          <div>
+            <label style="margin-top:0;">Quantity</label>
+            <input type="number" id="tempQty" value="1" min="1">
+          </div>
+          <div>
+            <label style="margin-top:0;">Unit Price (ZAR)</label>
+            <input type="number" step="0.01" id="tempPrice" placeholder="0.00">
+          </div>
+        </div>
+
+        <button type="button" class="btn blue" style="margin-top:14px;width:100%;" onclick="addQuoteItem()">
+          + Add Line Item
+        </button>
+      </div>
+
+      <!-- Current Items Table -->
+      <div style="margin-top:20px;overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th style="text-align:center;">Qty</th>
+              <th style="text-align:right;">Unit (R)</th>
+              <th style="text-align:right;">Total (R)</th>
+              <th style="text-align:center;width:40px;"></th>
+            </tr>
+          </thead>
+          <tbody id="quoteItemsList">
+            <tr id="emptyLineRow">
+              <td colspan="5" style="color:var(--muted);text-align:center;padding:20px;">
+                No line items added yet. Enter items above.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Live Calculation Box -->
+      <div style="margin-top:20px;padding:16px;background:#090d14;border-radius:8px;border:1px solid #28374a;text-align:right;">
+        <div style="color:var(--muted);margin-bottom:4px;">
+          Subtotal: <b id="displaySubtotal" style="color:white;">R 0.00</b>
+        </div>
+        <div style="color:var(--muted);margin-bottom:8px;">
+          VAT (15%): <b id="displayVat" style="color:white;">R 0.00</b>
+        </div>
+        <div style="font-size:22px;border-top:1px solid #28374a;padding-top:10px;">
+          Quote Total: <b id="displayTotal" style="color:var(--orange);">R 0.00</b>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Saved Quotes Table -->
+  <section class="panel" style="margin-top:30px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h2 style="margin:0;">Saved Quotes Register</h2>
+      <span style="color:var(--muted);font-size:12px;">Quotes can be accepted and converted to Invoices in one click.</span>
+    </div>
+    <div id="quoteTableContainer">
+      {{template "quote_table_partial.html" .Data.Quotes}}
+    </div>
+  </section>
+</div>
+
+<script>
+let clientItems = [];
+
+function addQuoteItem() {
+  const descEl = document.getElementById('tempDesc');
+  const qtyEl = document.getElementById('tempQty');
+  const priceEl = document.getElementById('tempPrice');
+
+  const desc = descEl.value.trim();
+  const qty = parseInt(qtyEl.value) || 1;
+  const price = parseFloat(priceEl.value) || 0.0;
+
+  if (!desc) {
+    alert("Please enter a line item description.");
+    descEl.focus();
+    return;
+  }
+
+  clientItems.push({ desc, qty, price });
+  descEl.value = '';
+  qtyEl.value = '1';
+  priceEl.value = '';
+  descEl.focus();
+
+  renderClientItems();
+}
+
+function removeQuoteItem(index) {
+  clientItems.splice(index, 1);
+  renderClientItems();
+}
+
+function renderClientItems() {
+  const tbody = document.getElementById('quoteItemsList');
+  const hiddenInputs = document.getElementById('hiddenItemsInputs');
+  
+  if (clientItems.length === 0) {
+    tbody.innerHTML = `<tr id="emptyLineRow"><td colspan="5" style="color:var(--muted);text-align:center;padding:20px;">No line items added yet. Enter items above.</td></tr>`;
+    hiddenInputs.innerHTML = '';
+  } else {
+    let rowsHtml = '';
+    let inputsHtml = '';
+
+    clientItems.forEach((it, idx) => {
+      const lineTotal = it.qty * it.price;
+      rowsHtml += `<tr>
+        <td><b>${escapeHtml(it.desc)}</b></td>
+        <td style="text-align:center;">${it.qty}</td>
+        <td style="text-align:right;">R ${it.price.toFixed(2)}</td>
+        <td style="text-align:right;font-weight:bold;">R ${lineTotal.toFixed(2)}</td>
+        <td style="text-align:center;">
+          <button type="button" class="btn sm danger" onclick="removeQuoteItem(${idx})" aria-label="Remove item"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        </td>
+      </tr>`;
+
+      inputsHtml += `<input type="hidden" name="item_desc[]" value="${escapeHtml(it.desc)}">
+                     <input type="hidden" name="item_qty[]" value="${it.qty}">
+                     <input type="hidden" name="item_price[]" value="${it.price}">`;
+    });
+
+    tbody.innerHTML = rowsHtml;
+    hiddenInputs.innerHTML = inputsHtml;
+  }
+
+  recalcQuote();
+}
+
+function recalcQuote() {
+  let subtotal = 0;
+  clientItems.forEach(it => {
+    subtotal += (it.qty * it.price);
+  });
+
+  const vatRate = parseFloat(document.getElementById('qVat').value) || 15.0;
+  const vatAmount = (subtotal * vatRate) / 100.0;
+  const total = subtotal + vatAmount;
+
+  document.getElementById('displaySubtotal').textContent = 'R ' + subtotal.toLocaleString('en-ZA', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  document.getElementById('displayVat').textContent = 'R ' + vatAmount.toLocaleString('en-ZA', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  document.getElementById('displayTotal').textContent = 'R ' + total.toLocaleString('en-ZA', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+}
+
+function resetQuoteForm(event) {
+  if (event.detail.successful) {
+    clearQuoteBuilder();
+    alert("Quote successfully created and added to the register!");
+  }
+}
+
+function clearQuoteBuilder() {
+  document.getElementById('createQuoteForm').reset();
+  clientItems = [];
+  renderClientItems();
+}
+
+function escapeHtml(text) {
+  const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+  return text.replace(/[&<>"']/g, function(m) { return map[m]; });
+}
+
+// Check for prefilled item from product page or portfolio link
+{{if .Data.PrefillItem}}
+window.addEventListener('DOMContentLoaded', function() {
+  const prefillDesc = {{printf "%q" .Data.PrefillItem}};
+  const prefillPrice = parseFloat({{.Data.PrefillPrice}}) || 0.0;
+  const prefillQty = parseInt({{.Data.PrefillQty}}) || 1;
+  if (prefillDesc) {
+    clientItems.push({ desc: prefillDesc, qty: prefillQty, price: prefillPrice });
+    renderClientItems();
+  }
+});
+{{end}}
+</script>
+{{end}}

@@ -1,0 +1,262 @@
+{{define "content"}}
+<div class="adminShell">
+  <aside class="sidebar">
+    <div style="font-weight:900;color:var(--orange);padding:8px 10px 12px;letter-spacing:1px;">
+      STORE MANAGER
+    </div>
+    
+    <h4>Overview</h4>
+    <a href="/admin"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg> Dashboard</a>
+    
+    <h4>Sales &amp; Inventory</h4>
+    <a href="/admin"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Products &amp; Stock</a>
+    <a href="/admin/orders"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> EFT Orders</a>
+    <a href="/quotes"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg> Quotes Builder</a>
+    <a href="/invoices"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> Invoices &amp; Payments</a>
+    
+    <h4>Lead Funnel &amp; Content</h4>
+    <a href="/admin/portfolio"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg> Portfolio &amp; Leads</a>
+    <a href="/admin/cms" class="active accent"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Site Content &amp; CMS</a>
+    
+    <h4>Operations</h4>
+    <a href="/admin/bookings"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Bookings</a>
+    <a href="/admin/db-requests"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> Custom DB Requests</a>
+    <a href="/cocs"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> COCs &amp; Documents</a>
+    
+    <h4>Customer Facing</h4>
+    <a href="/portfolio"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg> View Live Portfolio</a>
+    <a href="/shop"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> View Live Shop</a>
+    
+    <h4>Account</h4>
+    <a href="/admin/logout" hx-boost="false" class="danger" style="color:var(--red);">Log Out</a>
+  </aside>
+
+  <div style="padding:24px 28px;">
+    <div class="title">
+      <div>
+        <h1>Content Management System (CMS)</h1>
+        <p>Update site-wide announcements, hero banner, About page content, and marketing messages in real time.</p>
+      </div>
+    </div>
+
+    <div id="cmsFeedback"></div>
+
+    <form enctype="multipart/form-data" hx-post="/admin/cms/save" hx-encoding="multipart/form-data" hx-target="#cmsFeedback" hx-swap="innerHTML">
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:24px;">
+        
+        <section class="panel form">
+          <h2>Header, Contact &amp; Footer</h2>
+          
+          <label>Header Announcement Bar</label>
+          <textarea name="announcement" style="min-height:60px;">{{cmsVal .Data.Contents "announcement" "Capitec EFT checkout enabled • Free quotes on Solar & Custom DBs across Gauteng!"}}</textarea>
+
+          <label>Business Area (Top Bar &amp; Footer)</label>
+          <input type="text" name="business_area" value="{{cmsVal .Data.Contents "business_area" "Nigel, Gauteng • South Africa"}}">
+
+          <label>Business Tagline &amp; Specialities</label>
+          <input type="text" name="tagline" value="{{cmsVal .Data.Contents "tagline" "Electrical • Automation • Solar • Industrial"}}">
+
+          <label>Emergency &amp; Fast Call-out Phone</label>
+          <input type="text" name="emergency_phone" value="{{cmsVal .Data.Contents "emergency_phone" "082 610 1136"}}">
+
+          <label>Contact Email</label>
+          <input type="email" name="contact_email" value="{{cmsVal .Data.Contents "contact_email" "pedrieelectrical@gmail.com"}}">
+
+          <label>Footer Hours</label>
+          <input type="text" name="footer_hours" value="{{cmsVal .Data.Contents "footer_hours" "Mon - Sat: 07:00 - 18:00 (24/7 Emergency Line)"}}">
+
+          <label>Footer Company Bio</label>
+          <textarea name="company_bio" style="min-height:65px;">{{cmsVal .Data.Contents "company_bio" "Professional electrical engineering, custom distribution board fabrication, and code-compliant residential & commercial installations. Fully certified under SANS 10142-1."}}</textarea>
+
+          <label>Footer Copyright Line</label>
+          <input type="text" name="footer_copyright" value="{{cmsVal .Data.Contents "footer_copyright" "© 2026 PP Electrical & Maintenance. All rights reserved. SANS 10142-1 Certified Electricians."}}">
+        </section>
+
+        <section class="panel form">
+          <h2>Hero Banner &amp; Lead Funnel</h2>
+
+          <label>Hero Top Badge</label>
+          <input type="text" name="hero_badge" value="{{cmsVal .Data.Contents "hero_badge" "LICENSED & CERTIFIED SANS 10142-1 ELECTRICAL SERVICES"}}">
+
+          <label>Homepage Hero Headline</label>
+          <input type="text" name="hero_headline" value="{{cmsVal .Data.Contents "hero_headline" "Powering Your Home & Business"}}">
+
+          <label>Homepage Hero Subtext</label>
+          <textarea name="hero_subtext" style="min-height:70px;">{{cmsVal .Data.Contents "hero_subtext" "Professional electrical engineering, custom distribution board design, industrial installations, and certified compliance you can trust. Licensed, bonded, and certified."}}</textarea>
+
+          <div class="row">
+            <div>
+              <label>Primary CTA Button</label>
+              <input type="text" name="hero_cta_primary" value="{{cmsVal .Data.Contents "hero_cta_primary" "Get Instant Quote"}}">
+            </div>
+            <div>
+              <label>WhatsApp Button</label>
+              <input type="text" name="hero_cta_whatsapp" value="{{cmsVal .Data.Contents "hero_cta_whatsapp" "WhatsApp Pedrie"}}">
+            </div>
+          </div>
+
+          <label>Hero Background Photo (JPG, PNG, WebP)</label>
+          <input type="file" name="hero_image" id="cmsHeroImage" accept="image/jpeg,image/png,image/webp" onchange="previewCmsImg(this, 'cmsHeroPreview')">
+          {{if index .Data.Contents "hero_image"}}
+            {{if (index .Data.Contents "hero_image").Value}}
+            <div style="margin-top:8px;">
+              <img id="cmsHeroPreview" src="{{(index .Data.Contents "hero_image").Value}}" alt="Hero background preview" style="max-width:200px;max-height:110px;border-radius:8px;object-fit:cover;border:1px solid var(--line);">
+            </div>
+            {{else}}
+            <img id="cmsHeroPreview" src="" alt="" style="display:none;max-width:200px;max-height:110px;border-radius:8px;object-fit:cover;border:1px solid var(--line);margin-top:8px;">
+            {{end}}
+          {{else}}
+            <img id="cmsHeroPreview" src="" alt="" style="display:none;max-width:200px;max-height:110px;border-radius:8px;object-fit:cover;border:1px solid var(--line);margin-top:8px;">
+          {{end}}
+
+          <label>Lead Funnel Banner Headline</label>
+          <input type="text" name="lead_headline" value="{{cmsVal .Data.Contents "lead_headline" "Ready to Power Your Next Electrical Project?"}}">
+
+          <label>Lead Funnel Banner Subtext</label>
+          <textarea name="lead_subtext" style="min-height:65px;">{{cmsVal .Data.Contents "lead_subtext" "Whether you need a full house rewire, a commercial three-phase distribution board, or an emergency call-out, generate your accurate itemized estimate with real-time VAT calculations now."}}</textarea>
+        </section>
+
+      </div>
+
+      <!-- Dedicated About Page & Section Card -->
+      <section class="panel form" style="margin-top:24px;">
+        <h2>About Page &amp; Section</h2>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px;">
+          <div>
+            <label>About Title</label>
+            <input type="text" name="about_title" value="{{cmsVal .Data.Contents "about_title" "About PP Electrical & Maintenance"}}">
+
+            <label>About Subtitle</label>
+            <input type="text" name="about_subtitle" value="{{cmsVal .Data.Contents "about_subtitle" "SANS 10142-1 certified residential, commercial & industrial electrical engineers across Gauteng."}}">
+
+            <label>About Body / Story</label>
+            <textarea name="about_body" style="min-height:110px;">{{cmsVal .Data.Contents "about_body" "PP Electrical & Maintenance is a Gauteng-based electrical contracting and engineering firm led by master electricians. From bespoke residential and industrial distribution boards to hybrid solar installations and 24/7 emergency fault finding, we build every system to strict SANS 10142-1 standards."}}</textarea>
+          </div>
+          <div>
+            <label>Experience Highlights</label>
+            <textarea name="about_experience" style="min-height:80px;">{{cmsVal .Data.Contents "about_experience" "Over a decade of hands-on residential, commercial, and industrial 3-phase installations across Nigel, Pretoria, Centurion, Midrand & Johannesburg."}}</textarea>
+
+            <label>Certifications &amp; Registrations</label>
+            <textarea name="about_certifications" style="min-height:80px;">{{cmsVal .Data.Contents "about_certifications" "Department of Labour (DoL) Registered, ECA(SA) Member, SANS 10142-1 Compliance & COC Issuing Authority."}}</textarea>
+
+            <label>About Section / Team Photo (JPG, PNG, WebP)</label>
+            <input type="file" name="about_image" id="cmsAboutImage" accept="image/jpeg,image/png,image/webp" onchange="previewCmsImg(this, 'cmsAboutPreview')">
+            {{if index .Data.Contents "about_image"}}
+              {{if (index .Data.Contents "about_image").Value}}
+              <div style="margin-top:8px;">
+                <img id="cmsAboutPreview" src="{{(index .Data.Contents "about_image").Value}}" alt="About photo preview" style="max-width:200px;max-height:120px;border-radius:8px;object-fit:cover;border:1px solid var(--line);">
+              </div>
+              {{else}}
+              <img id="cmsAboutPreview" src="" alt="" style="display:none;max-width:200px;max-height:120px;border-radius:8px;object-fit:cover;border:1px solid var(--line);margin-top:8px;">
+              {{end}}
+            {{else}}
+              <img id="cmsAboutPreview" src="" alt="" style="display:none;max-width:200px;max-height:120px;border-radius:8px;object-fit:cover;border:1px solid var(--line);margin-top:8px;">
+            {{end}}
+          </div>
+        </div>
+      </section>
+
+      <!-- Full Page Copy Editor (Services, Stats, Testimonials, Areas) -->
+      <details class="panel form" style="margin-top:20px;">
+        <summary style="cursor:pointer;font-weight:800;font-size:16px;color:white;">Hero Feature Cards &amp; Services Section Copy</summary>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px;margin-top:16px;">
+          <div>
+            <h3>4 Hero Feature Cards</h3>
+            <label>Feature 1 Title</label><input type="text" name="feat1_title" value="{{cmsVal .Data.Contents "feat1_title" "Emergency 24/7 Service"}}">
+            <label>Feature 1 Description</label><input type="text" name="feat1_desc" value="{{cmsVal .Data.Contents "feat1_desc" "Round-the-clock electrical fault-finding & urgent repairs"}}">
+            <label>Feature 2 Title</label><input type="text" name="feat2_title" value="{{cmsVal .Data.Contents "feat2_title" "Licensed Experts"}}">
+            <label>Feature 2 Description</label><input type="text" name="feat2_desc" value="{{cmsVal .Data.Contents "feat2_desc" "Fully certified professional electricians under SANS 10142-1"}}">
+            <label>Feature 3 Title</label><input type="text" name="feat3_title" value="{{cmsVal .Data.Contents "feat3_title" "Guaranteed Quality"}}">
+            <label>Feature 3 Description</label><input type="text" name="feat3_desc" value="{{cmsVal .Data.Contents "feat3_desc" "Guaranteed workmanship & neat, code-compliant installations"}}">
+            <label>Feature 4 Title</label><input type="text" name="feat4_title" value="{{cmsVal .Data.Contents "feat4_title" "Certified Compliance"}}">
+            <label>Feature 4 Description</label><input type="text" name="feat4_desc" value="{{cmsVal .Data.Contents "feat4_desc" "Official Certificates of Compliance (COCs) for property & insurance"}}">
+          </div>
+          <div>
+            <h3>Services Section</h3>
+            <label>Section Tag</label><input type="text" name="services_tag" value="{{cmsVal .Data.Contents "services_tag" "OUR CAPABILITIES"}}">
+            <label>Section Title</label><input type="text" name="services_title" value="{{cmsVal .Data.Contents "services_title" "Comprehensive Electrical Services"}}">
+            <label>Section Subtitle</label><input type="text" name="services_subtitle" value="{{cmsVal .Data.Contents "services_subtitle" "From residential rewiring and surge protection to industrial three-phase distribution and solar backup systems."}}">
+            <label>Service 1 Title</label><input type="text" name="svc1_title" value="{{cmsVal .Data.Contents "svc1_title" "Residential Wiring & Upgrades"}}">
+            <label>Service 1 Description</label><input type="text" name="svc1_desc" value="{{cmsVal .Data.Contents "svc1_desc" "Complete home electrical solutions, modern LED conversions, plug circuits, geyser timers, and full DB board replacements."}}">
+            <label>Service 2 Title</label><input type="text" name="svc2_title" value="{{cmsVal .Data.Contents "svc2_title" "Commercial & Industrial"}}">
+            <label>Service 2 Description</label><input type="text" name="svc2_desc" value="{{cmsVal .Data.Contents "svc2_desc" "Three-phase power distribution, motor control centers, busbar installations, and sub-metering for commercial buildings."}}">
+            <label>Service 3 Title</label><input type="text" name="svc3_title" value="{{cmsVal .Data.Contents "svc3_title" "24/7 Emergency Repairs"}}">
+            <label>Service 3 Description</label><input type="text" name="svc3_desc" value="{{cmsVal .Data.Contents "svc3_desc" "Rapid dispatch across Pretoria & Gauteng for power outages, burnt main breakers, short circuits, and dangerous electrical faults."}}">
+            <label>Service 4 Title</label><input type="text" name="svc4_title" value="{{cmsVal .Data.Contents "svc4_title" "Custom DB Board Fabrication"}}">
+            <label>Service 4 Description</label><input type="text" name="svc4_desc" value="{{cmsVal .Data.Contents "svc4_desc" "Custom-engineered distribution boards tailored to your specs. Upload your schematic drawings or request custom modular designs."}}">
+            <label>Service 5 Title</label><input type="text" name="svc5_title" value="{{cmsVal .Data.Contents "svc5_title" "Solar & Battery Backup"}}">
+            <label>Service 5 Description</label><input type="text" name="svc5_desc" value="{{cmsVal .Data.Contents "svc5_desc" "Beat load-shedding with hybrid inverters, lithium iron phosphate battery banks, and automatic generator changeovers."}}">
+            <label>Service 6 Title</label><input type="text" name="svc6_title" value="{{cmsVal .Data.Contents "svc6_title" "Compliance Certificates (COC)"}}">
+            <label>Service 6 Description</label><input type="text" name="svc6_desc" value="{{cmsVal .Data.Contents "svc6_desc" "Official SANS 10142-1 inspection, rigorous testing, and digital Certificate of Compliance issuance for property sales & transfers."}}">
+          </div>
+        </div>
+      </details>
+
+      <details class="panel form" style="margin-top:16px;">
+        <summary style="cursor:pointer;font-weight:800;font-size:16px;color:white;">Why Choose Us, Stats, Shop/Projects Headers &amp; Areas</summary>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px;margin-top:16px;">
+          <div>
+            <h3>Why Choose Us &amp; Stats</h3>
+            <label>Tag</label><input type="text" name="why_tag" value="{{cmsVal .Data.Contents "why_tag" "ENGINEERING EXCELLENCE"}}">
+            <label>Title</label><input type="text" name="why_title" value="{{cmsVal .Data.Contents "why_title" "Why Choose PP Electrical?"}}">
+            <label>Description</label><textarea name="why_desc" style="min-height:60px;">{{cmsVal .Data.Contents "why_desc" "We deliver reliable, code-compliant electrical engineering backed by registered master installation electricians, rapid response times, and uncompromising safety standards."}}</textarea>
+            <div class="row"><div><label>Stat 1 Number</label><input type="text" name="stat1_num" value="{{cmsVal .Data.Contents "stat1_num" "1,250+"}}"></div><div><label>Stat 1 Label</label><input type="text" name="stat1_label" value="{{cmsVal .Data.Contents "stat1_label" "Completed Projects"}}"></div></div>
+            <div class="row"><div><label>Stat 2 Number</label><input type="text" name="stat2_num" value="{{cmsVal .Data.Contents "stat2_num" "24/7"}}"></div><div><label>Stat 2 Label</label><input type="text" name="stat2_label" value="{{cmsVal .Data.Contents "stat2_label" "Emergency Dispatch"}}"></div></div>
+            <div class="row"><div><label>Stat 3 Number</label><input type="text" name="stat3_num" value="{{cmsVal .Data.Contents "stat3_num" "100%"}}"></div><div><label>Stat 3 Label</label><input type="text" name="stat3_label" value="{{cmsVal .Data.Contents "stat3_label" "SANS Code Compliant"}}"></div></div>
+            <div class="row"><div><label>Stat 4 Number</label><input type="text" name="stat4_num" value="{{cmsVal .Data.Contents "stat4_num" "5.0"}}"></div><div><label>Stat 4 Label</label><input type="text" name="stat4_label" value="{{cmsVal .Data.Contents "stat4_label" "Customer Review Score"}}"></div></div>
+          </div>
+          <div>
+            <h3>Products Header &amp; Areas We Serve</h3>
+            <label>Products Tag</label><input type="text" name="products_tag" value="{{cmsVal .Data.Contents "products_tag" "ONLINE STORE & PARTS"}}">
+            <label>Products Title</label><input type="text" name="products_title" value="{{cmsVal .Data.Contents "products_title" "Quality Electrical Components"}}">
+            <label>Products Subtitle</label><input type="text" name="products_subtitle" value="{{cmsVal .Data.Contents "products_subtitle" "Pre-tested breakers, changeover switches, surge arrestors, and hardware with fast South African delivery or collection."}}">
+            <label>Areas Tag</label><input type="text" name="areas_tag" value="{{cmsVal .Data.Contents "areas_tag" "AREAS WE SERVE"}}">
+            <label>Areas Title</label><input type="text" name="areas_title" value="{{cmsVal .Data.Contents "areas_title" "Proudly Serving Greater Gauteng"}}">
+            <label>Areas Subtitle</label><input type="text" name="areas_subtitle" value="{{cmsVal .Data.Contents "areas_subtitle" "Prompt on-site electrical response and installation teams operating daily across:"}}">
+            <label>Areas List (comma-separated)</label><input type="text" name="areas_list" value="{{cmsVal .Data.Contents "areas_list" "Pretoria East, Centurion, Midrand, Sandton, Pretoria North, Johannesburg North, Montana, Silver Lakes"}}">
+          </div>
+        </div>
+      </details>
+
+      <details class="panel form" style="margin-top:16px;">
+        <summary style="cursor:pointer;font-weight:800;font-size:16px;color:white;">Client Testimonials Copy</summary>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px;margin-top:16px;">
+          <div>
+            <label>Section Tag</label><input type="text" name="testimonials_tag" value="{{cmsVal .Data.Contents "testimonials_tag" "CLIENT SATISFACTION"}}">
+            <label>Section Title</label><input type="text" name="testimonials_title" value="{{cmsVal .Data.Contents "testimonials_title" "What Our Clients Say"}}">
+            <label>Section Subtitle</label><input type="text" name="testimonials_subtitle" value="{{cmsVal .Data.Contents "testimonials_subtitle" "Real feedback from homeowners, property managers, and commercial factory directors."}}">
+            <label>Testimonial 1 Quote</label><textarea name="test1_quote" style="min-height:60px;">{{cmsVal .Data.Contents "test1_quote" "PP Electrical completely overhauled our main distribution board and installed an 8kW Deye inverter system. The neatness of the wiring and cable management is world-class. No more tripping breakers!"}}</textarea>
+            <div class="row"><div><label>Client 1 Name</label><input type="text" name="test1_name" value="{{cmsVal .Data.Contents "test1_name" "David M."}}"></div><div><label>Client 1 Role</label><input type="text" name="test1_role" value="{{cmsVal .Data.Contents "test1_role" "Homeowner • Centurion, Pretoria"}}"></div></div>
+          </div>
+          <div>
+            <label>Testimonial 2 Quote</label><textarea name="test2_quote" style="min-height:60px;">{{cmsVal .Data.Contents "test2_quote" "Main circuit breaker burnt out on a Sunday evening. Pedrie answered the emergency line immediately, arrived within 45 minutes, replaced the damaged breaker, and tested all circuits safely. Absolute lifesavers."}}</textarea>
+            <div class="row"><div><label>Client 2 Name</label><input type="text" name="test2_name" value="{{cmsVal .Data.Contents "test2_name" "Sarah K."}}"></div><div><label>Client 2 Role</label><input type="text" name="test2_role" value="{{cmsVal .Data.Contents "test2_role" "Residential Client • Pretoria East"}}"></div></div>
+            <label>Testimonial 3 Quote</label><textarea name="test3_quote" style="min-height:60px;">{{cmsVal .Data.Contents "test3_quote" "We commissioned a custom three-phase motor control distribution board for our fabrication plant. Built on time, delivered with comprehensive single-line diagrams, and passed SANS 10142-1 inspection effortlessly."}}</textarea>
+            <div class="row"><div><label>Client 3 Name</label><input type="text" name="test3_name" value="{{cmsVal .Data.Contents "test3_name" "Johan van der Merwe"}}"></div><div><label>Client 3 Role</label><input type="text" name="test3_role" value="{{cmsVal .Data.Contents "test3_role" "Operations Manager • Midrand Industrial"}}"></div></div>
+          </div>
+        </div>
+      </details>
+
+      <div style="margin-top:20px;">
+        <button type="submit" class="btn orange" style="padding:14px 28px;font-size:16px;">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Save &amp; Publish Content Updates
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function previewCmsImg(input, imgId) {
+  const img = document.getElementById(imgId);
+  if (input.files && input.files[0] && img) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      img.src = e.target.result;
+      img.style.display = 'block';
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+</script>
+{{end}}

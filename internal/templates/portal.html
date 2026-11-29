@@ -1,0 +1,40 @@
+{{define "content"}}
+<div class="wrap">
+  <div class="title">
+    <div>
+      <h1>Customer Portal</h1>
+      <p>Look up your quotes, invoices, EFT shop orders, bookings, and Certificates of Compliance in one place.</p>
+    </div>
+  </div>
+
+  <section class="panel form" style="max-width:680px;margin:auto;">
+    <h2>Client Access</h2>
+    <p style="color:var(--muted);margin-bottom:16px;">
+      Enter the email address associated with your PP Electrical quotes or orders to instantly access your account documents.
+    </p>
+
+    <form hx-post="/portal/search" hx-target="#portalContainer" hx-indicator="#portalSpinner">
+      <div class="row">
+        <div>
+          <label style="margin-top:0;">Your Email Address</label>
+          <input type="email" name="email" required placeholder="customer@example.com" value="{{if .Data}}{{.Data.Email}}{{end}}">
+        </div>
+        <div style="align-self:flex-end;">
+          <button type="submit" class="btn blue" style="padding:11px 20px;">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Open My Portal
+          </button>
+        </div>
+      </div>
+      <div id="portalSpinner" class="htmx-indicator" style="margin-top:10px;color:var(--blue);font-weight:bold;">
+        Searching customer records...
+      </div>
+    </form>
+  </section>
+
+  <div id="portalContainer">
+    {{if .Data}}
+      {{template "portal_results.html" .Data}}
+    {{end}}
+  </div>
+</div>
+{{end}}

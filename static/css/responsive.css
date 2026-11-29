@@ -1,0 +1,590 @@
+/* ==========================================================================
+   PP Electrical & Maintenance — Desktop / Laptop / Ultrawide / 4K Responsive
+   Loaded after style.css; preserves existing palette, typography, and brand.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. VARIABLES
+   ========================================================================== */
+:root {
+  /* Container & Grid */
+  --container-max: 77.5rem; /* 1240px base */
+  --container-gutter: 94%;
+  --grid-gap: clamp(1rem, 1.5vw, 1.75rem);
+  --section-space: clamp(3rem, 4.5vw, 5.5rem);
+
+  /* Spacing Scale */
+  --space-xs: clamp(0.375rem, 0.5vw, 0.625rem);
+  --space-sm: clamp(0.625rem, 0.9vw, 1rem);
+  --space-md: clamp(1rem, 1.4vw, 1.5rem);
+  --space-lg: clamp(1.5rem, 2.2vw, 2.5rem);
+  --space-xl: clamp(2.25rem, 3.5vw, 4rem);
+
+  /* Fluid Typography */
+  --fs-body: clamp(0.875rem, 0.82rem + 0.22vw, 1.0625rem);
+  --fs-sm: clamp(0.75rem, 0.72rem + 0.14vw, 0.9rem);
+  --fs-h1: clamp(2.375rem, 1.8rem + 2.6vw, 4.5rem);
+  --fs-h2: clamp(1.625rem, 1.35rem + 1.2vw, 2.625rem);
+  --fs-h3: clamp(1.125rem, 1.02rem + 0.45vw, 1.45rem);
+  --fs-subtitle: clamp(1rem, 0.92rem + 0.35vw, 1.25rem);
+
+  /* Header */
+  --header-height: clamp(4.25rem, 4rem + 0.5vw, 5rem);
+}
+
+/* ==========================================================================
+   2. BASE
+   ========================================================================== */
+html {
+  font-size: 16px;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  font-size: var(--fs-body);
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Prevent SVG icons with explicit width/height from collapsing */
+svg.icon {
+  flex-shrink: 0;
+}
+
+/* Prevent flex/grid children from forcing horizontal overflow */
+main,
+section,
+header,
+footer,
+.wrap,
+.bar,
+.panel,
+.serviceCard,
+.heroFeatureCard,
+.productCard,
+.portfolioCard,
+.testimonialCard,
+.aboutContentCard,
+.aboutMetaCard {
+  min-width: 0;
+}
+
+/* ==========================================================================
+   3. LAYOUT
+   ========================================================================== */
+.wrap,
+.bar,
+.publicBar .wrap {
+  width: min(var(--container-max), var(--container-gutter));
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+.bar {
+  height: var(--header-height);
+}
+
+main {
+  padding-bottom: var(--section-space);
+}
+
+.sectionHeader {
+  margin: var(--section-space) 0 var(--space-lg);
+}
+
+.sectionHeader h2 {
+  font-size: var(--fs-h2);
+}
+
+.sectionHeader p {
+  font-size: var(--fs-subtitle);
+}
+
+.sectionWhy {
+  margin-top: var(--section-space);
+}
+
+/* Fluid auto-fit grids as baseline */
+.heroFeatureGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+  gap: var(--space-sm);
+}
+
+.servicesGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: var(--grid-gap);
+}
+
+.cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--grid-gap);
+}
+
+.productsGridFigma {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr));
+  gap: var(--grid-gap);
+}
+
+.portfolioGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr));
+  gap: var(--grid-gap);
+}
+
+.portfolioGridFigma {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: var(--grid-gap);
+}
+
+.testimonialsGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr));
+  gap: var(--grid-gap);
+}
+
+.shopTrustStrip {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-sm);
+}
+
+/* ==========================================================================
+   4. COMPONENTS
+   ========================================================================== */
+/* Top Announcement Bar */
+.publicBar {
+  padding: var(--space-xs) 0;
+  font-size: clamp(0.72rem, 0.7rem + 0.1vw, 0.85rem);
+}
+
+.publicBarContact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+/* Brand & Navigation */
+.brand {
+  font-size: clamp(0.95rem, 0.85rem + 0.35vw, 1.2rem);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.publicNav {
+  max-width: 100%;
+  flex-wrap: nowrap;
+}
+
+.publicNav a,
+.publicNav button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Hero & Page Hero */
+.heroFigma {
+  padding: clamp(3.5rem, 5vw, 6.5rem) 0 clamp(3rem, 4.5vw, 5.5rem);
+}
+
+.heroTitle,
+.pageHeroTitle {
+  font-size: var(--fs-h1);
+}
+
+.heroSubtitle,
+.pageHeroSubtitle {
+  font-size: var(--fs-subtitle);
+}
+
+.serviceCard h3 {
+  font-size: var(--fs-h3);
+}
+
+.serviceCard {
+  padding: var(--space-lg);
+}
+
+.whyCardBox {
+  padding: clamp(1.75rem, 3vw, 3.25rem);
+  gap: clamp(1.5rem, 2.5vw, 3rem);
+}
+
+/* About Section (Home & About Page) */
+.sectionAbout {
+  margin-top: var(--section-space);
+}
+
+.aboutHomeCard,
+.aboutGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--grid-gap);
+  align-items: center;
+}
+
+.aboutHomeSingle,
+.aboutGridSingle {
+  grid-template-columns: 1fr;
+}
+
+.aboutHomeMedia img,
+.aboutHeroImg {
+  width: 100%;
+  border-radius: 1rem;
+  object-fit: cover;
+}
+
+.aboutHomeHighlights,
+.aboutMetaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.aboutCtaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+/* Shop Funnel & Filter Bar */
+.shopFunnelCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.sfcLeft {
+  flex: 1 1 24rem;
+}
+
+.sfcRight {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.categoryPillBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Portfolio Funnel */
+.pfbActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  justify-content: center;
+}
+
+/* Footer */
+.siteFooter {
+  padding-top: clamp(2.25rem, 3vw, 2.75rem);
+}
+
+.footerGrid {
+  gap: var(--grid-gap);
+}
+
+.footerBottomWrap {
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* Accessible Focus & Reduced Motion */
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .publicNav a,
+  .publicNav button,
+  .btn,
+  .btnHero,
+  .catPill {
+    min-height: 2.75rem;
+  }
+
+  .serviceCard:hover,
+  .heroFeatureCard:hover,
+  .btn:hover,
+  .btnHero:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important; /* Overrides keyframe animations for vestibular accessibility */
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High-DPI / Retina Displays (2x & 192dpi+) */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  header,
+  .panel,
+  .serviceCard,
+  .heroFeatureCard,
+  .publicNav,
+  .statCard {
+    border-width: 0.75px;
+  }
+
+  img {
+    image-rendering: -webkit-optimize-contrast;
+  }
+}
+
+/* ==========================================================================
+   5. BREAKPOINTS (Mobile-First Desktop Progression)
+   ========================================================================== */
+
+/* 1024px — Minimum desktop (1024x768) */
+@media (min-width: 1024px) {
+  :root {
+    --container-max: 61.5rem; /* 984px */
+    --container-gutter: 95%;
+  }
+
+  .bar {
+    gap: 0.5rem;
+  }
+
+  .brand {
+    font-size: 0.84rem;
+    gap: 0.35rem;
+  }
+
+  .publicNav {
+    gap: 0.15rem;
+    padding: 0.25rem 0.35rem;
+  }
+
+  .publicNav a,
+  .publicNav button {
+    padding: 0.375rem 0.5rem;
+    font-size: 0.72rem;
+    gap: 0.25rem;
+  }
+
+  .heroFeatureGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .servicesGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cards,
+  .productsGridFigma,
+  .portfolioGrid,
+  .testimonialsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .portfolioGridFigma {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footerGrid {
+    grid-template-columns: 1.35fr 1fr 1fr 1.25fr;
+  }
+
+  .whyCardBox {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+
+  .shopTrustStrip {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* 1280px — Small laptops 13" & Netbook (1280x800, 1280x720) */
+@media (min-width: 1280px) {
+  :root {
+    --container-max: 76rem; /* 1216px */
+    --container-gutter: 94%;
+  }
+
+  .bar {
+    gap: 0.9375rem;
+  }
+
+  .brand {
+    font-size: 1.125rem;
+    gap: 0.5rem;
+  }
+
+  .publicNav {
+    gap: 0.375rem;
+    padding: 0.375rem 0.5rem;
+  }
+
+  .publicNav a,
+  .publicNav button {
+    padding: 0.5rem 0.875rem;
+    font-size: 0.8125rem;
+    gap: 0.375rem;
+  }
+
+  .heroFeatureGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* 1366px — Small laptops 14" (1366x768) */
+@media (min-width: 1366px) {
+  :root {
+    --container-max: 80rem; /* 1280px */
+  }
+}
+
+/* 1440px — MacBook Air 13" older & M2/M3 (1440x900, 1470x956) */
+@media (min-width: 1440px) {
+  :root {
+    --container-max: 84rem; /* 1344px */
+  }
+
+  .heroContent {
+    max-width: 66rem;
+  }
+}
+
+/* 1536px — Windows laptop 15" at 125% & MacBook Pro 14" (1536x864, 1512x982) */
+@media (min-width: 1536px) {
+  :root {
+    --container-max: 88rem; /* 1408px */
+    --grid-gap: 1.5rem;
+  }
+
+  .publicNav a,
+  .publicNav button {
+    padding: 0.55rem 0.95rem;
+    font-size: 0.84rem;
+  }
+}
+
+/* 1728px — MacBook Pro 16" & MacBook Air 15" (1728x1117, 1710x1107) */
+@media (min-width: 1728px) {
+  :root {
+    --container-max: 94rem; /* 1504px */
+    --section-space: 5rem;
+  }
+
+  .productsGridFigma {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* 1920px — 24" Full HD & 72" scaled TV (1920x1080) */
+@media (min-width: 1920px) {
+  :root {
+    --container-max: 98rem; /* 1568px */
+    --grid-gap: 1.75rem;
+  }
+
+  .heroContent {
+    max-width: 72rem;
+  }
+
+  .heroTitle {
+    max-width: 60rem;
+  }
+
+  .heroSubtitle {
+    max-width: 52rem;
+  }
+}
+
+/* 2240px — iMac 24" (2240x1260) */
+@media (min-width: 2240px) {
+  :root {
+    --container-max: 104rem; /* 1664px */
+    --fs-body: 1.0625rem;
+  }
+}
+
+/* 2560px — 27" QHD, iMac 27" 5K, 32" 4K scaled (2560x1440) */
+@media (min-width: 2560px) {
+  :root {
+    --container-max: 108rem; /* 1728px */
+    --grid-gap: 2rem;
+    --section-space: 5.5rem;
+  }
+
+  .servicesGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .portfolioGridFigma {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* 3440px — 34" Ultrawide (3440x1440): cap container so content stays centred, never edge-to-edge */
+@media (min-width: 3440px) {
+  :root {
+    --container-max: 112rem; /* 1792px centred */
+    --container-gutter: 88%;
+  }
+
+  .heroContent {
+    max-width: 76rem;
+  }
+
+  .sectionHeader.textCenter {
+    max-width: 48rem;
+  }
+}
+
+/* 3840px — 43" 4K monitor & 72" TV raw 4K (3840x2160) */
+@media (min-width: 3840px) {
+  :root {
+    --container-max: 118rem; /* 1888px centred */
+    --container-gutter: 86%;
+    --fs-body: 1.125rem;
+    --fs-subtitle: 1.3125rem;
+    --section-space: 6rem;
+  }
+
+  .publicBar {
+    font-size: 0.9rem;
+    padding: 0.625rem 0;
+  }
+
+  .brand {
+    font-size: 1.3rem;
+  }
+
+  .publicNav a,
+  .publicNav button {
+    font-size: 0.9375rem;
+    padding: 0.625rem 1.05rem;
+  }
+}

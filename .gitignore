@@ -1,0 +1,25 @@
+# Binaries (rooted so cmd/server/ is never ignored)
+/server
+/server.exe
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Runtime SQLite database & uploads
+data/
+uploads/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Browser QA screenshots & logs
+screenshots/
+screenshots-mobile/
+*.log
+tmp/

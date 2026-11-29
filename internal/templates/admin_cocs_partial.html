@@ -1,0 +1,61 @@
+<div style="overflow-x:auto;">
+  <table>
+    <thead>
+      <tr>
+        <th>COC Number</th>
+        <th>Customer</th>
+        <th>Job / Project</th>
+        <th>Issue Date</th>
+        <th>Issued By</th>
+        <th>Certificate Document</th>
+        <th>Status</th>
+        <th style="text-align:right;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .COCs}}
+      <tr>
+        <td>
+          <b style="color:var(--orange);">{{.COCNumber}}</b>
+          <div class="meta">{{.Code}}</div>
+        </td>
+        <td>
+          <b>{{.Customer}}</b>
+          <div class="meta">{{.Email}}</div>
+        </td>
+        <td>
+          <b>{{.Job}}</b>
+          {{if .Notes}}<div class="meta">{{.Notes}}</div>{{end}}
+        </td>
+        <td>{{.IssueDate}}</td>
+        <td>{{.IssuedBy}}</td>
+        <td>
+          {{if .FileName}}
+            <a href="/cocs/download?id={{.ID}}" target="_blank" class="btn sm blue" style="text-decoration:none;">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Download {{.FileName}}
+            </a>
+          {{else}}
+            <span style="color:var(--muted);font-size:12px;">No file attached</span>
+          {{end}}
+        </td>
+        <td>
+          <span class="tag green">{{.Status}}</span>
+        </td>
+        <td style="text-align:right;">
+          <button type="button" class="btn sm danger"
+            hx-post="/cocs/delete"
+            hx-vals='{"id": {{.ID}}}'
+            hx-confirm="Delete certificate record {{.COCNumber}}?"
+            hx-target="#cocsTableContainer" aria-label="Delete certificate"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        </td>
+      </tr>
+      {{else}}
+      <tr>
+        <td colspan="8" style="text-align:center;color:var(--muted);padding:30px;">
+          No Certificates of Compliance registered yet.
+        </td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>

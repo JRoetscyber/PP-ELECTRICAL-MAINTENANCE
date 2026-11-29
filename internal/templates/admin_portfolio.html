@@ -1,0 +1,212 @@
+{{define "content"}}
+<div class="adminShell">
+  <aside class="sidebar">
+    <div style="font-weight:900;color:var(--orange);padding:8px 10px 12px;letter-spacing:1px;">
+      STORE MANAGER
+    </div>
+    
+    <h4>Overview</h4>
+    <a href="/admin"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg> Dashboard</a>
+    
+    <h4>Sales &amp; Inventory</h4>
+    <a href="/admin"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Products &amp; Stock</a>
+    <a href="/admin/orders"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> EFT Orders</a>
+    <a href="/quotes"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg> Quotes Builder</a>
+    <a href="/invoices"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> Invoices &amp; Payments</a>
+    
+    <h4>Lead Funnel &amp; Content</h4>
+    <a href="/admin/portfolio" class="active accent"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg> Portfolio &amp; Leads</a>
+    <a href="/admin/cms"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Site Content &amp; CMS</a>
+    
+    <h4>Operations</h4>
+    <a href="/admin/bookings"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Bookings</a>
+    <a href="/admin/db-requests"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> Custom DB Requests</a>
+    <a href="/cocs"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> COCs &amp; Documents</a>
+    
+    <h4>Customer Facing</h4>
+    <a href="/portfolio"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg> View Live Portfolio</a>
+    <a href="/shop"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> View Live Shop</a>
+    
+    <h4>Account</h4>
+    <a href="/admin/logout" hx-boost="false" class="danger" style="color:var(--red);">Log Out</a>
+  </aside>
+
+  <div style="padding:24px 28px;">
+    <div class="title">
+      <div>
+        <h1>Portfolio &amp; Lead Funnel Manager</h1>
+        <p>Showcase completed electrical, DB, and solar projects to funnel prospective clients into the Quote Builder.</p>
+      </div>
+      <button type="button" class="btn orange" onclick="resetPortfolioForm()">+ New Case Study</button>
+    </div>
+
+    <div class="notice">
+      <b><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Lead Generation Strategy:</b> Each portfolio item maps to a <b>Quote Job Type</b>. When visitors click "Get Quote for Similar Work", the Universal Quote Builder automatically pre-selects the job type and fills in project references.
+    </div>
+
+    <div class="grid">
+      <!-- Add / Edit Form -->
+      <section class="panel form" id="portfolioFormPanel">
+        <h2 id="portfolioFormTitle">Add Project Case Study</h2>
+        <form id="portfolioForm" enctype="multipart/form-data" hx-post="/admin/portfolio/save" hx-encoding="multipart/form-data" hx-target="#adminPortfolioTable" hx-on::after-request="if(event.detail.successful) resetPortfolioForm()">
+          <input type="hidden" name="id" id="portId" value="0">
+
+          <label>Project Title *</label>
+          <input type="text" name="title" id="portTitle" required placeholder="e.g. 10kW Solar &amp; 15kWh Lithium Hybrid System" oninput="autoSlugTitle(this.value)">
+
+          <label>URL Slug (e.g. /portfolio/your-project-slug)</label>
+          <input type="text" name="slug" id="portSlug" placeholder="auto-generated-from-title">
+
+          <label>Category *</label>
+          <select name="category" id="portCategory">
+            <option>Solar Installation</option>
+            <option>Custom Distribution Board</option>
+            <option>Automation / PLC / HMI</option>
+            <option>Electrical Installation</option>
+            <option>Commercial Lighting &amp; COC</option>
+            <option>Industrial Maintenance</option>
+            <option>Other / Specialist</option>
+          </select>
+
+          <label>Location / Client Area</label>
+          <input type="text" name="location" id="portLocation" placeholder="e.g. Nigel, Gauteng or Heidelberg Industrial">
+
+          <label>Quote Funnel Job Type *</label>
+          <select name="job_type" id="portJobType">
+            <option>Solar Installation</option>
+            <option>Electrical Installation</option>
+            <option>Lighting &amp; Upgrades</option>
+            <option>Custom Distribution Board</option>
+            <option>Industrial Electrical</option>
+            <option>Automation / PLC / HMI</option>
+            <option>Server Room / Data Centre</option>
+            <option>Maintenance &amp; Fault Finding</option>
+            <option>Electrical Compliance Inspection (COC)</option>
+          </select>
+
+          <label>Badge / Highlight Tag</label>
+          <input type="text" name="badge" id="portBadge" placeholder="e.g. Featured Solar Case Study, SANS 10142-1 Certified">
+
+          <label>Fallback Icon</label>
+          <select name="symbol" id="portSymbol">
+            <option value="bolt">Bolt (Electrical / General)</option>
+            <option value="grid">Grid (Distribution Boards)</option>
+            <option value="sun">Sun (Solar)</option>
+            <option value="battery">Battery (Inverter / Backup)</option>
+            <option value="cpu">CPU (PLC / Automation)</option>
+            <option value="monitor">Monitor (HMI / SCADA)</option>
+            <option value="shield">Shield (Protection / Compliance)</option>
+            <option value="cable">Cable (Wiring / Reticulation)</option>
+            <option value="award">Award (COC / Certified)</option>
+            <option value="wrench">Wrench (Maintenance / Repairs)</option>
+          </select>
+
+          <label>Project Photo (JPG, PNG, WebP)</label>
+          <input type="file" name="image" id="portImage" accept="image/jpeg,image/png,image/webp" onchange="previewPortfolioImage(this, 'portImagePreview', 'portImagePreviewWrap')">
+          <div id="portImagePreviewWrap" style="display:none;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,0.02);">
+            <img id="portImagePreview" src="" alt="Project preview" style="max-width:160px;max-height:110px;border-radius:6px;display:block;margin-bottom:8px;object-fit:cover;">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;margin:0;">
+              <input type="checkbox" name="remove_image" id="portRemoveImage" value="1" style="width:auto;margin:0;">
+              Remove current photo
+            </label>
+          </div>
+
+          <label>Short Summary / Overview *</label>
+          <textarea name="description" id="portDesc" required placeholder="High-level description of what PP Electrical accomplished..."></textarea>
+
+          <label>The Challenge</label>
+          <textarea name="challenge" id="portChallenge" placeholder="What issues was the customer experiencing?"></textarea>
+
+          <label>The Solution &amp; Execution</label>
+          <textarea name="solution" id="portSolution" placeholder="How did PP Electrical engineer the resolution?"></textarea>
+
+          <label>Technical Specifications Breakdown</label>
+          <textarea name="specs" id="portSpecs" placeholder="e.g. 10kW Inverter • 3x 5.12kWh Batteries • IP65 DB • Full COC"></textarea>
+
+          <div class="row" style="margin-top:18px;">
+            <button type="submit" class="btn orange">Save Project</button>
+            <button type="button" class="btn dark" onclick="resetPortfolioForm()">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Portfolio Table -->
+      <section class="panel">
+        <h2>Published Case Studies</h2>
+        <div id="adminPortfolioTable">
+          {{template "admin_portfolio_table.html" .Data.Items}}
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+function autoSlugTitle(val) {
+  if (document.getElementById('portId').value === '0') {
+    document.getElementById('portSlug').value = val.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+}
+
+function previewPortfolioImage(input, imgId, wrapId) {
+  const wrap = document.getElementById(wrapId);
+  const img = document.getElementById(imgId);
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      img.src = e.target.result;
+      wrap.style.display = 'block';
+    };
+    reader.readAsDataURL(input.files[0]);
+    const rm = document.getElementById('portRemoveImage');
+    if (rm) rm.checked = false;
+  }
+}
+
+function editPortfolio(id, title, slug, cat, loc, desc, chall, sol, specs, sym, badge, jobType, imageUrl) {
+  document.getElementById('portfolioFormTitle').textContent = 'Edit Project Case Study';
+  document.getElementById('portId').value = id;
+  document.getElementById('portTitle').value = title;
+  document.getElementById('portSlug').value = slug;
+  document.getElementById('portCategory').value = cat;
+  document.getElementById('portLocation').value = loc;
+  document.getElementById('portDesc').value = desc;
+  document.getElementById('portChallenge').value = chall;
+  document.getElementById('portSolution').value = sol;
+  document.getElementById('portSpecs').value = specs;
+
+  const validSymbols = ['bolt', 'grid', 'sun', 'battery', 'cpu', 'monitor', 'shield', 'cable', 'award', 'wrench'];
+  document.getElementById('portSymbol').value = validSymbols.includes(sym) ? sym : 'bolt';
+
+  document.getElementById('portBadge').value = badge;
+  document.getElementById('portJobType').value = jobType;
+
+  const fileInput = document.getElementById('portImage');
+  if (fileInput) fileInput.value = '';
+  const rm = document.getElementById('portRemoveImage');
+  if (rm) rm.checked = false;
+
+  const wrap = document.getElementById('portImagePreviewWrap');
+  const img = document.getElementById('portImagePreview');
+  if (imageUrl) {
+    img.src = imageUrl;
+    wrap.style.display = 'block';
+  } else {
+    img.src = '';
+    wrap.style.display = 'none';
+  }
+
+  document.getElementById('portfolioFormPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.getElementById('portTitle').focus();
+}
+
+function resetPortfolioForm() {
+  document.getElementById('portfolioFormTitle').textContent = 'Add Project Case Study';
+  document.getElementById('portfolioForm').reset();
+  document.getElementById('portId').value = '0';
+  document.getElementById('portSymbol').value = 'bolt';
+  document.getElementById('portImagePreview').src = '';
+  document.getElementById('portImagePreviewWrap').style.display = 'none';
+}
+</script>
+{{end}}

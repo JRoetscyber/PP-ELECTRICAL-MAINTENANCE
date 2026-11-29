@@ -1,0 +1,71 @@
+<div style="overflow-x:auto;">
+  <table>
+    <thead>
+      <tr>
+        <th>Quote #</th>
+        <th>Customer</th>
+        <th>Job Type</th>
+        <th>Total (ZAR)</th>
+        <th>Status</th>
+        <th style="text-align:right;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .}}
+      <tr>
+        <td>
+          <b>{{.Number}}</b>
+          <div class="meta">{{.CreatedDateFormatted}}</div>
+        </td>
+        <td>
+          <b>{{.Customer}}</b>
+          <div class="meta">{{.Phone}} • {{.Email}}</div>
+        </td>
+        <td>
+          <span class="tag">{{.JobType}}</span>
+        </td>
+        <td>
+          <b style="color:var(--orange);">{{.FormattedTotal}}</b>
+          <div class="meta">Subtotal: {{.FormattedSubtotal}}</div>
+        </td>
+        <td>
+          <span class="tag {{if eq .Status "Accepted"}}green{{else if eq .Status "Draft"}}orange{{else}}blue{{end}}">
+            {{.Status}}
+          </span>
+        </td>
+        <td style="text-align:right;white-space:nowrap;">
+          <button type="button" class="btn sm blue"
+            hx-get="/quotes/preview?id={{.ID}}"
+            hx-target="#modalContainer">Preview</button>
+
+          {{if ne .Status "Accepted"}}
+            <button type="button" class="btn sm dark"
+              hx-post="/quotes/accept"
+              hx-vals='{"id": {{.ID}}}'
+              hx-target="#quoteTableContainer">Accept</button>
+          {{end}}
+
+          {{if eq .Status "Accepted"}}
+            <button type="button" class="btn sm orange"
+              hx-post="/quotes/convert"
+              hx-vals='{"id": {{.ID}}}'
+              hx-target="#quoteTableContainer">Convert to Invoice</button>
+          {{end}}
+
+          <button type="button" class="btn sm danger"
+            hx-post="/quotes/delete"
+            hx-vals='{"id": {{.ID}}}'
+            hx-confirm="Are you sure you want to delete quote {{.Number}}?"
+            hx-target="#quoteTableContainer" aria-label="Delete quote"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        </td>
+      </tr>
+      {{else}}
+      <tr>
+        <td colspan="6" style="text-align:center;color:var(--muted);padding:30px;">
+          No quotes created yet. Use the builder above to create your first quotation.
+        </td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>

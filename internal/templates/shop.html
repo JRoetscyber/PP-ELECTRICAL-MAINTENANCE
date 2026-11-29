@@ -1,0 +1,120 @@
+{{define "content"}}
+<div class="shopPage">
+
+  <!-- SHOP HERO BANNER -->
+  <section class="pageHero">
+    <div class="heroAtmosphere">
+      <div class="heroGlow glowBlue" style="left:5%;top:-120px;"></div>
+      <div class="heroGlow glowAmber" style="right:10%;top:-100px;"></div>
+    </div>
+    <div class="wrap pageHeroContent">
+      <div class="heroBadge">
+        <span class="badgePulse"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+        <span>TESTED SABS &amp; SANS 10142-1 ELECTRICAL EQUIPMENT</span>
+      </div>
+      <h1 class="pageHeroTitle">Electrical &amp; Automation Equipment</h1>
+      <p class="pageHeroSubtitle">
+        Industrial-grade circuit protection, distribution board switchgear, pure sine wave hybrid inverters, and lithium energy storage backed by certified electrical engineers.
+      </p>
+
+      <!-- Trust highlights strip -->
+      <div class="shopTrustStrip">
+        <div class="shopTrustItem">
+          <span class="tIcon"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span>
+          <div>
+            <b>Nationwide SA Delivery</b>
+            <small>Direct Capitec EFT checkout</small>
+          </div>
+        </div>
+        <div class="shopTrustItem">
+          <span class="tIcon"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>
+          <div>
+            <b>SANS 10142-1 Certified</b>
+            <small>Code-compliant components</small>
+          </div>
+        </div>
+        <div class="shopTrustItem">
+          <span class="tIcon"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+          <div>
+            <b>Expert Engineering Support</b>
+            <small>Direct installation assistance</small>
+          </div>
+        </div>
+        <div class="shopTrustItem">
+          <span class="tIcon"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+          <div>
+            <b>Custom DB Builds</b>
+            <small>Pre-wired to your specification</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap shopContainer">
+
+    <!-- Funnel Callout Card -->
+    <div class="shopFunnelCard">
+      <div class="sfcLeft">
+        <div class="sectionTag">ENGINEERED SOLUTIONS</div>
+        <h3>Need Installation, Solar Backup, or a Custom DB Board?</h3>
+        <p>We don't just sell components — our licensed master electricians design, build, install, and issue official Certificates of Compliance (COCs) across Gauteng.</p>
+      </div>
+      <div class="sfcRight">
+        <a href="/quotes" class="btn orange"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Launch Quote Builder</a>
+        <a href="/custom-db" class="btn blue"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> Custom DB Configurator</a>
+        <a href="/portfolio" class="btn dark">View Case Studies <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </div>
+
+    <!-- Search & Category Filters -->
+    <div class="shopFilterBar">
+      <div class="searchWrapper">
+        <span class="searchIcon"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        <input type="text" id="shopSearch" name="q" placeholder="Search equipment by name, specification, or type..." 
+          value="{{.Data.SearchQuery}}"
+          hx-get="/shop/products"
+          hx-trigger="keyup changed delay:200ms"
+          hx-target="#shopProducts"
+          hx-include="#shopCat, #shopSearch"
+          class="searchInput">
+      </div>
+
+      <div class="categoryPillBar">
+        <button type="button" 
+                class="catPill {{if eq .Data.SelectedCat ""}}active{{end}}"
+                hx-get="/shop/products?cat="
+                hx-target="#shopProducts"
+                onclick="selectShopCat('', this)">
+          All Hardware ({{len .Data.Products}})
+        </button>
+        {{range .Data.Categories}}
+          <button type="button" 
+                  class="catPill {{if eq . $.Data.SelectedCat}}active{{end}}"
+                  hx-get="/shop/products?cat={{.}}"
+                  hx-target="#shopProducts"
+                  onclick="selectShopCat('{{.}}', this)">
+            {{.}}
+          </button>
+        {{end}}
+      </div>
+      <input type="hidden" id="shopCat" name="cat" value="{{.Data.SelectedCat}}">
+    </div>
+
+    <!-- Products Grid -->
+    <div id="shopProducts" class="productsGridFigma">
+      {{template "product_cards.html" .Data.Products}}
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function selectShopCat(catName, btn) {
+  document.getElementById('shopCat').value = catName;
+  document.querySelectorAll('.categoryPillBar .catPill').forEach(el => el.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+{{end}}

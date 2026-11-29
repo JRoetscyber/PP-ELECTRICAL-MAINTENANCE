@@ -1,0 +1,198 @@
+{{define "content"}}
+<div class="adminShell">
+  <aside class="sidebar">
+    <div style="font-weight:900;color:var(--orange);padding:8px 10px 12px;letter-spacing:1px;">
+      STORE MANAGER
+    </div>
+    
+    <h4>Overview</h4>
+    <a href="/admin" class="active"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg> Dashboard</a>
+    
+    <h4>Sales &amp; Inventory</h4>
+    <a href="/admin" class="accent"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Products &amp; Stock</a>
+    <a href="/admin/orders"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> EFT Orders</a>
+    <a href="/quotes"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg> Quotes Builder</a>
+    <a href="/invoices"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> Invoices &amp; Payments</a>
+    
+    <h4>Lead Funnel &amp; Content</h4>
+    <a href="/admin/portfolio"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg> Portfolio &amp; Leads</a>
+    <a href="/admin/cms"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Site Content &amp; CMS</a>
+    
+    <h4>Operations</h4>
+    <a href="/admin/bookings"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Bookings</a>
+    <a href="/admin/db-requests"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> Custom DB Requests</a>
+    <a href="/cocs"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> COCs &amp; Documents</a>
+    
+    <h4>Customer Facing</h4>
+    <a href="/portal"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Customer Portal</a>
+    <a href="/shop"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> View Live Shop</a>
+    
+    <h4>Account</h4>
+    <a href="/admin/logout" hx-boost="false" class="danger" style="color:var(--red);">Log Out</a>
+  </aside>
+
+  <div style="padding:24px 28px;">
+    <div class="title">
+      <div>
+        <h1>Store Manager &amp; Inventory</h1>
+        <p>Manage product catalog, real-time stock levels, pricing, and system operations.</p>
+      </div>
+      <button type="button" class="btn orange" onclick="resetProductForm()">+ New Product</button>
+    </div>
+
+    <div class="notice">
+      <b>Capitec EFT Configured:</b> Bank details are automatically populated on quotes, invoices, and shop checkouts. Data is safely persisted in an embedded SQLite database.
+    </div>
+
+    <div class="cards" style="grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));">
+      <div class="stat"><small>Products</small><strong>{{.Data.StatProducts}}</strong></div>
+      <div class="stat"><small>Categories</small><strong>{{.Data.StatCats}}</strong></div>
+      <div class="stat"><small>Stock Units</small><strong style="color:var(--green);">{{.Data.StatStock}}</strong></div>
+      <div class="stat"><small>Quotes</small><strong>{{.Data.StatQuotes}}</strong></div>
+      <div class="stat"><small>Invoices</small><strong>{{.Data.StatInvoices}}</strong></div>
+      <div class="stat"><small>EFT Orders</small><strong>{{.Data.StatOrders}}</strong></div>
+      <div class="stat"><small>Case Studies</small><strong>{{.Data.StatPortfolio}}</strong></div>
+      <div class="stat"><small>DB Requests</small><strong>{{.Data.StatDB}}</strong></div>
+      <div class="stat"><small>Bookings</small><strong>{{.Data.StatBookings}}</strong></div>
+    </div>
+
+    <div class="grid">
+      <!-- Add / Edit Form -->
+      <section class="panel form" id="productFormPanel">
+        <h2 id="formTitle">Add Product</h2>
+        <form id="productForm" enctype="multipart/form-data" hx-post="/admin/products/save" hx-encoding="multipart/form-data" hx-target="#adminProductsTable" hx-on::after-request="if(event.detail.successful) resetProductForm()">
+          <input type="hidden" name="id" id="pId" value="0">
+
+          <label>Product Name *</label>
+          <input type="text" name="name" id="pName" required placeholder="e.g. 63A 3P Circuit Breaker" oninput="autoSlugProduct(this.value)">
+
+          <label>URL Slug (e.g. /product/your-product-slug)</label>
+          <input type="text" name="slug" id="pSlug" placeholder="auto-generated-from-name">
+
+          <label>Category</label>
+          <select name="category" id="pCat">
+            <option>Distribution Boards</option>
+            <option>Protection</option>
+            <option>Cables &amp; Accessories</option>
+            <option>Solar</option>
+            <option>Automation</option>
+            <option>PLCs &amp; HMIs</option>
+            <option>Industrial Electrical</option>
+            <option>Other</option>
+          </select>
+
+          <label>Price (ZAR)</label>
+          <input type="number" step="0.01" name="price" id="pPrice" placeholder="Leave 0 for 'Request quote'">
+
+          <label>Stock Level (units)</label>
+          <input type="number" step="1" name="stock" id="pStock" value="0">
+
+          <label>Short Description / Specifications</label>
+          <textarea name="description" id="pDesc" placeholder="Application, technical specifications, voltage, rating..."></textarea>
+
+          <label>Fallback Icon</label>
+          <select name="symbol" id="pSymbol">
+            <option value="bolt">Bolt (Electrical / General)</option>
+            <option value="grid">Grid (Distribution Boards)</option>
+            <option value="sun">Sun (Solar)</option>
+            <option value="battery">Battery (Inverter / Backup)</option>
+            <option value="cpu">CPU (PLC / Automation)</option>
+            <option value="monitor">Monitor (HMI / SCADA)</option>
+            <option value="shield">Shield (Protection / Surge)</option>
+            <option value="cable">Cable (Wiring / Accessories)</option>
+            <option value="award">Award (Compliance / Certified)</option>
+            <option value="wrench">Wrench (Maintenance / Tools)</option>
+          </select>
+
+          <label>Product Photo (JPG, PNG, WebP)</label>
+          <input type="file" name="image" id="pImage" accept="image/jpeg,image/png,image/webp" onchange="previewAdminImage(this, 'pImagePreview', 'pImagePreviewWrap')">
+          <div id="pImagePreviewWrap" style="display:none;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,0.02);">
+            <img id="pImagePreview" src="" alt="Product preview" style="max-width:140px;max-height:100px;border-radius:6px;display:block;margin-bottom:8px;object-fit:cover;">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;margin:0;">
+              <input type="checkbox" name="remove_image" id="pRemoveImage" value="1" style="width:auto;margin:0;">
+              Remove current photo
+            </label>
+          </div>
+
+          <div class="row" style="margin-top:16px;">
+            <button type="submit" class="btn orange">Save Product</button>
+            <button type="button" class="btn dark" onclick="resetProductForm()">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Products Register -->
+      <section class="panel">
+        <h2>Products in Store</h2>
+        <div id="adminProductsTable">
+          {{template "admin_products_table.html" .Data.Products}}
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+function autoSlugProduct(val) {
+  if (document.getElementById('pId').value === '0') {
+    document.getElementById('pSlug').value = val.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+}
+
+function previewAdminImage(input, imgId, wrapId) {
+  const wrap = document.getElementById(wrapId);
+  const img = document.getElementById(imgId);
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      img.src = e.target.result;
+      wrap.style.display = 'block';
+    };
+    reader.readAsDataURL(input.files[0]);
+    const rm = document.getElementById('pRemoveImage');
+    if (rm) rm.checked = false;
+  }
+}
+
+function editProduct(id, slug, name, cat, price, stock, desc, symbol, imagePath) {
+  document.getElementById('formTitle').textContent = 'Edit Product';
+  document.getElementById('pId').value = id;
+  document.getElementById('pSlug').value = slug;
+  document.getElementById('pName').value = name;
+  document.getElementById('pCat').value = cat;
+  document.getElementById('pPrice').value = price > 0 ? price : '';
+  document.getElementById('pStock').value = stock;
+  document.getElementById('pDesc').value = desc;
+
+  const validSymbols = ['bolt', 'grid', 'sun', 'battery', 'cpu', 'monitor', 'shield', 'cable', 'award', 'wrench'];
+  document.getElementById('pSymbol').value = validSymbols.includes(symbol) ? symbol : 'bolt';
+
+  const fileInput = document.getElementById('pImage');
+  if (fileInput) fileInput.value = '';
+  const rm = document.getElementById('pRemoveImage');
+  if (rm) rm.checked = false;
+
+  const wrap = document.getElementById('pImagePreviewWrap');
+  const img = document.getElementById('pImagePreview');
+  if (imagePath) {
+    img.src = imagePath;
+    wrap.style.display = 'block';
+  } else {
+    img.src = '';
+    wrap.style.display = 'none';
+  }
+
+  document.getElementById('productFormPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.getElementById('pName').focus();
+}
+
+function resetProductForm() {
+  document.getElementById('formTitle').textContent = 'Add Product';
+  document.getElementById('productForm').reset();
+  document.getElementById('pId').value = '0';
+  document.getElementById('pSymbol').value = 'bolt';
+  document.getElementById('pImagePreview').src = '';
+  document.getElementById('pImagePreviewWrap').style.display = 'none';
+}
+</script>
+{{end}}

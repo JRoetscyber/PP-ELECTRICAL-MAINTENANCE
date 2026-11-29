@@ -1,0 +1,25 @@
+<div class="panel" style="border-color:var(--orange);background:linear-gradient(135deg,#23190e,#111720);padding:26px;margin-bottom:24px;">
+  <div style="display:flex;align-items:center;gap:15px;margin-bottom:14px;">
+    <div style="color:var(--orange);display:flex;align-items:center;"><svg class="icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+    <div>
+      <h2 style="margin:0;color:#ffd8be;font-size:22px;">Custom Board Request Received!</h2>
+      <p style="margin:4px 0 0;color:var(--muted);">Reference: <b style="color:var(--orange);font-size:16px;">{{.Reference}}</b></p>
+    </div>
+  </div>
+
+  <p style="color:#e0e8f2;line-height:1.6;">
+    Thank you, <b>{{.Customer}}</b>. Your custom distribution board / control panel request has been securely logged into our system. Our electrical and automation team will review your specifications and follow up with a detailed quote and proposal.
+  </p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px;margin:16px 0;background:#090d13;padding:14px;border-radius:8px;border:1px solid #28374a;">
+    <div><small style="color:var(--muted);">Board Size:</small><div><b>{{.BoardSize}}</b></div></div>
+    <div><small style="color:var(--muted);">Application:</small><div><b>{{.Application}}</b></div></div>
+    <div><small style="color:var(--muted);">Supply:</small><div><b>{{.Supply}}</b></div></div>
+    <div><small style="color:var(--muted);">Attachment:</small><div><b>{{if .FileName}}{{.FileName}}{{else}}None provided{{end}}</b></div></div>
+  </div>
+
+  <div style="display:flex;gap:10px;margin-top:16px;">
+    <a href="/portal?email={{.Email}}" class="btn blue">View Status in Customer Portal</a>
+    <a href="/quotes" class="btn dark">Build Additional Quote</a>
+  </div>
+</div>

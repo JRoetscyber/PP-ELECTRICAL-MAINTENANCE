@@ -1,0 +1,70 @@
+<div style="overflow-x:auto;">
+  <table>
+    <thead>
+      <tr>
+        <th>Project Title</th>
+        <th>Category</th>
+        <th>Location</th>
+        <th>Job Type (Quote Funnel)</th>
+        <th>Badge</th>
+        <th style="text-align:right;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .}}
+      <tr>
+        <td>
+          <div style="display:flex;align-items:center;gap:10px;">
+            {{if .ImageURL}}
+              <img src="{{.ImageURL}}" alt="{{.Title}}" style="width:44px;height:44px;border-radius:6px;object-fit:cover;border:1px solid var(--line);flex-shrink:0;">
+            {{else}}
+              <span style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:6px;background:rgba(255,255,255,0.04);border:1px solid var(--line);color:var(--orange);flex-shrink:0;">
+                {{if eq .Symbol "grid"}}<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                {{else if eq .Symbol "sun"}}<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                {{else if eq .Symbol "battery"}}<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="18" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><line x1="6" y1="11" x2="6" y2="13"/><line x1="10" y1="11" x2="10" y2="13"/></svg>
+                {{else if eq .Symbol "cpu"}}<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></svg>
+                {{else if eq .Symbol "monitor"}}<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                {{else if eq .Symbol "shield"}}<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                {{else if eq .Symbol "cable"}}<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a2 2 0 0 1-2-2V5h6v2a2 2 0 0 1-2 2Z"/><path d="M5 9v6a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4V9"/><path d="M16 9a2 2 0 0 1-2-2V5h6v2a2 2 0 0 1-2 2Z"/></svg>
+                {{else if eq .Symbol "award"}}<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                {{else if eq .Symbol "wrench"}}<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                {{else}}<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>{{end}}
+              </span>
+            {{end}}
+            <div>
+              <b>{{.Title}}</b>
+              <div class="meta">Slug: <code>/portfolio/{{.Slug}}</code></div>
+            </div>
+          </div>
+        </td>
+        <td><span class="tag">{{.Category}}</span></td>
+        <td>{{if .Location}}<svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> {{.Location}}{{else}}<span style="color:var(--muted);">-</span>{{end}}</td>
+        <td><span class="tag orange">{{.JobType}}</span></td>
+        <td>
+          {{if .Badge}}<span class="tag green">{{.Badge}}</span>{{else}}<span style="color:var(--muted);">-</span>{{end}}
+        </td>
+        <td style="text-align:right;white-space:nowrap;">
+          <a href="{{.DetailURL}}" target="_blank" class="btn sm dark">View</a>
+          <button type="button" class="btn sm blue"
+            onclick="editPortfolio({{.ID}}, {{printf "%q" .Title}}, {{printf "%q" .Slug}}, {{printf "%q" .Category}}, {{printf "%q" .Location}}, {{printf "%q" .Description}}, {{printf "%q" .Challenge}}, {{printf "%q" .Solution}}, {{printf "%q" .Specs}}, {{printf "%q" .Symbol}}, {{printf "%q" .Badge}}, {{printf "%q" .JobType}}, {{printf "%q" .ImageURL}})">
+            Edit
+          </button>
+          <button type="button" class="btn sm danger"
+            hx-post="/admin/portfolio/delete"
+            hx-vals='{"id": {{.ID}}}'
+            hx-confirm="Delete case study '{{.Title}}'?"
+            hx-target="#adminPortfolioTable">
+            Delete
+          </button>
+        </td>
+      </tr>
+      {{else}}
+      <tr>
+        <td colspan="6" style="text-align:center;color:var(--muted);padding:30px;">
+          No portfolio projects found. Add your first case study on the left.
+        </td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>

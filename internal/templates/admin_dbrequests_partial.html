@@ -1,0 +1,76 @@
+<div style="overflow-x:auto;">
+  <table>
+    <thead>
+      <tr>
+        <th>Reference</th>
+        <th>Customer</th>
+        <th>Application / Supply</th>
+        <th>Board Details</th>
+        <th>Specifications</th>
+        <th>Drawing / File</th>
+        <th>Status</th>
+        <th style="text-align:right;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .Requests}}
+      <tr>
+        <td>
+          <b style="color:var(--orange);">{{.Reference}}</b>
+          <div class="meta">{{.CreatedAt.Format "2006-01-02"}}</div>
+        </td>
+        <td>
+          <b>{{.Customer}}</b>
+          <div class="meta">{{.Phone}} • {{.Email}}</div>
+        </td>
+        <td>
+          <b>{{.Application}}</b>
+          <div class="meta">{{.Supply}}</div>
+        </td>
+        <td>
+          <b>{{.BoardSize}}</b>
+          {{if .BoardType}}<div class="meta">{{.BoardType}}</div>{{end}}
+        </td>
+        <td>
+          {{if .Circuits}}<div style="font-size:12px;"><b>Circuits:</b> {{.Circuits}}</div>{{end}}
+          {{if .Protection}}<div style="font-size:12px;"><b>Protection:</b> {{.Protection}}</div>{{end}}
+          {{if .Automation}}<div style="font-size:12px;"><b>Automation:</b> {{.Automation}}</div>{{end}}
+          {{if .SpecialRequirements}}<div style="font-size:12px;color:var(--muted);"><b>Special:</b> {{.SpecialRequirements}}</div>{{end}}
+        </td>
+        <td>
+          {{if .FileName}}
+            <a href="/admin/db-requests/download?id={{.ID}}" target="_blank" class="btn sm blue" style="text-decoration:none;">
+              <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> {{.FileName}}
+            </a>
+          {{else}}
+            <span style="color:var(--muted);font-size:12px;">No file</span>
+          {{end}}
+        </td>
+        <td>
+          <span class="tag {{if eq .Status "Completed"}}green{{else if eq .Status "Quoted"}}blue{{else if eq .Status "Under Review"}}orange{{else}}dark{{end}}">
+            {{.Status}}
+          </span>
+        </td>
+        <td style="text-align:right;white-space:nowrap;">
+          <form hx-post="/admin/db-requests/status" hx-target="#dbRequestsTableContainer" style="display:inline-flex;gap:4px;">
+            <input type="hidden" name="id" value="{{.ID}}">
+            <select name="status" onchange="this.form.requestSubmit()" style="background:#080c11;color:white;border:1px solid #394758;border-radius:4px;padding:4px 6px;font-size:12px;">
+              <option value="Received" {{if eq .Status "Received"}}selected{{end}}>Received</option>
+              <option value="Under Review" {{if eq .Status "Under Review"}}selected{{end}}>Under Review</option>
+              <option value="Quoted" {{if eq .Status "Quoted"}}selected{{end}}>Quoted</option>
+              <option value="In Production" {{if eq .Status "In Production"}}selected{{end}}>In Production</option>
+              <option value="Completed" {{if eq .Status "Completed"}}selected{{end}}>Completed</option>
+            </select>
+          </form>
+        </td>
+      </tr>
+      {{else}}
+      <tr>
+        <td colspan="8" style="text-align:center;color:var(--muted);padding:30px;">
+          No custom DB requests submitted yet.
+        </td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,29 @@
+{{define "content"}}
+<div class="login" style="max-width:440px;margin:60px auto;">
+  <div class="panel" style="box-shadow:0 25px 90px rgba(0,0,0,0.6);border-color:#29435e;">
+    <div class="brand" style="font-size:22px;margin-bottom:16px;">
+      <b>PP</b> ELECTRICAL &amp; MAINTENANCE
+    </div>
+    <h2 style="margin:0 0 8px;">Store Manager Sign In</h2>
+    <p style="color:var(--muted);margin-bottom:20px;">
+      Sign in to manage product catalog, stock, quotes, and customer orders.
+    </p>
+
+    <div id="loginFeedback"></div>
+
+    <form hx-post="/admin/login" hx-target="#loginFeedback" hx-swap="innerHTML">
+      <div class="form">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="you@ppelectrical.co.za" autocomplete="email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+
+        <button type="submit" class="btn orange" style="width:100%;margin-top:20px;padding:12px;font-size:15px;">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Sign In to Store Manager
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{{end}}

@@ -1,0 +1,79 @@
+<div class="cards" style="margin-bottom:20px;">
+  <div class="stat"><small>Total Bookings</small><strong>{{.Total}}</strong></div>
+  <div class="stat"><small>Requested</small><strong style="color:var(--orange);">{{.Requested}}</strong></div>
+  <div class="stat"><small>Confirmed</small><strong style="color:var(--blue);">{{.Confirmed}}</strong></div>
+  <div class="stat"><small>Completed</small><strong style="color:var(--green);">{{.Completed}}</strong></div>
+</div>
+
+<div style="overflow-x:auto;">
+  <table>
+    <thead>
+      <tr>
+        <th>Booking #</th>
+        <th>Customer</th>
+        <th>Service</th>
+        <th>Date & Time</th>
+        <th>Site Address / Notes</th>
+        <th>Status</th>
+        <th style="text-align:right;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .Bookings}}
+      <tr>
+        <td>
+          <b>{{.Number}}</b>
+          <div class="meta">{{.CreatedAt.Format "2006-01-02"}}</div>
+        </td>
+        <td>
+          <b>{{.Customer}}</b>
+          <div class="meta">{{.Phone}} • {{.Email}}</div>
+        </td>
+        <td>
+          <span class="tag">{{.Service}}</span>
+        </td>
+        <td>
+          <b>{{.PreferredDate}}</b>
+          <div class="meta">{{.PreferredTime}}</div>
+        </td>
+        <td>
+          {{if .Address}}<div><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> {{.Address}}</div>{{end}}
+          {{if .Notes}}<div style="color:var(--muted);font-size:12px;margin-top:2px;">{{.Notes}}</div>{{end}}
+        </td>
+        <td>
+          <span class="tag {{if eq .Status "Completed"}}green{{else if eq .Status "Confirmed"}}blue{{else}}orange{{end}}">
+            {{.Status}}
+          </span>
+        </td>
+        <td style="text-align:right;white-space:nowrap;">
+          {{if ne .Status "Confirmed"}}
+            <button type="button" class="btn sm blue"
+              hx-post="/admin/bookings/status"
+              hx-vals='{"id": {{.ID}}, "status": "Confirmed"}'
+              hx-target="#adminBookingsContainer">Confirm</button>
+          {{end}}
+
+          {{if ne .Status "Completed"}}
+            <button type="button" class="btn sm orange"
+              hx-post="/admin/bookings/status"
+              hx-vals='{"id": {{.ID}}, "status": "Completed"}'
+              hx-target="#adminBookingsContainer">Complete</button>
+          {{end}}
+
+          <button type="button" class="btn sm danger"
+            hx-post="/admin/bookings/delete"
+            hx-vals='{"id": {{.ID}}}'
+            hx-confirm="Delete booking {{.Number}}?"
+            hx-target="#adminBookingsContainer" aria-label="Delete booking"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        </td>
+      </tr>
+      {{else}}
+      <tr>
+        <td colspan="7" style="text-align:center;color:var(--muted);padding:30px;">
+          No bookings recorded yet.
+        </td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>

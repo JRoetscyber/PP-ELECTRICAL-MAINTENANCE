@@ -1,0 +1,78 @@
+{{define "content"}}
+<section class="pageHero">
+  <div class="heroAtmosphere">
+    <div class="heroGlow glow1"></div>
+    <div class="heroGlow glow2"></div>
+    <div class="heroGridOverlay"></div>
+  </div>
+  <div class="wrap pageHeroContent">
+    <div class="heroBadge">
+      <span class="pulseDot"></span>
+      <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>SANS 10142-1 CERTIFIED &amp; DoL REGISTERED</span>
+    </div>
+    <h1 class="pageHeroTitle">{{if .Data.CMS.about_title.Value}}{{.Data.CMS.about_title.Value}}{{else}}About {{.Data.Business.Name}}{{end}}</h1>
+    <p class="pageHeroSubtitle">{{if .Data.CMS.about_subtitle.Value}}{{.Data.CMS.about_subtitle.Value}}{{else}}Delivering precision residential, commercial, and industrial electrical engineering, custom distribution boards, and solar solutions across Gauteng.{{end}}</p>
+    <div class="trustStrip">
+      <div class="trustPill"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg> DoL Registered Master Electricians</div>
+      <div class="trustPill"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> Custom DB Board Fabrication</div>
+      <div class="trustPill"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> 24/7 Emergency Call-outs</div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap aboutSection">
+  <div class="aboutGrid {{if not .Data.CMS.about_image.Value}}aboutGridSingle{{end}}">
+    {{if .Data.CMS.about_image.Value}}
+    <div class="aboutMediaCard">
+      <img src="{{.Data.CMS.about_image.Value}}" alt="{{.Data.Business.Name}}" class="aboutHeroImg" loading="lazy">
+    </div>
+    {{end}}
+
+    <div class="aboutContentCard panel">
+      <div class="sectionHeaderLeft">
+        <span class="sectionEyebrow">OUR STORY &amp; MISSION</span>
+        <h2>Engineering Safety, Reliability &amp; Clean Power</h2>
+      </div>
+      {{if .Data.CMS.about_body.Value}}
+      <p class="aboutBodyText">{{.Data.CMS.about_body.Value}}</p>
+      {{else}}
+      <p class="aboutBodyText">PP Electrical &amp; Maintenance is a Gauteng-based electrical contracting and engineering firm led by master electricians. From bespoke residential and industrial distribution boards to hybrid solar installations and 24/7 emergency fault finding, we build every system to strict SANS 10142-1 standards.</p>
+      {{end}}
+
+      <div class="aboutMetaGrid">
+        <div class="aboutMetaCard">
+          <div class="aboutMetaIcon">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <h3>Experience</h3>
+            <p>{{if .Data.CMS.about_experience.Value}}{{.Data.CMS.about_experience.Value}}{{else}}Over a decade of hands-on residential, commercial, and industrial 3-phase installations across Nigel, Pretoria, Centurion, Midrand &amp; Johannesburg.{{end}}</p>
+          </div>
+        </div>
+
+        <div class="aboutMetaCard">
+          <div class="aboutMetaIcon">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <div>
+            <h3>Certifications &amp; Compliance</h3>
+            <p>{{if .Data.CMS.about_certifications.Value}}{{.Data.CMS.about_certifications.Value}}{{else}}Department of Labour (DoL) Registered, ECA(SA) Member, SANS 10142-1 Compliance &amp; COC Issuing Authority.{{end}}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="aboutCtaRow">
+        <a href="/quotes" class="btn primary">
+          <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Request a Quote
+        </a>
+        <a href="/portfolio" class="btn secondary">
+          <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          View Completed Projects
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{{end}}

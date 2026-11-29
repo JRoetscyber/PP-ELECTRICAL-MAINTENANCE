@@ -1,0 +1,26 @@
+<div class="pudoSummaryCard">
+  <div class="pudoSummaryRow">
+    <span>Parcel Tier (Auto-Detected):</span>
+    <strong>{{.BoxSize}} (~{{printf "%.1f" .EstimatedKg}} kg)</strong>
+  </div>
+  <div class="pudoSummaryRow">
+    <span>Delivery Method:</span>
+    <strong>{{.MethodLabel}}</strong>
+  </div>
+  <div class="pudoSummaryRow">
+    <span>Estimated Transit:</span>
+    <span>{{.ETA}}</span>
+  </div>
+  <div class="pudoSummaryRow">
+    <span>Equipment Subtotal:</span>
+    <span>{{.SubtotalZAR}}</span>
+  </div>
+  <div class="pudoSummaryRow">
+    <span>PUDO Shipping Fee:</span>
+    <strong style="color:var(--blue);">{{if eq .Cost 0.0}}FREE (R 0.00){{else}}{{.FormattedCost}}{{end}}</strong>
+  </div>
+  <div class="pudoSummaryTotal">
+    <span>Grand Total (incl. Shipping &amp; VAT):</span>
+    <strong style="color:var(--orange);font-size:20px;">{{.GrandTotalZAR}}</strong>
+  </div>
+</div>

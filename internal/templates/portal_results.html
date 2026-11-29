@@ -1,0 +1,128 @@
+<div style="margin-top:24px;">
+  <div class="cards">
+    <div class="stat"><small>My Quotes</small><strong>{{len .Quotes}}</strong></div>
+    <div class="stat"><small>My Invoices</small><strong>{{len .Invoices}}</strong></div>
+    <div class="stat"><small>My Orders</small><strong>{{len .Orders}}</strong></div>
+    <div class="stat"><small>My Bookings</small><strong>{{len .Bookings}}</strong></div>
+    <div class="stat"><small>My COCs</small><strong>{{len .COCs}}</strong></div>
+  </div>
+
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px;">
+    <!-- Quotes -->
+    <div class="panel">
+      <h2>My Quotes</h2>
+      {{if .Quotes}}
+        {{range .Quotes}}
+        <div class="cartLine">
+          <div>
+            <b>{{.Number}}</b>
+            <div>{{.JobType}}</div>
+            <div style="color:var(--muted);font-size:12px;">{{.FormattedTotal}} • <span class="tag {{if eq .Status "Accepted"}}green{{else}}orange{{end}}">{{.Status}}</span></div>
+          </div>
+          <button type="button" class="btn sm blue"
+            hx-get="/quotes/preview?id={{.ID}}"
+            hx-target="#modalContainer">View / Print</button>
+        </div>
+        {{end}}
+      {{else}}
+        <p style="color:var(--muted);">No quotes found for this email address.</p>
+      {{end}}
+    </div>
+
+    <!-- Invoices -->
+    <div class="panel">
+      <h2>My Invoices & Payments</h2>
+      {{if .Invoices}}
+        {{range .Invoices}}
+        <div class="cartLine">
+          <div>
+            <b>{{.Number}}</b>
+            <div>{{.JobType}}</div>
+            <div style="color:var(--muted);font-size:12px;">
+              {{.FormattedTotal}} • 
+              <span class="tag {{if eq .Status "Paid"}}green{{else}}orange{{end}}">{{.Status}}</span>
+              {{if .DueDate}} • Due: {{.DueDate}}{{end}}
+            </div>
+          </div>
+          <button type="button" class="btn sm blue"
+            hx-get="/invoices/preview?id={{.ID}}"
+            hx-target="#modalContainer">View / Pay</button>
+        </div>
+        {{end}}
+      {{else}}
+        <p style="color:var(--muted);">No invoices found for this email address.</p>
+      {{end}}
+    </div>
+
+    <!-- Orders -->
+    <div class="panel">
+      <h2>My EFT Shop Orders</h2>
+      {{if .Orders}}
+        {{range .Orders}}
+        <div class="cartLine">
+          <div>
+            <b>{{.OrderNumber}}</b>
+            <div style="color:var(--muted);font-size:12px;">
+              {{.FormattedTotal}} • <span class="tag {{if eq .Status "Paid"}}green{{else}}orange{{end}}">{{.Status}}</span>
+            </div>
+            <div style="color:var(--muted);font-size:11px;margin-top:2px;">Placed on {{.CreatedAt.Format "2006-01-02"}}</div>
+          </div>
+          <span class="tag {{if eq .Status "Paid"}}green{{else}}orange{{end}}">{{.Status}}</span>
+        </div>
+        {{end}}
+      {{else}}
+        <p style="color:var(--muted);">No shop orders found for this email address.</p>
+      {{end}}
+    </div>
+
+    <!-- Bookings -->
+    <div class="panel">
+      <h2>My Bookings & Visits</h2>
+      {{if .Bookings}}
+        {{range .Bookings}}
+        <div class="cartLine">
+          <div>
+            <b>{{.Number}}</b>
+            <div>{{.Service}}</div>
+            <div style="color:var(--muted);font-size:12px;">
+              <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> {{.PreferredDate}} at {{.PreferredTime}}
+            </div>
+          </div>
+          <span class="tag {{if eq .Status "Completed"}}green{{else if eq .Status "Confirmed"}}blue{{else}}orange{{end}}">
+            {{.Status}}
+          </span>
+        </div>
+        {{end}}
+      {{else}}
+        <p style="color:var(--muted);">No scheduled bookings found for this email address.</p>
+      {{end}}
+    </div>
+
+    <!-- COCs -->
+    <div class="panel" style="grid-column: 1 / -1;">
+      <h2>My Certificates of Compliance & Documents</h2>
+      {{if .COCs}}
+        {{range .COCs}}
+        <div class="cartLine">
+          <div>
+            <b style="color:var(--orange);">Certificate: {{.COCNumber}}</b>
+            <div>Project: {{.Job}}</div>
+            <div style="color:var(--muted);font-size:12px;">Issued on {{.IssueDate}} by {{.IssuedBy}}</div>
+          </div>
+          <div>
+            {{if .FileName}}
+              <a href="/cocs/download?id={{.ID}}" target="_blank" class="btn blue sm" style="text-decoration:none;">
+                <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Download {{.FileName}}
+              </a>
+            {{else}}
+              <span class="tag green">Certificate on Record</span>
+            {{end}}
+          </div>
+        </div>
+        {{end}}
+      {{else}}
+        <p style="color:var(--muted);">No compliance certificates on record for this email.</p>
+      {{end}}
+    </div>
+  </div>
+</div>

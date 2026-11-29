@@ -1,0 +1,66 @@
+<div style="overflow-x:auto;">
+  <table>
+    <thead>
+      <tr>
+        <th>Order #</th>
+        <th>Customer</th>
+        <th>Delivery Address</th>
+        <th>Total Amount</th>
+        <th>Payment Ref</th>
+        <th>Status</th>
+        <th style="text-align:right;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .}}
+      <tr>
+        <td>
+          <b style="color:var(--orange);">{{.OrderNumber}}</b>
+          <div class="meta">{{.CreatedAt.Format "2006-01-02 15:04"}}</div>
+        </td>
+        <td>
+          <b>{{.CustomerName}}</b>
+          <div class="meta">{{.Phone}} • {{.Email}}</div>
+        </td>
+        <td>
+          <div>{{.DeliveryAddress}}</div>
+          {{if .Notes}}<div class="meta">Notes: {{.Notes}}</div>{{end}}
+        </td>
+        <td>
+          <b>{{.FormattedTotal}}</b>
+        </td>
+        <td>
+          {{if .PaymentReference}}
+            <span style="color:var(--green);font-weight:bold;">{{.PaymentReference}}</span>
+          {{else}}
+            <span style="color:var(--muted);font-size:12px;">Awaiting POP</span>
+          {{end}}
+        </td>
+        <td>
+          <span class="tag {{if eq .Status "Completed"}}green{{else if eq .Status "Paid"}}blue{{else if eq .Status "Dispatched"}}blue{{else}}orange{{end}}">
+            {{.Status}}
+          </span>
+        </td>
+        <td style="text-align:right;white-space:nowrap;">
+          <form hx-post="/admin/orders/status" hx-target="#adminOrdersTable" style="display:inline-flex;gap:4px;">
+            <input type="hidden" name="id" value="{{.ID}}">
+            <select name="status" onchange="this.form.requestSubmit()" style="background:#080c11;color:white;border:1px solid #394758;border-radius:4px;padding:4px 6px;font-size:12px;">
+              <option value="Pending EFT" {{if eq .Status "Pending EFT"}}selected{{end}}>Pending EFT</option>
+              <option value="Paid" {{if eq .Status "Paid"}}selected{{end}}>Paid (POP Verified)</option>
+              <option value="Dispatched" {{if eq .Status "Dispatched"}}selected{{end}}>Dispatched</option>
+              <option value="Completed" {{if eq .Status "Completed"}}selected{{end}}>Completed</option>
+              <option value="Cancelled" {{if eq .Status "Cancelled"}}selected{{end}}>Cancelled</option>
+            </select>
+          </form>
+        </td>
+      </tr>
+      {{else}}
+      <tr>
+        <td colspan="7" style="text-align:center;color:var(--muted);padding:30px;">
+          No EFT shop orders recorded yet.
+        </td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>

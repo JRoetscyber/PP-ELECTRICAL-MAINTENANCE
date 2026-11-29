@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{.Title}}</title>
+  <meta name="description" content="PP Electrical &amp; Maintenance — SANS 10142-1 certified residential, commercial &amp; industrial electrical engineering, custom distribution boards, solar inverters, COCs, and 24/7 emergency call-outs across Gauteng, South Africa.">
+  <meta property="og:title" content="{{.Title}}">
+  <meta property="og:description" content="SANS 10142-1 certified electricians in Gauteng. Custom DB boards, solar &amp; inverter backups, commercial 3-phase installations, COCs, and electrical hardware shop.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{.Title}}">
+  <meta name="twitter:description" content="SANS 10142-1 certified electricians in Gauteng. Custom DB boards, solar &amp; inverter backups, COCs, and 24/7 emergency repairs.">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/responsive.css">
+  <link rel="stylesheet" href="/static/css/responsive-mobile.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["Electrician", "LocalBusiness"],
+    "name": "{{.Business.Name}}",
+    "description": "SANS 10142-1 certified residential, commercial, and industrial electrical engineering, custom distribution board fabrication, solar inverter systems, and 24/7 emergency repairs.",
+    "telephone": "{{.Business.Phone}}",
+    "email": "{{.Business.Email}}",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Nigel",
+      "addressRegion": "Gauteng",
+      "addressCountry": "ZA"
+    },
+    "areaServed": ["Nigel", "Pretoria", "Centurion", "Midrand", "Sandton", "Gauteng"],
+    "openingHours": "Mo-Sa 07:00-18:00"
+  }
+  </script>
+  <script src="/static/js/htmx.min.js"></script>
+</head>
+<body hx-boost="true">
+
+<div class="publicBar">
+  <div class="wrap">
+    <span>{{cmsVal .CMS "business_area" .Business.Area}} • {{cmsVal .CMS "tagline" .Business.Tagline}}</span>
+    <span class="publicBarContact">
+      <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      {{cmsVal .CMS "emergency_phone" .Business.Phone}} •
+      <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      {{cmsVal .CMS "contact_email" .Business.Email}}
+    </span>
+  </div>
+</div>
+
+<header>
+  <div class="bar">
+    <a href="/" class="brand">
+      <span class="brandIcon"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+      <span class="brandText"><b>PP</b> ELECTRICAL &amp; MAINTENANCE</span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="publicNav desktopOnly">
+      <a href="/" class="{{if eq .ActiveNav "home"}}active{{end}}">Home</a>
+      <a href="/about" class="{{if eq .ActiveNav "about"}}active{{end}}">About</a>
+      <a href="/shop" class="{{if eq .ActiveNav "shop"}}active{{end}}">Shop</a>
+      <a href="/portfolio" class="{{if eq .ActiveNav "portfolio"}}active{{end}}">Projects</a>
+      <a href="/custom-db" class="{{if eq .ActiveNav "db"}}active{{end}}">Custom DBs</a>
+      <a href="/quotes" class="cta"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Get a Quote</a>
+      <a href="/bookings" class="{{if eq .ActiveNav "bookings"}}active{{end}}">Book</a>
+      <a href="/portal" class="{{if eq .ActiveNav "portal"}}active{{end}}">Portal</a>
+      <a href="/cart" class="{{if eq .ActiveNav "cart"}}active{{end}}">
+        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Cart <span id="cartCount" class="nav-badge">{{.CartCount}}</span>
+      </a>
+      {{if .IsAdmin}}
+        <a href="/admin" class="btn sm dark">Admin ({{.User.FullName}})</a>
+        <a href="/admin/logout" hx-boost="false" class="btn sm danger">Log out</a>
+      {{else}}
+        <a href="/admin/login" class="btn sm dark">Admin</a>
+      {{end}}
+    </nav>
+
+    <!-- Mobile Header Bar Elements -->
+    <div class="mobileHeaderActions mobileOnly">
+      <a href="/cart" class="mobileCartIcon" aria-label="Shopping Cart">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span id="cartCountMobile" class="nav-badge">{{.CartCount}}</span>
+      </a>
+      <button type="button" class="mobileMenuToggle" onclick="toggleMobileNav()" aria-label="Toggle navigation">
+        <span class="bar1"></span>
+        <span class="bar2"></span>
+        <span class="bar3"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Drawer -->
+  <nav id="mobileDrawer" class="mobileDrawer">
+    <a href="/" class="{{if eq .ActiveNav "home"}}active{{end}}" onclick="closeMobileNav()"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Home</a>
+    <a href="/about" class="{{if eq .ActiveNav "about"}}active{{end}}" onclick="closeMobileNav()"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> About Us</a>
+    <a href="/shop" class="{{if eq .ActiveNav "shop"}}active{{end}}" onclick="closeMobileNav()"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Electrical Shop</a>
+    <a href="/portfolio" class="{{if eq .ActiveNav "portfolio"}}active{{end}}" onclick="closeMobileNav()"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg> Portfolio &amp; Case Studies</a>
+    <a href="/custom-db" class="{{if eq .ActiveNav "db"}}active{{end}}" onclick="closeMobileNav()"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> Custom DB Requests</a>
+    <a href="/quotes" class="cta" onclick="closeMobileNav()"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Get an Instant Quote</a>
+    <a href="/bookings" class="{{if eq .ActiveNav "bookings"}}active{{end}}" onclick="closeMobileNav()"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Book Site Visit / Call-out</a>
+    <a href="/portal" class="{{if eq .ActiveNav "portal"}}active{{end}}" onclick="closeMobileNav()"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Customer Portal</a>
+    <a href="/cart" class="{{if eq .ActiveNav "cart"}}active{{end}}" onclick="closeMobileNav()"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> Shopping Cart ({{.CartCount}})</a>
+    <div style="border-top:1px solid var(--line);margin:8px 0;padding-top:8px;">
+      {{if .IsAdmin}}
+        <a href="/admin" class="btn sm dark" style="margin-bottom:6px;" onclick="closeMobileNav()"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg> Dashboard</a>
+        <a href="/admin/portfolio" class="btn sm dark" style="margin-bottom:6px;" onclick="closeMobileNav()"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg> Portfolio CMS</a>
+        <a href="/admin/cms" class="btn sm dark" style="margin-bottom:6px;" onclick="closeMobileNav()"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Site Content CMS</a>
+        <a href="/admin/logout" hx-boost="false" class="btn sm danger" onclick="closeMobileNav()">Log Out</a>
+      {{else}}
+        <a href="/admin/login" class="btn sm dark" onclick="closeMobileNav()"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Admin Login</a>
+      {{end}}
+    </div>
+  </nav>
+</header>
+
+<main>
+  {{template "content" .}}
+</main>
+
+<footer class="siteFooter">
+  <div class="wrap footerGrid">
+    <div class="footerCol brandCol">
+      <div class="footerLogo">
+        <span class="fIcon"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+        <b>PP</b> ELECTRICAL &amp; MAINTENANCE
+      </div>
+      <p class="footerBio">
+        {{cmsVal .CMS "company_bio" "Professional electrical engineering, custom distribution board fabrication, and code-compliant residential & commercial installations. Fully certified under SANS 10142-1."}}
+      </p>
+      <div class="footerBadges">
+        <span class="fBadge"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> DoL Registered</span>
+        <span class="fBadge"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> ECA(SA) Member</span>
+        <span class="fBadge"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> SANS 10142-1</span>
+      </div>
+    </div>
+
+    <div class="footerCol">
+      <h4>Quick Links</h4>
+      <ul class="footerLinks">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/shop">Electrical Shop &amp; Parts</a></li>
+        <li><a href="/portfolio">Portfolio &amp; Case Studies</a></li>
+        <li><a href="/quotes">Instant Quote Builder</a></li>
+        <li><a href="/portal">Customer Portal</a></li>
+      </ul>
+    </div>
+
+    <div class="footerCol">
+      <h4>Electrical Services</h4>
+      <ul class="footerLinks">
+        <li><a href="/quotes?desc=Residential+Wiring">Residential Wiring &amp; Plugs</a></li>
+        <li><a href="/quotes?desc=Commercial+Installations">Commercial 3-Phase Power</a></li>
+        <li><a href="/quotes?desc=Emergency+Repairs">24/7 Emergency Fault Repairs</a></li>
+        <li><a href="/custom-db">Custom DB Board Design</a></li>
+        <li><a href="/quotes?desc=Solar+Backup">Solar Inverters &amp; Batteries</a></li>
+        <li><a href="/cocs">Certificates of Compliance (COC)</a></li>
+      </ul>
+    </div>
+
+    <div class="footerCol">
+      <h4>Emergency &amp; Contact</h4>
+      <div class="footerContact">
+        <p><strong><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Phone / Emergency:</strong> <a href="tel:0826101136">{{cmsVal .CMS "emergency_phone" .Business.Phone}}</a></p>
+        <p><strong><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> WhatsApp:</strong> <a href="https://wa.me/27826101136" target="_blank">{{cmsVal .CMS "emergency_phone" .Business.Phone}}</a></p>
+        <p><strong><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Email:</strong> <a href="mailto:{{cmsVal .CMS "contact_email" .Business.Email}}">{{cmsVal .CMS "contact_email" .Business.Email}}</a></p>
+        <p><strong><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Service Area:</strong> {{cmsVal .CMS "business_area" "Pretoria, Centurion, Midrand, Sandton & Greater Gauteng"}}</p>
+        <p><strong><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Hours:</strong> {{cmsVal .CMS "footer_hours" "Mon - Sat: 07:00 - 18:00 (24/7 Emergency Line)"}}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footerLegalNotice">
+    <div class="wrap footerLegalWrap">
+      <p>
+        <strong>POPIA Compliance &amp; Data Collection Notice (Act 4 of 2013):</strong>
+        PP Electrical &amp; Maintenance collects and processes personal information (such as your name, contact details, site address, and uploaded DB schematics) strictly to prepare quotes, issue SANS 10142-1 Certificates of Compliance, schedule call-outs, and fulfil orders. We never sell your data. This site uses only essential first-party cookies (<code>pp_cart</code>, <code>pp_session</code>) with zero third-party ad trackers.
+      </p>
+      <div class="footerLegalLinks">
+        <a href="/privacy-policy">Privacy &amp; POPIA Policy</a>
+        <span>•</span>
+        <a href="/cookie-policy">Cookie &amp; Data Policy</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footerBottom">
+    <div class="wrap footerBottomWrap">
+      <p>{{cmsVal .CMS "footer_copyright" "© 2026 PP Electrical & Maintenance. All rights reserved. SANS 10142-1 Certified Electricians."}}</p>
+      <a href="https://jo4.co.za/" target="_blank" rel="noopener noreferrer" class="jo4Credit" aria-label="Built by JO4">
+        <img src="/static/img/jo4-logo.webp" alt="JO4 Logo" class="jo4Logo" width="90" height="84" loading="lazy">
+        <span class="jo4Text">BUILT BY JO4</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky Mobile Bottom Lead & Quick Actions Bar -->
+<div class="mobileBottomBar mobileOnly">
+  <a href="tel:0826101136" class="mBarItem">
+    <span class="mIcon"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+    <span>Call</span>
+  </a>
+  <a href="https://wa.me/27826101136?text=Hi%20Pedrie,%20I'm%20contacting%20you%20from%20your%20website%20for%20an%20electrical%20quote." target="_blank" class="mBarItem whatsapp">
+    <span class="mIcon"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+    <span>WhatsApp</span>
+  </a>
+  <a href="/quotes" class="mBarItem quote">
+    <span class="mIcon"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+    <span>Get Quote</span>
+  </a>
+  <a href="/cart" class="mBarItem">
+    <span class="mIcon"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>
+    <span>Cart (<span id="cartCountBottom">{{.CartCount}}</span>)</span>
+  </a>
+</div>
+
+<!-- Container for HTMX Modal Dialogs -->
+<div id="modalContainer"></div>
+
+<!-- POPIA & Essential Cookie Notice Banner -->
+<div id="cookieBanner" class="cookieBanner" style="display:none;" role="dialog" aria-label="Cookie and POPIA Notice">
+  <div class="cookieBannerText">
+    <strong>POPIA &amp; Cookie Notice:</strong> We use only essential cookies (<code>pp_cart</code> &amp; <code>pp_session</code>) and collect submitted contact/project details strictly to process quotes, bookings, COCs, and orders under the South African POPIA Act.
+    <a href="/privacy-policy">Privacy &amp; POPIA Policy</a> • <a href="/cookie-policy">Cookie Policy</a>
+  </div>
+  <button type="button" class="btn sm orange" onclick="acceptCookies()">Accept &amp; Continue</button>
+</div>
+
+<script>
+  function acceptCookies() {
+    try { localStorage.setItem('pp_cookie_consent', '1'); } catch (e) {}
+    const b = document.getElementById('cookieBanner');
+    if (b) b.style.display = 'none';
+  }
+  (function() {
+    try {
+      if (!localStorage.getItem('pp_cookie_consent')) {
+        const b = document.getElementById('cookieBanner');
+        if (b) b.style.display = 'flex';
+      }
+    } catch (e) {}
+  })();
+  function closeModal() {
+    const el = document.getElementById('modalContainer');
+    if (el) el.innerHTML = '';
+  }
+
+  function toggleMobileNav() {
+    const drawer = document.getElementById('mobileDrawer');
+    const toggle = document.querySelector('.mobileMenuToggle');
+    if (drawer) {
+      drawer.classList.toggle('open');
+    }
+    if (toggle) {
+      toggle.classList.toggle('active');
+    }
+  }
+
+  function closeMobileNav() {
+    const drawer = document.getElementById('mobileDrawer');
+    const toggle = document.querySelector('.mobileMenuToggle');
+    if (drawer) {
+      drawer.classList.remove('open');
+    }
+    if (toggle) {
+      toggle.classList.remove('active');
+    }
+  }
+
+  // Update mobile cart badges when HTMX swaps cartCount
+  document.body.addEventListener('htmx:afterSwap', function(evt) {
+    const countEl = document.getElementById('cartCount');
+    if (countEl) {
+      const val = countEl.textContent.trim();
+      const mTop = document.getElementById('cartCountMobile');
+      const mBottom = document.getElementById('cartCountBottom');
+      if (mTop) mTop.textContent = val;
+      if (mBottom) mBottom.textContent = val;
+    }
+  });
+</script>
+
+</body>
+</html>

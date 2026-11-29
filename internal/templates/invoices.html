@@ -1,0 +1,67 @@
+{{define "content"}}
+<div class="wrap">
+  <div class="title">
+    <div>
+      <h1>Invoices & Payments</h1>
+      <p>Track customer invoices, due dates, outstanding balances, and Capitec EFT payment records.</p>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="stat">
+      <small>Total Invoices</small>
+      <strong>{{.Data.TotalCount}}</strong>
+    </div>
+    <div class="stat">
+      <small>Outstanding Balance</small>
+      <strong style="color:var(--orange);">{{formatMoney .Data.Outstanding}}</strong>
+    </div>
+    <div class="stat">
+      <small>Total Paid</small>
+      <strong style="color:var(--green);">{{formatMoney .Data.Paid}}</strong>
+    </div>
+    <div class="stat">
+      <small>Overdue Invoices</small>
+      <strong style="color:var(--red);">{{.Data.Overdue}}</strong>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h2>Invoice Register</h2>
+    <div id="invoiceTableContainer">
+      {{template "invoice_table_partial.html" .Data}}
+    </div>
+  </section>
+</div>
+
+<!-- Forms for prompt actions -->
+<form id="dueDateForm" hx-post="/invoices/due-date" hx-target="#invoiceTableContainer" style="display:none;">
+  <input type="hidden" name="id" id="dueInvoiceId">
+  <input type="hidden" name="due_date" id="dueInvoiceDate">
+</form>
+
+<form id="paymentForm" hx-post="/invoices/payment" hx-target="#invoiceTableContainer" style="display:none;">
+  <input type="hidden" name="id" id="payInvoiceId">
+  <input type="hidden" name="reference" id="payInvoiceRef">
+</form>
+
+<script>
+function promptDueDate(id) {
+  const d = prompt("Enter payment due date (YYYY-MM-DD):", new Date().toISOString().slice(0, 10));
+  if (d) {
+    document.getElementById('dueInvoiceId').value = id;
+    document.getElementById('dueInvoiceDate').value = d;
+    htmx.trigger('#dueDateForm', 'submit');
+  }
+}
+
+function promptPayment(id, invNum) {
+  const ref = prompt("Enter EFT / bank reference for " + invNum + ":", "EFT-");
+  if (ref) {
+    document.getElementById('payInvoiceId').value = id;
+    document.getElementById('payInvoiceRef').value = ref;
+    htmx.trigger('#paymentForm', 'submit');
+  }
+}
+</script>
+{{end}}

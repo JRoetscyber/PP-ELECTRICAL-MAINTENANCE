@@ -1,0 +1,66 @@
+{{define "content"}}
+<div class="wrap">
+  <div class="title">
+    <div>
+      <h1>Certificates of Compliance (COCs) & Documents</h1>
+      <p>Manage official electrical COCs, test reports, and compliance certificates for your clients.</p>
+    </div>
+  </div>
+
+  <div class="notice">
+    <b><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg> SANS Compliance:</b> Register Certificate of Compliance numbers, attach signed test reports or digital copies, and grant immediate viewing and download access to authorized clients via the Customer Portal.
+  </div>
+
+  <div class="grid">
+    <!-- Form -->
+    <section class="panel form">
+      <h2>Add / Register COC</h2>
+      <form hx-post="/cocs/save" hx-encoding="multipart/form-data" hx-target="#cocsTableContainer" hx-on::after-request="if(event.detail.successful) this.reset()">
+        
+        <label>Customer / Company *</label>
+        <input type="text" name="customer" required placeholder="Customer or company">
+
+        <label>Customer Email *</label>
+        <input type="email" name="email" required placeholder="customer@example.com">
+
+        <label>Job / Installation Description *</label>
+        <input type="text" name="job" required placeholder="e.g. DB Upgrade, 10kW Solar Installation, Factory Rewire">
+
+        <div class="row">
+          <div>
+            <label>COC Certificate Number *</label>
+            <input type="text" name="coc_number" required placeholder="e.g. COC-2026-9812">
+          </div>
+          <div>
+            <label>Issue Date *</label>
+            <input type="date" name="issue_date" required>
+          </div>
+        </div>
+
+        <label>Registered Electrician / Company *</label>
+        <input type="text" name="issued_by" value="PP Electrical & Maintenance" required placeholder="Authorised person / wireman licence">
+
+        <label>Notes / Installation Details</label>
+        <textarea name="notes" placeholder="Optional notes regarding the test report, master switch rating, test readings..."></textarea>
+
+        <label>Attach Certificate File (PDF / Image)</label>
+        <input type="file" name="file" accept=".pdf,.png,.jpg,.jpeg">
+
+        <div style="margin-top:20px;">
+          <button type="submit" class="btn orange" style="width:100%;">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg> Save Certificate of Compliance
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Table -->
+    <section class="panel">
+      <h2>COC Register</h2>
+      <div id="cocsTableContainer">
+        {{template "admin_cocs_partial.html" .Data}}
+      </div>
+    </section>
+  </div>
+</div>
+{{end}}
