@@ -270,6 +270,7 @@ func migrate(db *sql.DB) error {
 	_, _ = db.Exec("CREATE INDEX IF NOT EXISTS idx_products_source_ext ON products(source, external_id)")
 	_, _ = db.Exec("CREATE INDEX IF NOT EXISTS idx_products_category ON products(category)")
 	_, _ = db.Exec("CREATE INDEX IF NOT EXISTS idx_products_stock ON products(stock)")
+	_, _ = db.Exec("UPDATE products SET image_path = REPLACE(image_path, '/static/uploads/products/keyelectric/', '/uploads/products/keyelectric/') WHERE image_path LIKE '/static/uploads/products/keyelectric/%'")
 
 	// Backfill any products missing a slug
 	pRows, err := db.Query("SELECT id, name FROM products WHERE slug IS NULL OR slug = ''")

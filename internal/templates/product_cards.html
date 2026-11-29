@@ -1,7 +1,7 @@
 {{range .}}
 <div class="productCardFigma">
   <div class="productThumbFigma">
-    <a href="{{.DetailURL}}" class="productThumbLink {{if .ImagePath}}hasImg{{else}}noImg{{end}}">
+    <a href="{{.DetailURL}}" class="productThumbLink">
       {{if .ImagePath}}
         <img src="{{.ImagePath}}" alt="{{.Name}}" loading="lazy" decoding="async" class="productImg">
       {{else}}
