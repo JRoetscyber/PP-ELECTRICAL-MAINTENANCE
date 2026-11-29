@@ -67,39 +67,51 @@
       </div>
     </div>
 
-    <!-- Search & Category Filters -->
-    <div class="shopFilterBar">
+    <!-- Search, Category & Price Filters -->
+    <form method="GET" action="/shop" class="shopFilterBar" id="shopFilterForm">
       <div class="searchWrapper">
         <span class="searchIcon"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-        <input type="text" id="shopSearch" name="q" placeholder="Search equipment by name, specification, or type..." 
+        <input type="text" id="shopSearch" name="q" placeholder="Search equipment by name, specification, or type..."
           value="{{.Data.SearchQuery}}"
           hx-get="/shop/products"
-          hx-trigger="keyup changed delay:200ms"
+          hx-trigger="keyup changed delay:250ms"
           hx-target="#shopProducts"
-          hx-include="#shopCat, #shopSearch"
+          hx-include="#shopFilterForm"
           class="searchInput">
       </div>
 
-      <div class="categoryPillBar">
-        <button type="button" 
-                class="catPill {{if eq .Data.SelectedCat ""}}active{{end}}"
-                hx-get="/shop/products?cat="
-                hx-target="#shopProducts"
-                onclick="selectShopCat('', this)">
-          All Hardware ({{.Data.TotalCount}})
-        </button>
-        {{range .Data.Categories}}
-          <button type="button" 
-                  class="catPill {{if eq . $.Data.SelectedCat}}active{{end}}"
-                  hx-get="/shop/products?cat={{.}}"
-                  hx-target="#shopProducts"
-                  onclick="selectShopCat('{{.}}', this)">
-            {{.}}
-          </button>
+      <div class="shopControlsRow">
+        <select name="cat" id="shopCat" class="shopSelect" onchange="this.form.submit()">
+          <option value="">All Categories ({{.Data.TotalCount}})</option>
+          {{range .Data.Categories}}
+            <option value="{{.}}" {{if eq . $.Data.SelectedCat}}selected{{end}}>{{.}}</option>
+          {{end}}
+        </select>
+
+        <div class="shopPriceGroup">
+          <input type="number" name="min_price" min="0" step="any" placeholder="Min R" value="{{.Data.MinPrice}}" class="shopPriceInput">
+          <span class="shopPriceSep">–</span>
+          <input type="number" name="max_price" min="0" step="any" placeholder="Max R" value="{{.Data.MaxPrice}}" class="shopPriceInput">
+        </div>
+
+        <select name="sort" class="shopSelect" onchange="this.form.submit()">
+          <option value="" {{if eq .Data.SortBy ""}}selected{{end}}>Sort: In Stock First</option>
+          <option value="price_asc" {{if eq .Data.SortBy "price_asc"}}selected{{end}}>Price: Low to High</option>
+          <option value="price_desc" {{if eq .Data.SortBy "price_desc"}}selected{{end}}>Price: High to Low</option>
+          <option value="newest" {{if eq .Data.SortBy "newest"}}selected{{end}}>Sort: Newest</option>
+        </select>
+
+        <label class="shopStockToggle">
+          <input type="checkbox" name="in_stock" value="1" {{if .Data.InStockOnly}}checked{{end}} onchange="this.form.submit()">
+          <span>In Stock Only</span>
+        </label>
+
+        <button type="submit" class="btn orange sm">Apply</button>
+        {{if or .Data.SelectedCat .Data.SearchQuery .Data.MinPrice .Data.MaxPrice .Data.SortBy .Data.InStockOnly}}
+          <a href="/shop" class="btn dark sm">Clear</a>
         {{end}}
       </div>
-      <input type="hidden" id="shopCat" name="cat" value="{{.Data.SelectedCat}}">
-    </div>
+    </form>
 
     <!-- Products Grid -->
     <div id="shopProducts" class="productsGridFigma">
@@ -109,11 +121,11 @@
     {{if gt .Data.TotalPages 1}}
     <div id="shopPagination" style="display:flex;justify-content:center;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap;">
       {{if gt .Data.Page 1}}
-        <a href="/shop?cat={{.Data.SelectedCat}}&q={{.Data.SearchQuery}}&page={{.Data.PrevPage}}" class="btn dark sm">&larr; Previous</a>
+        <a href="/shop?cat={{.Data.SelectedCat}}&q={{.Data.SearchQuery}}&min_price={{.Data.MinPrice}}&max_price={{.Data.MaxPrice}}&sort={{.Data.SortBy}}{{if .Data.InStockOnly}}&in_stock=1{{end}}&page={{.Data.PrevPage}}" class="btn dark sm">&larr; Previous</a>
       {{end}}
       <span style="color:var(--muted);font-size:13px;font-weight:700;">Page {{.Data.Page}} of {{.Data.TotalPages}} ({{.Data.TotalCount}} items)</span>
       {{if lt .Data.Page .Data.TotalPages}}
-        <a href="/shop?cat={{.Data.SelectedCat}}&q={{.Data.SearchQuery}}&page={{.Data.NextPage}}" class="btn orange sm">Next &rarr;</a>
+        <a href="/shop?cat={{.Data.SelectedCat}}&q={{.Data.SearchQuery}}&min_price={{.Data.MinPrice}}&max_price={{.Data.MaxPrice}}&sort={{.Data.SortBy}}{{if .Data.InStockOnly}}&in_stock=1{{end}}&page={{.Data.NextPage}}" class="btn orange sm">Next &rarr;</a>
       {{end}}
     </div>
     {{end}}
@@ -121,12 +133,4 @@
   </div>
 
 </div>
-
-<script>
-function selectShopCat(catName, btn) {
-  document.getElementById('shopCat').value = catName;
-  document.querySelectorAll('.categoryPillBar .catPill').forEach(el => el.classList.remove('active'));
-  btn.classList.add('active');
-}
-</script>
 {{end}}

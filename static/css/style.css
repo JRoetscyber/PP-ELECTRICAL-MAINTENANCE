@@ -2042,6 +2042,55 @@ th {
   box-shadow: 0 0 18px var(--blue-glow);
 }
 
+.shopControlsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 12px;
+}
+.shopSelect {
+  background: rgba(10, 17, 30, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 190px;
+}
+.shopPriceGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.shopPriceInput {
+  width: 96px;
+  background: rgba(10, 17, 30, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 13px;
+}
+.shopPriceSep {
+  color: var(--muted);
+  font-weight: 700;
+}
+.shopStockToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #cbd5e1;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(10, 17, 30, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+}
+
 /* Modern Products Grid & Cards */
 .productsGridFigma {
   display: grid;

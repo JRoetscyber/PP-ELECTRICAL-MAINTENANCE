@@ -21,10 +21,13 @@ import (
 	"p3_website/internal/templates"
 )
 
+var assetVersion = strconv.FormatInt(time.Now().Unix(), 10)
+
 // BaseData holds common template variables
 type BaseData struct {
 	Title            string
 	ActiveNav        string
+	AssetVersion     string
 	Business         config.BusinessInfo
 	CMS              map[string]database.SiteContent
 	TurnstileSiteKey string
@@ -43,6 +46,7 @@ func Render(w http.ResponseWriter, r *http.Request, tmplName string, data interf
 	baseData := BaseData{
 		Title:            title,
 		ActiveNav:        activeNav,
+		AssetVersion:     assetVersion,
 		Business:         config.Business,
 		CMS:              GetSiteContentsMap(),
 		TurnstileSiteKey: GetTurnstileSiteKey(),

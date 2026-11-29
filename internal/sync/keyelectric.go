@@ -31,7 +31,7 @@ const (
 	minDelayMS       = 1000 // never faster than 1 RPS
 	perPage          = 50
 	maxImageBytes    = 5 * 1024 * 1024
-	imageRelDir      = "static/uploads/products/keyelectric"
+	imageRelDir      = "uploads/products/keyelectric"
 )
 
 type SyncStatus struct {

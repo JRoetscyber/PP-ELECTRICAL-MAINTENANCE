@@ -3,6 +3,7 @@ package handlers
 import (
 	"database/sql"
 	"net/http"
+	"strconv"
 	"strings"
 
 	"p3_website/internal/database"
@@ -13,6 +14,10 @@ type ShopViewData struct {
 	Products       []database.Product
 	SelectedCat    string
 	SearchQuery    string
+	MinPrice       string
+	MaxPrice       string
+	SortBy         string
+	InStockOnly    bool
 	AvailableStock int
 	Page           int
 	TotalPages     int
@@ -21,9 +26,45 @@ type ShopViewData struct {
 	NextPage       int
 }
 
+type ShopFilter struct {
+	Category    string
+	Search      string
+	MinPrice    float64
+	MaxPrice    float64
+	SortBy      string
+	InStockOnly bool
+}
+
 const shopPerPage = 24
 
-func GetShopProductsPaged(category, search string, page, perPage int) ([]database.Product, []string, int, error) {
+func parseOptionalFloat(raw string) float64 {
+	s := strings.TrimSpace(raw)
+	if s == "" {
+		return 0
+	}
+	v, err := strconv.ParseFloat(s, 64)
+	if err != nil || v < 0 {
+		return 0
+	}
+	return v
+}
+
+func shopFilterFromRequest(r *http.Request) (ShopFilter, string, string) {
+	q := r.URL.Query()
+	minStr := strings.TrimSpace(q.Get("min_price"))
+	maxStr := strings.TrimSpace(q.Get("max_price"))
+	inStockRaw := strings.TrimSpace(q.Get("in_stock"))
+	return ShopFilter{
+		Category:    strings.TrimSpace(q.Get("cat")),
+		Search:      strings.TrimSpace(q.Get("q")),
+		MinPrice:    parseOptionalFloat(minStr),
+		MaxPrice:    parseOptionalFloat(maxStr),
+		SortBy:      strings.TrimSpace(q.Get("sort")),
+		InStockOnly: inStockRaw == "1" || strings.EqualFold(inStockRaw, "true") || strings.EqualFold(inStockRaw, "on"),
+	}, minStr, maxStr
+}
+
+func GetShopProductsFiltered(f ShopFilter, page, perPage int) ([]database.Product, []string, int, error) {
 	if page < 1 {
 		page = 1
 	}
@@ -47,24 +88,48 @@ func GetShopProductsPaged(category, search string, page, perPage int) ([]databas
 	whereClause := " WHERE 1=1"
 	var args []interface{}
 
-	if strings.TrimSpace(category) != "" {
+	if f.Category != "" {
 		whereClause += " AND category = ?"
-		args = append(args, category)
+		args = append(args, f.Category)
 	}
 
-	if strings.TrimSpace(search) != "" {
-		whereClause += " AND (name LIKE ? OR description LIKE ?)"
-		searchParam := "%" + search + "%"
-		args = append(args, searchParam, searchParam)
+	if f.Search != "" {
+		whereClause += " AND (name LIKE ? OR description LIKE ? OR category LIKE ?)"
+		searchParam := "%" + f.Search + "%"
+		args = append(args, searchParam, searchParam, searchParam)
+	}
+
+	if f.MinPrice > 0 {
+		whereClause += " AND price >= ?"
+		args = append(args, f.MinPrice)
+	}
+
+	if f.MaxPrice > 0 {
+		whereClause += " AND price > 0 AND price <= ?"
+		args = append(args, f.MaxPrice)
+	}
+
+	if f.InStockOnly {
+		whereClause += " AND stock > 0"
 	}
 
 	var totalCount int
 	_ = database.DB.QueryRow("SELECT COUNT(*) FROM products"+whereClause, args...).Scan(&totalCount)
 
+	orderBy := " ORDER BY (stock > 0) DESC, id DESC"
+	switch f.SortBy {
+	case "price_asc":
+		orderBy = " ORDER BY (price > 0) DESC, price ASC, id DESC"
+	case "price_desc":
+		orderBy = " ORDER BY price DESC, id DESC"
+	case "newest":
+		orderBy = " ORDER BY id DESC"
+	}
+
 	offset := (page - 1) * perPage
 	queryArgs := append(append([]interface{}{}, args...), perPage, offset)
 	baseQuery := "SELECT id, COALESCE(slug, ''), name, category, price, stock, description, symbol, COALESCE(image_path, '') FROM products" +
-		whereClause + " ORDER BY (stock > 0) DESC, id DESC LIMIT ? OFFSET ?"
+		whereClause + orderBy + " LIMIT ? OFFSET ?"
 
 	rows, err := database.DB.Query(baseQuery, queryArgs...)
 	if err != nil {
@@ -93,19 +158,18 @@ func GetShopProductsPaged(category, search string, page, perPage int) ([]databas
 }
 
 func GetShopProducts(category, search string) ([]database.Product, []string, error) {
-	products, categories, _, err := GetShopProductsPaged(category, search, 1, 120)
+	products, categories, _, err := GetShopProductsFiltered(ShopFilter{Category: category, Search: search}, 1, 120)
 	return products, categories, err
 }
 
 func HandleShop(w http.ResponseWriter, r *http.Request) {
-	cat := r.URL.Query().Get("cat")
-	q := r.URL.Query().Get("q")
+	f, minStr, maxStr := shopFilterFromRequest(r)
 	page := ParseInt(r.URL.Query().Get("page"), 1)
 	if page < 1 {
 		page = 1
 	}
 
-	products, categories, totalCount, err := GetShopProductsPaged(cat, q, page, shopPerPage)
+	products, categories, totalCount, err := GetShopProductsFiltered(f, page, shopPerPage)
 	if err != nil {
 		http.Error(w, "Failed to load products: "+err.Error(), http.StatusInternalServerError)
 		return
@@ -122,8 +186,12 @@ func HandleShop(w http.ResponseWriter, r *http.Request) {
 	data := ShopViewData{
 		Categories:  categories,
 		Products:    products,
-		SelectedCat: cat,
-		SearchQuery: q,
+		SelectedCat: f.Category,
+		SearchQuery: f.Search,
+		MinPrice:    minStr,
+		MaxPrice:    maxStr,
+		SortBy:      f.SortBy,
+		InStockOnly: f.InStockOnly,
 		Page:        page,
 		TotalPages:  totalPages,
 		TotalCount:  totalCount,
@@ -135,14 +203,13 @@ func HandleShop(w http.ResponseWriter, r *http.Request) {
 }
 
 func HandleShopProductsPartial(w http.ResponseWriter, r *http.Request) {
-	cat := r.URL.Query().Get("cat")
-	q := r.URL.Query().Get("q")
+	f, _, _ := shopFilterFromRequest(r)
 	page := ParseInt(r.URL.Query().Get("page"), 1)
 	if page < 1 {
 		page = 1
 	}
 
-	products, _, _, err := GetShopProductsPaged(cat, q, page, shopPerPage)
+	products, _, _, err := GetShopProductsFiltered(f, page, shopPerPage)
 	if err != nil {
 		http.Error(w, "Failed to load products: "+err.Error(), http.StatusInternalServerError)
 		return
