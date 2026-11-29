@@ -287,6 +287,13 @@
   }
   window.renderTurnstiles = renderTurnstiles;
   document.addEventListener('DOMContentLoaded', renderTurnstiles);
+  document.body.addEventListener('turnstileReset', function() {
+    if (typeof turnstile !== 'undefined') {
+      document.querySelectorAll('.cf-turnstile-slot').forEach(function(el) {
+        try { turnstile.reset(el); } catch (e) {}
+      });
+    }
+  });
 
   // Update mobile cart badges when HTMX swaps cartCount & re-render Turnstile widgets
   document.body.addEventListener('htmx:afterSwap', function(evt) {

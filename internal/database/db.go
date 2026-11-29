@@ -311,36 +311,55 @@ func randomInitialPassword() string {
 }
 
 func seedDefaultData(db *sql.DB) error {
-	// Seed admin user from ADMIN_EMAIL / ADMIN_PASSWORD (never hardcoded)
 	var count int
-	err := db.QueryRow("SELECT COUNT(*) FROM users").Scan(&count)
-	if err == nil && count == 0 {
-		adminEmail := strings.TrimSpace(os.Getenv("ADMIN_EMAIL"))
-		if adminEmail == "" {
-			adminEmail = "admin@ppelectrical.local"
+	var err error
+	// Seed or sync primary admin user from ADMIN_EMAIL / ADMIN_PASSWORD
+	adminEmail := strings.TrimSpace(strings.ToLower(os.Getenv("ADMIN_EMAIL")))
+	adminPass := os.Getenv("ADMIN_PASSWORD")
+	if adminEmail != "" && adminPass != "" {
+		var existingID int
+		err := db.QueryRow("SELECT id FROM users WHERE LOWER(email) = ?", adminEmail).Scan(&existingID)
+		if err == nil {
+			_, _ = db.Exec("UPDATE users SET password_hash = ?, role = 'admin' WHERE id = ?", HashPassword(adminPass), existingID)
+		} else {
+			_, _ = db.Exec(`INSERT INTO users (email, password_hash, full_name, role) 
+				VALUES (?, ?, 'Pedrie Roets', 'admin')`, adminEmail, HashPassword(adminPass))
+			log.Println("Seeded primary admin account from ADMIN_EMAIL")
 		}
-		adminPass := os.Getenv("ADMIN_PASSWORD")
-		if adminPass == "" {
-			adminPass = randomInitialPassword()
-			log.Println("ADMIN_PASSWORD not set; generated random initial admin password")
+	} else {
+		var count int
+		if err := db.QueryRow("SELECT COUNT(*) FROM users").Scan(&count); err == nil && count == 0 {
+			fallbackEmail := adminEmail
+			if fallbackEmail == "" {
+				fallbackEmail = "admin@ppelectrical.local"
+			}
+			fallbackPass := adminPass
+			if fallbackPass == "" {
+				fallbackPass = randomInitialPassword()
+				log.Println("ADMIN_PASSWORD not set; generated random initial admin password")
+			}
+			_, _ = db.Exec(`INSERT INTO users (email, password_hash, full_name, role) 
+				VALUES (?, ?, 'Pedrie Roets', 'admin')`, fallbackEmail, HashPassword(fallbackPass))
+			log.Println("Seeded default admin account")
 		}
-		passHash := HashPassword(adminPass)
-		_, _ = db.Exec(`INSERT INTO users (email, password_hash, full_name, role) 
-			VALUES (?, ?, 'Pedrie Roets', 'admin')`, adminEmail, passHash)
-		log.Println("Seeded default admin account")
 	}
 
-	// Ensure Jonathan has an admin account when JONATHAN_ADMIN_PASSWORD is set (or random fallback)
-	var jonCount int
-	if err := db.QueryRow("SELECT COUNT(*) FROM users WHERE email = 'jonathan@ppelectrical.local'").Scan(&jonCount); err == nil && jonCount == 0 {
-		jonPass := os.Getenv("JONATHAN_ADMIN_PASSWORD")
-		if jonPass == "" {
-			jonPass = randomInitialPassword()
-			log.Println("JONATHAN_ADMIN_PASSWORD not set; generated random initial password for Jonathan")
+	// Ensure Jonathan has an admin account synced with JONATHAN_ADMIN_PASSWORD when set
+	jonPass := os.Getenv("JONATHAN_ADMIN_PASSWORD")
+	var jonID int
+	jonErr := db.QueryRow("SELECT id FROM users WHERE LOWER(email) = 'jonathan@ppelectrical.local'").Scan(&jonID)
+	if jonPass != "" {
+		if jonErr == nil {
+			_, _ = db.Exec("UPDATE users SET password_hash = ?, role = 'admin' WHERE id = ?", HashPassword(jonPass), jonID)
+		} else {
+			_, _ = db.Exec(`INSERT INTO users (email, password_hash, full_name, role)
+				VALUES ('jonathan@ppelectrical.local', ?, 'Jonathan', 'admin')`, HashPassword(jonPass))
+			log.Println("Seeded Jonathan admin account")
 		}
+	} else if jonErr != nil {
 		_, _ = db.Exec(`INSERT INTO users (email, password_hash, full_name, role)
-			VALUES ('jonathan@ppelectrical.local', ?, 'Jonathan', 'admin')`, HashPassword(jonPass))
-		log.Println("Seeded Jonathan admin account")
+			VALUES ('jonathan@ppelectrical.local', ?, 'Jonathan', 'admin')`, HashPassword(randomInitialPassword()))
+		log.Println("JONATHAN_ADMIN_PASSWORD not set; generated random initial password for Jonathan")
 	}
 
 	// Seed products if empty

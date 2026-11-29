@@ -226,6 +226,17 @@ func HandleAdminUpdateOrderStatus(w http.ResponseWriter, r *http.Request) {
 	RenderPartial(w, "admin_orders_partial.html", orders)
 }
 
+func writeLoginError(w http.ResponseWriter, r *http.Request, statusCode int, msg string) {
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	if r.Header.Get("HX-Request") == "true" {
+		w.Header().Set("HX-Trigger", "turnstileReset")
+		w.WriteHeader(http.StatusOK)
+	} else {
+		w.WriteHeader(statusCode)
+	}
+	_, _ = w.Write([]byte(`<div class="notice" style="background:#3a1717;border-color:#713131;color:#ff9b9b;margin-bottom:14px;">` + msg + `</div>`))
+}
+
 func HandleLogin(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodGet {
 		Render(w, r, "login.html", nil, "login", "Admin Sign In — PP Electrical")
@@ -233,22 +244,18 @@ func HandleLogin(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if !VerifyTurnstile(r) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		w.WriteHeader(http.StatusBadRequest)
-		_, _ = w.Write([]byte(`<div class="notice" style="background:#3a1717;border-color:#713131;color:#ff9b9b;margin-bottom:14px;">Please complete the human verification check and try again.</div>`))
+		writeLoginError(w, r, http.StatusBadRequest, "Please complete the human verification check and try again.")
 		return
 	}
 
-	email := r.FormValue("email")
+	email := strings.TrimSpace(strings.ToLower(r.FormValue("email")))
 	password := r.FormValue("password")
 
 	var user database.User
-	err := database.DB.QueryRow("SELECT id, email, password_hash, full_name, role FROM users WHERE email = ?", email).
+	err := database.DB.QueryRow("SELECT id, email, password_hash, full_name, role FROM users WHERE LOWER(email) = ?", email).
 		Scan(&user.ID, &user.Email, &user.PasswordHash, &user.FullName, &user.Role)
 	if err != nil || !database.CheckPassword(password, user.PasswordHash) {
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		w.WriteHeader(http.StatusUnauthorized)
-		_, _ = w.Write([]byte(`<div class="notice" style="background:#3a1717;border-color:#713131;color:#ff9b9b;margin-bottom:14px;">Invalid email or password. Please try again.</div>`))
+		writeLoginError(w, r, http.StatusUnauthorized, "Invalid email or password. Please try again.")
 		return
 	}
 
