@@ -14,9 +14,23 @@ type ShopViewData struct {
 	SelectedCat    string
 	SearchQuery    string
 	AvailableStock int
+	Page           int
+	TotalPages     int
+	TotalCount     int
+	PrevPage       int
+	NextPage       int
 }
 
-func GetShopProducts(category, search string) ([]database.Product, []string, error) {
+const shopPerPage = 24
+
+func GetShopProductsPaged(category, search string, page, perPage int) ([]database.Product, []string, int, error) {
+	if page < 1 {
+		page = 1
+	}
+	if perPage < 1 {
+		perPage = shopPerPage
+	}
+
 	// Query distinct categories
 	catRows, err := database.DB.Query("SELECT DISTINCT category FROM products WHERE category != '' ORDER BY category ASC")
 	var categories []string
@@ -30,26 +44,31 @@ func GetShopProducts(category, search string) ([]database.Product, []string, err
 		}
 	}
 
-	// Query filtered products
-	baseQuery := "SELECT id, COALESCE(slug, ''), name, category, price, stock, description, symbol, COALESCE(image_path, '') FROM products WHERE 1=1"
+	whereClause := " WHERE 1=1"
 	var args []interface{}
 
 	if strings.TrimSpace(category) != "" {
-		baseQuery += " AND category = ?"
+		whereClause += " AND category = ?"
 		args = append(args, category)
 	}
 
 	if strings.TrimSpace(search) != "" {
-		baseQuery += " AND (name LIKE ? OR description LIKE ?)"
+		whereClause += " AND (name LIKE ? OR description LIKE ?)"
 		searchParam := "%" + search + "%"
 		args = append(args, searchParam, searchParam)
 	}
 
-	baseQuery += " ORDER BY id DESC LIMIT 120"
+	var totalCount int
+	_ = database.DB.QueryRow("SELECT COUNT(*) FROM products"+whereClause, args...).Scan(&totalCount)
 
-	rows, err := database.DB.Query(baseQuery, args...)
+	offset := (page - 1) * perPage
+	queryArgs := append(append([]interface{}{}, args...), perPage, offset)
+	baseQuery := "SELECT id, COALESCE(slug, ''), name, category, price, stock, description, symbol, COALESCE(image_path, '') FROM products" +
+		whereClause + " ORDER BY (stock > 0) DESC, id DESC LIMIT ? OFFSET ?"
+
+	rows, err := database.DB.Query(baseQuery, queryArgs...)
 	if err != nil {
-		return nil, categories, err
+		return nil, categories, totalCount, err
 	}
 	defer rows.Close()
 
@@ -70,17 +89,34 @@ func GetShopProducts(category, search string) ([]database.Product, []string, err
 		}
 	}
 
-	return products, categories, nil
+	return products, categories, totalCount, nil
+}
+
+func GetShopProducts(category, search string) ([]database.Product, []string, error) {
+	products, categories, _, err := GetShopProductsPaged(category, search, 1, 120)
+	return products, categories, err
 }
 
 func HandleShop(w http.ResponseWriter, r *http.Request) {
 	cat := r.URL.Query().Get("cat")
 	q := r.URL.Query().Get("q")
+	page := ParseInt(r.URL.Query().Get("page"), 1)
+	if page < 1 {
+		page = 1
+	}
 
-	products, categories, err := GetShopProducts(cat, q)
+	products, categories, totalCount, err := GetShopProductsPaged(cat, q, page, shopPerPage)
 	if err != nil {
 		http.Error(w, "Failed to load products: "+err.Error(), http.StatusInternalServerError)
 		return
+	}
+
+	totalPages := (totalCount + shopPerPage - 1) / shopPerPage
+	if totalPages < 1 {
+		totalPages = 1
+	}
+	if page > totalPages {
+		page = totalPages
 	}
 
 	data := ShopViewData{
@@ -88,6 +124,11 @@ func HandleShop(w http.ResponseWriter, r *http.Request) {
 		Products:    products,
 		SelectedCat: cat,
 		SearchQuery: q,
+		Page:        page,
+		TotalPages:  totalPages,
+		TotalCount:  totalCount,
+		PrevPage:    page - 1,
+		NextPage:    page + 1,
 	}
 
 	Render(w, r, "shop.html", data, "shop", "Electrical Shop — PP Electrical & Maintenance")
@@ -96,8 +137,12 @@ func HandleShop(w http.ResponseWriter, r *http.Request) {
 func HandleShopProductsPartial(w http.ResponseWriter, r *http.Request) {
 	cat := r.URL.Query().Get("cat")
 	q := r.URL.Query().Get("q")
+	page := ParseInt(r.URL.Query().Get("page"), 1)
+	if page < 1 {
+		page = 1
+	}
 
-	products, _, err := GetShopProducts(cat, q)
+	products, _, _, err := GetShopProductsPaged(cat, q, page, shopPerPage)
 	if err != nil {
 		http.Error(w, "Failed to load products: "+err.Error(), http.StatusInternalServerError)
 		return

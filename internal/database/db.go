@@ -268,6 +268,8 @@ func migrate(db *sql.DB) error {
 		}
 	}
 	_, _ = db.Exec("CREATE INDEX IF NOT EXISTS idx_products_source_ext ON products(source, external_id)")
+	_, _ = db.Exec("CREATE INDEX IF NOT EXISTS idx_products_category ON products(category)")
+	_, _ = db.Exec("CREATE INDEX IF NOT EXISTS idx_products_stock ON products(stock)")
 
 	// Backfill any products missing a slug
 	pRows, err := db.Query("SELECT id, name FROM products WHERE slug IS NULL OR slug = ''")
@@ -326,18 +328,26 @@ func seedDefaultData(db *sql.DB) error {
 	var err error
 	// Seed or sync primary admin user from ADMIN_EMAIL / ADMIN_PASSWORD
 	adminEmail := strings.TrimSpace(strings.ToLower(os.Getenv("ADMIN_EMAIL")))
-	adminPass := os.Getenv("ADMIN_PASSWORD")
+	adminPass := strings.TrimSpace(os.Getenv("ADMIN_PASSWORD"))
 	if adminEmail != "" && adminPass != "" {
 		var existingID int
 		err := db.QueryRow("SELECT id FROM users WHERE LOWER(email) = ?", adminEmail).Scan(&existingID)
 		if err == nil {
-			_, _ = db.Exec("UPDATE users SET password_hash = ?, role = 'admin' WHERE id = ?", HashPassword(adminPass), existingID)
+			if _, execErr := db.Exec("UPDATE users SET password_hash = ?, role = 'admin' WHERE id = ?", HashPassword(adminPass), existingID); execErr != nil {
+				log.Printf("Warning: failed to sync primary admin password: %v", execErr)
+			} else {
+				log.Println("Synced primary admin account from ADMIN_EMAIL")
+			}
 		} else {
-			_, _ = db.Exec(`INSERT INTO users (email, password_hash, full_name, role) 
-				VALUES (?, ?, 'Pedrie Roets', 'admin')`, adminEmail, HashPassword(adminPass))
-			log.Println("Seeded primary admin account from ADMIN_EMAIL")
+			if _, execErr := db.Exec(`INSERT INTO users (email, password_hash, full_name, role) 
+				VALUES (?, ?, 'Pedrie Roets', 'admin')`, adminEmail, HashPassword(adminPass)); execErr != nil {
+				log.Printf("Warning: failed to insert primary admin account: %v", execErr)
+			} else {
+				log.Println("Seeded primary admin account from ADMIN_EMAIL")
+			}
 		}
 	} else {
+		log.Println("ADMIN_EMAIL or ADMIN_PASSWORD not set in environment")
 		var count int
 		if err := db.QueryRow("SELECT COUNT(*) FROM users").Scan(&count); err == nil && count == 0 {
 			fallbackEmail := adminEmail
@@ -356,16 +366,23 @@ func seedDefaultData(db *sql.DB) error {
 	}
 
 	// Ensure Jonathan has an admin account synced with JONATHAN_ADMIN_PASSWORD when set
-	jonPass := os.Getenv("JONATHAN_ADMIN_PASSWORD")
+	jonPass := strings.TrimSpace(os.Getenv("JONATHAN_ADMIN_PASSWORD"))
 	var jonID int
 	jonErr := db.QueryRow("SELECT id FROM users WHERE LOWER(email) = 'jonathan@ppelectrical.local'").Scan(&jonID)
 	if jonPass != "" {
 		if jonErr == nil {
-			_, _ = db.Exec("UPDATE users SET password_hash = ?, role = 'admin' WHERE id = ?", HashPassword(jonPass), jonID)
+			if _, execErr := db.Exec("UPDATE users SET password_hash = ?, role = 'admin' WHERE id = ?", HashPassword(jonPass), jonID); execErr != nil {
+				log.Printf("Warning: failed to sync Jonathan admin password: %v", execErr)
+			} else {
+				log.Println("Synced Jonathan admin account (jonathan@ppelectrical.local)")
+			}
 		} else {
-			_, _ = db.Exec(`INSERT INTO users (email, password_hash, full_name, role)
-				VALUES ('jonathan@ppelectrical.local', ?, 'Jonathan', 'admin')`, HashPassword(jonPass))
-			log.Println("Seeded Jonathan admin account")
+			if _, execErr := db.Exec(`INSERT INTO users (email, password_hash, full_name, role)
+				VALUES ('jonathan@ppelectrical.local', ?, 'Jonathan', 'admin')`, HashPassword(jonPass)); execErr != nil {
+				log.Printf("Warning: failed to insert Jonathan admin account: %v", execErr)
+			} else {
+				log.Println("Seeded Jonathan admin account (jonathan@ppelectrical.local)")
+			}
 		}
 	} else if jonErr != nil {
 		_, _ = db.Exec(`INSERT INTO users (email, password_hash, full_name, role)

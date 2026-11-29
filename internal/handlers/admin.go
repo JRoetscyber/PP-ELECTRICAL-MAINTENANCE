@@ -257,8 +257,13 @@ func HandleLogin(w http.ResponseWriter, r *http.Request) {
 	var user database.User
 	err := database.DB.QueryRow("SELECT id, email, password_hash, full_name, role FROM users WHERE LOWER(email) = ?", email).
 		Scan(&user.ID, &user.Email, &user.PasswordHash, &user.FullName, &user.Role)
-	if err != nil || !database.CheckPassword(password, user.PasswordHash) {
-		log.Println("Admin login failed: invalid credentials")
+	if err != nil {
+		log.Println("Admin login failed: no matching user email")
+		writeLoginError(w, r, "Invalid email or password. Please try again.")
+		return
+	}
+	if !database.CheckPassword(password, user.PasswordHash) {
+		log.Println("Admin login failed: password hash mismatch")
 		writeLoginError(w, r, "Invalid email or password. Please try again.")
 		return
 	}

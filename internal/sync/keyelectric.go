@@ -105,6 +105,7 @@ type wcProduct struct {
 	ShortDescription  string       `json:"short_description"`
 	Description       string       `json:"description"`
 	IsInStock         bool         `json:"is_in_stock"`
+	LowStockRemaining *int         `json:"low_stock_remaining"`
 	StockAvailability wcStockAvail `json:"stock_availability"`
 	Prices            wcPrices     `json:"prices"`
 	Images            []wcImage    `json:"images"`
@@ -493,7 +494,7 @@ func upsertSyncedProduct(item wcProduct, markup float64, imgPath string, syncTim
 		retailPrice = math.Round(supplierPrice*markup*100) / 100
 	}
 
-	stock := parseWCStock(item.IsInStock, item.StockAvailability.Text)
+	stock := parseWCStock(item.IsInStock, item.LowStockRemaining, item.StockAvailability.Text)
 	desc := cleanWCDescription(item.Description, item.ShortDescription)
 	symbol := pickSymbol(category, name)
 
@@ -546,7 +547,7 @@ func parseWCPrice(p wcPrices) float64 {
 	return val / math.Pow10(minor)
 }
 
-func parseWCStock(inStock bool, availText string) int {
+func parseWCStock(inStock bool, lowStock *int, availText string) int {
 	if !inStock {
 		return 0
 	}
@@ -554,6 +555,9 @@ func parseWCStock(inStock bool, availText string) int {
 		if n, err := strconv.Atoi(m); err == nil && n > 0 {
 			return n
 		}
+	}
+	if lowStock != nil && *lowStock > 0 {
+		return *lowStock
 	}
 	return 10
 }

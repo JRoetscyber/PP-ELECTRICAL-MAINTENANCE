@@ -1,9 +1,9 @@
 {{range .}}
 <div class="productCardFigma">
   <div class="productThumbFigma">
-    <a href="{{.DetailURL}}" class="productThumbLink">
+    <a href="{{.DetailURL}}" class="productThumbLink {{if .ImagePath}}hasImg{{else}}noImg{{end}}">
       {{if .ImagePath}}
-        <img src="{{.ImagePath}}" alt="{{.Name}}" loading="lazy" class="productImg">
+        <img src="{{.ImagePath}}" alt="{{.Name}}" loading="lazy" decoding="async" class="productImg">
       {{else}}
         <div class="productSymbolGlow">
           <span class="pSymIcon">
@@ -23,8 +23,8 @@
     </a>
     <div class="productTopBadges">
       <span class="badgeCat">{{.Category}}</span>
-      <span class="badgeStock {{if gt .Stock 0}}inStock{{else}}outStock{{end}}">
-        {{if gt .Stock 0}}<span class="stockDot"></span> {{.Stock}} In Stock{{else}}Out of Stock{{end}}
+      <span class="badgeStock {{if le .Stock 0}}outStock{{else if le .Stock 5}}lowStock{{else}}inStock{{end}}">
+        {{if le .Stock 0}}Out of Stock{{else if le .Stock 5}}<span class="stockDot"></span> Low Stock ({{.Stock}} left){{else}}<span class="stockDot"></span> {{.Stock}} In Stock{{end}}
       </span>
     </div>
   </div>

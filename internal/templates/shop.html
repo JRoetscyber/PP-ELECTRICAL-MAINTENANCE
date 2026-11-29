@@ -86,7 +86,7 @@
                 hx-get="/shop/products?cat="
                 hx-target="#shopProducts"
                 onclick="selectShopCat('', this)">
-          All Hardware ({{len .Data.Products}})
+          All Hardware ({{.Data.TotalCount}})
         </button>
         {{range .Data.Categories}}
           <button type="button" 
@@ -105,6 +105,18 @@
     <div id="shopProducts" class="productsGridFigma">
       {{template "product_cards.html" .Data.Products}}
     </div>
+
+    {{if gt .Data.TotalPages 1}}
+    <div id="shopPagination" style="display:flex;justify-content:center;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap;">
+      {{if gt .Data.Page 1}}
+        <a href="/shop?cat={{.Data.SelectedCat}}&q={{.Data.SearchQuery}}&page={{.Data.PrevPage}}" class="btn dark sm">&larr; Previous</a>
+      {{end}}
+      <span style="color:var(--muted);font-size:13px;font-weight:700;">Page {{.Data.Page}} of {{.Data.TotalPages}} ({{.Data.TotalCount}} items)</span>
+      {{if lt .Data.Page .Data.TotalPages}}
+        <a href="/shop?cat={{.Data.SelectedCat}}&q={{.Data.SearchQuery}}&page={{.Data.NextPage}}" class="btn orange sm">Next &rarr;</a>
+      {{end}}
+    </div>
+    {{end}}
 
   </div>
 
