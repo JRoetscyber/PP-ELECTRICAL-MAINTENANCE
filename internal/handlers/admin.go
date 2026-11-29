@@ -319,5 +319,5 @@ func HandleAdminSyncKeyElectric(w http.ResponseWriter, r *http.Request) {
 		_, _ = fmt.Fprintf(w, `<span style="color:#65c466;">Last synced %s (%d products, %d new images)</span>`, st.LastCompletedAt.Format("2006-01-02 15:04"), st.ProductsSynced, st.ImagesSaved)
 		return
 	}
-	_, _ = w.Write([]byte(`<span style="color:var(--muted);">Idle — daily sync runs automatically when KEY_ELECTRIC_SYNC_ENABLED=true</span>`))
+	_, _ = w.Write([]byte(`<span style="color:var(--muted);">Idle — weekly sync runs every Sunday at 23:00 (UTC+2) when KEY_ELECTRIC_SYNC_ENABLED=true</span>`))
 }

@@ -53,7 +53,7 @@
           {{else if not .Data.SyncStatus.LastCompletedAt.IsZero}}
             Last synced {{.Data.SyncStatus.LastCompletedAt.Format "2006-01-02 15:04"}} ({{.Data.SyncStatus.ProductsSynced}} products)
           {{else}}
-            Daily sync runs automatically when <code>KEY_ELECTRIC_SYNC_ENABLED=true</code> (0.5 RPS, local image cache)
+            Weekly sync runs every Sunday at 23:00 (UTC+2) when <code>KEY_ELECTRIC_SYNC_ENABLED=true</code> (0.5 RPS, local image cache)
           {{end}}
         </div>
       </div>

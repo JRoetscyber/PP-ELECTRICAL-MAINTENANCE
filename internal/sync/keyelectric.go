@@ -165,36 +165,41 @@ func getEnvInt(key string, fallback int) int {
 	return n
 }
 
+func nextSunday2300SAST(now time.Time) time.Time {
+	sast := time.FixedZone("SAST", 2*60*60) // UTC+2
+	local := now.In(sast)
+	daysUntilSunday := (int(time.Sunday) - int(local.Weekday()) + 7) % 7
+	target := time.Date(local.Year(), local.Month(), local.Day()+daysUntilSunday, 23, 0, 0, 0, sast)
+	if !target.After(local) {
+		target = target.AddDate(0, 0, 7)
+	}
+	return target
+}
+
 func StartDailyScheduler(ctx context.Context) {
 	if !strings.EqualFold(strings.TrimSpace(os.Getenv("KEY_ELECTRIC_SYNC_ENABLED")), "true") {
 		return
 	}
 
-	log.Println("Key Electrical daily catalog sync scheduler enabled (24h interval)")
+	nextRun := nextSunday2300SAST(time.Now())
+	log.Printf("Key Electrical weekly catalog sync enabled (next run: %s)", nextRun.Format("2006-01-02 15:04 MST"))
 	go func() {
-		// Initial delay 15s after startup so server boots cleanly first
-		timer := time.NewTimer(15 * time.Second)
-		defer timer.Stop()
-
-		select {
-		case <-ctx.Done():
-			return
-		case <-timer.C:
-			if err := RunKeyElectricSync(ctx); err != nil {
-				log.Printf("Key Electrical scheduled sync error: %v", err)
-			}
-		}
-
-		ticker := time.NewTicker(24 * time.Hour)
-		defer ticker.Stop()
 		for {
+			wait := time.Until(nextRun)
+			if wait < time.Second {
+				wait = time.Second
+			}
+			timer := time.NewTimer(wait)
 			select {
 			case <-ctx.Done():
+				timer.Stop()
 				return
-			case <-ticker.C:
+			case <-timer.C:
 				if err := RunKeyElectricSync(ctx); err != nil {
 					log.Printf("Key Electrical scheduled sync error: %v", err)
 				}
+				nextRun = nextSunday2300SAST(time.Now())
+				log.Printf("Key Electrical next scheduled sync: %s", nextRun.Format("2006-01-02 15:04 MST"))
 			}
 		}
 	}()
