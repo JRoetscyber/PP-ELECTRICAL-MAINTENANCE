@@ -264,6 +264,7 @@ func HandleCheckoutEFT(w http.ResponseWriter, r *http.Request) {
 
 	data := CartViewData{
 		Items:       cart,
+		CartCount:   0,
 		Total:       total,
 		SubtotalZAR: est.SubtotalZAR,
 		TotalZAR:    est.GrandTotalZAR,
@@ -271,6 +272,8 @@ func HandleCheckoutEFT(w http.ResponseWriter, r *http.Request) {
 		Business:    config.Business,
 		OrderSaved:  savedOrder,
 	}
+
+	NotifyOrderPlaced(savedOrder, cart, est)
 
 	RenderPartial(w, "order_success.html", data)
 }

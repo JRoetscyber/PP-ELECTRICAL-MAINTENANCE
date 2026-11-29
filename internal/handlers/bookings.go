@@ -110,6 +110,7 @@ func HandleCreateBooking(w http.ResponseWriter, r *http.Request) {
 	}
 
 	RenderPartial(w, "booking_success.html", booking)
+	NotifyBookingCreated(booking)
 }
 
 func HandleAdminBookings(w http.ResponseWriter, r *http.Request) {

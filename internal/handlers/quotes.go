@@ -213,6 +213,8 @@ func HandleSaveQuote(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	NotifyQuoteCreated(quoteNum, customer, email, phone, address, jobType, notes, subtotal, vatAmount, total)
+
 	// If HTMX request, return updated quotes table
 	quotes, _ := GetQuotesList()
 	RenderPartial(w, "quote_table_partial.html", quotes)

@@ -98,6 +98,7 @@ func HandleSubmitCustomDB(w http.ResponseWriter, r *http.Request) {
 	}
 
 	RenderPartial(w, "db_success.html", req)
+	NotifyCustomDBCreated(req)
 }
 
 func HandleAdminDBRequests(w http.ResponseWriter, r *http.Request) {
