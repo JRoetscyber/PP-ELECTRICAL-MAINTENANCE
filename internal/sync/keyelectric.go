@@ -211,7 +211,7 @@ func TriggerAsyncSync() bool {
 		return false
 	}
 	go func() {
-		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Hour)
+		ctx, cancel := context.WithTimeout(context.Background(), 12*time.Hour)
 		defer cancel()
 		if err := runSyncInternal(ctx); err != nil {
 			log.Printf("Key Electrical manual sync error: %v", err)
@@ -337,6 +337,13 @@ func runSyncInternal(ctx context.Context) error {
 	syncedCount := 0
 	imagesSaved := 0
 
+	type pendingImage struct {
+		id   int
+		slug string
+		src  string
+	}
+	var pendingImages []pendingImage
+
 	log.Printf("Starting Key Electrical catalog sync (markup=%.2fx, delay=%s)", markup, delay)
 
 	for page := 1; page <= totalPages; page++ {
@@ -377,28 +384,25 @@ func runSyncInternal(ctx context.Context) error {
 				return ctx.Err()
 			}
 
-			imgPath := ""
-			if len(item.Images) > 0 && strings.TrimSpace(item.Images[0].Src) != "" {
-				localWebPath, downloaded, imgErr := ensureProductImage(item.ID, item.Slug, item.Images[0].Src, fetchWithBackoff)
-				if imgErr != nil {
-					log.Printf("Key Electrical image skip (id=%d): %v", item.ID, imgErr)
-				} else {
-					imgPath = localWebPath
-					if downloaded {
-						imagesSaved++
-					}
-				}
+			srcImg := ""
+			if len(item.Images) > 0 {
+				srcImg = strings.TrimSpace(item.Images[0].Src)
 			}
 
-			if err := upsertSyncedProduct(item, markup, imgPath, syncStart); err != nil {
+			// Phase 1: upsert product data immediately (keeps any existing local image path)
+			if err := upsertSyncedProduct(item, markup, "", srcImg, syncStart); err != nil {
 				log.Printf("Key Electrical upsert error (id=%d): %v", item.ID, err)
 				continue
 			}
 			syncedCount++
+
+			if srcImg != "" {
+				pendingImages = append(pendingImages, pendingImage{id: item.ID, slug: item.Slug, src: srcImg})
+			}
 		}
 
 		updateSyncProgress(page, totalPages, syncedCount, imagesSaved)
-		log.Printf("Key Electrical sync progress: page %d/%d (%d products, %d new images)", page, totalPages, syncedCount, imagesSaved)
+		log.Printf("Key Electrical sync progress: page %d/%d (%d products)", page, totalPages, syncedCount)
 	}
 
 	// Mark missing Key Electrical items as out-of-stock only if we completed a full sync
@@ -408,6 +412,29 @@ func runSyncInternal(ctx context.Context) error {
 			syncStart,
 		)
 	}
+
+	// Phase 2: download images into the persistent uploads volume (skips files already on disk)
+	for i, pi := range pendingImages {
+		if ctx.Err() != nil {
+			return ctx.Err()
+		}
+		localWebPath, downloaded, imgErr := ensureProductImage(pi.id, pi.slug, pi.src, fetchWithBackoff)
+		if imgErr != nil {
+			log.Printf("Key Electrical image skip (id=%d): %v", pi.id, imgErr)
+			continue
+		}
+		if downloaded {
+			imagesSaved++
+		}
+		_, _ = database.DB.Exec(
+			"UPDATE products SET image_path = ? WHERE source = 'keyelectric' AND external_id = ?",
+			localWebPath, fmt.Sprintf("ke-%d", pi.id),
+		)
+		if i%25 == 0 {
+			updateSyncProgress(totalPages, totalPages, syncedCount, imagesSaved)
+		}
+	}
+	updateSyncProgress(totalPages, totalPages, syncedCount, imagesSaved)
 
 	log.Printf("Key Electrical catalog sync finished: %d products synced, %d new images saved", syncedCount, imagesSaved)
 	return nil
@@ -479,7 +506,7 @@ func ensureProductImage(id int, slug, srcURL string, fetchFn func(string) (*http
 	return webPath, true, nil
 }
 
-func upsertSyncedProduct(item wcProduct, markup float64, imgPath string, syncTime time.Time) error {
+func upsertSyncedProduct(item wcProduct, markup float64, imgPath, imageURL string, syncTime time.Time) error {
 	name := strings.TrimSpace(html.UnescapeString(item.Name))
 	if name == "" {
 		return errors.New("empty product name")
@@ -517,18 +544,18 @@ func upsertSyncedProduct(item wcProduct, markup float64, imgPath string, syncTim
 		_, err = database.DB.Exec(
 			`UPDATE products
 			 SET name = ?, category = ?, price = ?, supplier_price = ?, stock = ?,
-			     description = ?, symbol = ?, image_path = ?, sku = ?, synced_at = ?
+			     description = ?, symbol = ?, image_path = ?, image_url = ?, sku = ?, synced_at = ?
 			 WHERE id = ?`,
 			name, category, retailPrice, supplierPrice, stock,
-			desc, symbol, imgPath, strings.TrimSpace(item.SKU), syncTime, existingID,
+			desc, symbol, imgPath, imageURL, strings.TrimSpace(item.SKU), syncTime, existingID,
 		)
 		return err
 	}
 
 	_, err = database.DB.Exec(
-		`INSERT INTO products (slug, name, category, price, supplier_price, stock, description, symbol, image_path, source, external_id, sku, synced_at)
-		 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'keyelectric', ?, ?, ?)`,
-		slug, name, category, retailPrice, supplierPrice, stock, desc, symbol, imgPath, extID, strings.TrimSpace(item.SKU), syncTime,
+		`INSERT INTO products (slug, name, category, price, supplier_price, stock, description, symbol, image_path, image_url, source, external_id, sku, synced_at)
+		 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'keyelectric', ?, ?, ?)`,
+		slug, name, category, retailPrice, supplierPrice, stock, desc, symbol, imgPath, imageURL, extID, strings.TrimSpace(item.SKU), syncTime,
 	)
 	return err
 }

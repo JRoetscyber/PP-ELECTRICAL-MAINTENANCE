@@ -259,6 +259,7 @@ func migrate(db *sql.DB) error {
 		{"source", "ALTER TABLE products ADD COLUMN source TEXT DEFAULT ''"},
 		{"external_id", "ALTER TABLE products ADD COLUMN external_id TEXT DEFAULT ''"},
 		{"sku", "ALTER TABLE products ADD COLUMN sku TEXT DEFAULT ''"},
+		{"image_url", "ALTER TABLE products ADD COLUMN image_url TEXT DEFAULT ''"},
 		{"supplier_price", "ALTER TABLE products ADD COLUMN supplier_price REAL NOT NULL DEFAULT 0.0"},
 		{"synced_at", "ALTER TABLE products ADD COLUMN synced_at DATETIME"},
 	}

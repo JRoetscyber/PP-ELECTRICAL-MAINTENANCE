@@ -688,6 +688,20 @@ body,
   }
 }
 
+/* 1024px+: Desktop grids (placed after the mobile single-column base so it wins the cascade) */
+@media (min-width: 1024px) {
+  .cards,
+  .productsGridFigma,
+  .portfolioGrid,
+  .testimonialsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .servicesGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* 768px+: Tablet handoff to desktop stylesheet (Galaxy Tab S9 800x1280, iPad) */
 @media (min-width: 768px) {
   .publicBar .wrap {
