@@ -9,9 +9,13 @@
       Sign in to manage product catalog, stock, quotes, and customer orders.
     </p>
 
-    <div id="loginFeedback"></div>
+    <div id="loginFeedback">
+      {{if .Data}}
+      <div class="notice" style="background:#3a1717;border-color:#713131;color:#ff9b9b;margin-bottom:14px;">{{.Data}}</div>
+      {{end}}
+    </div>
 
-    <form hx-post="/admin/login" hx-target="#loginFeedback" hx-swap="innerHTML">
+    <form method="POST" action="/admin/login" hx-boost="false">
       <div class="form">
         <label>Email Address</label>
         <input type="email" name="email" placeholder="you@ppelectrical.co.za" autocomplete="email" required>

@@ -2,26 +2,30 @@ package handlers
 
 import (
 	"database/sql"
+	"fmt"
+	"log"
 	"net/http"
 	"strings"
 	"time"
 
 	"p3_website/internal/database"
+	catalogsync "p3_website/internal/sync"
 )
 
 type AdminDashboardData struct {
-	Products    []database.Product
-	Categories  []string
-	StatProducts int
-	StatCats     int
-	StatStock    int
-	StatQuotes   int
-	StatInvoices int
-	StatDB       int
-	StatBookings int
+	Products      []database.Product
+	Categories    []string
+	StatProducts  int
+	StatCats      int
+	StatStock     int
+	StatQuotes    int
+	StatInvoices  int
+	StatDB        int
+	StatBookings  int
 	StatCOCs      int
 	StatOrders    int
 	StatPortfolio int
+	SyncStatus    catalogsync.SyncStatus
 }
 
 func HandleAdminDashboard(w http.ResponseWriter, r *http.Request) {
@@ -35,12 +39,10 @@ func HandleAdminDashboard(w http.ResponseWriter, r *http.Request) {
 		Products:   products,
 		Categories: categories,
 		StatCats:   len(categories),
+		SyncStatus: catalogsync.GetSyncStatus(),
 	}
 
-	for _, p := range products {
-		data.StatProducts++
-		data.StatStock += p.Stock
-	}
+	_ = database.DB.QueryRow("SELECT COUNT(*), COALESCE(SUM(stock), 0) FROM products").Scan(&data.StatProducts, &data.StatStock)
 
 	_ = database.DB.QueryRow("SELECT COUNT(*) FROM quotes").Scan(&data.StatQuotes)
 	_ = database.DB.QueryRow("SELECT COUNT(*) FROM invoices").Scan(&data.StatInvoices)
@@ -226,15 +228,15 @@ func HandleAdminUpdateOrderStatus(w http.ResponseWriter, r *http.Request) {
 	RenderPartial(w, "admin_orders_partial.html", orders)
 }
 
-func writeLoginError(w http.ResponseWriter, r *http.Request, statusCode int, msg string) {
-	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+func writeLoginError(w http.ResponseWriter, r *http.Request, msg string) {
 	if r.Header.Get("HX-Request") == "true" {
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.Header().Set("HX-Trigger", "turnstileReset")
 		w.WriteHeader(http.StatusOK)
-	} else {
-		w.WriteHeader(statusCode)
+		_, _ = w.Write([]byte(`<div class="notice" style="background:#3a1717;border-color:#713131;color:#ff9b9b;margin-bottom:14px;">` + msg + `</div>`))
+		return
 	}
-	_, _ = w.Write([]byte(`<div class="notice" style="background:#3a1717;border-color:#713131;color:#ff9b9b;margin-bottom:14px;">` + msg + `</div>`))
+	Render(w, r, "login.html", msg, "login", "Admin Sign In — PP Electrical")
 }
 
 func HandleLogin(w http.ResponseWriter, r *http.Request) {
@@ -244,7 +246,8 @@ func HandleLogin(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if !VerifyTurnstile(r) {
-		writeLoginError(w, r, http.StatusBadRequest, "Please complete the human verification check and try again.")
+		log.Println("Admin login blocked: Turnstile verification failed")
+		writeLoginError(w, r, "Please complete the human verification check and try again.")
 		return
 	}
 
@@ -255,7 +258,8 @@ func HandleLogin(w http.ResponseWriter, r *http.Request) {
 	err := database.DB.QueryRow("SELECT id, email, password_hash, full_name, role FROM users WHERE LOWER(email) = ?", email).
 		Scan(&user.ID, &user.Email, &user.PasswordHash, &user.FullName, &user.Role)
 	if err != nil || !database.CheckPassword(password, user.PasswordHash) {
-		writeLoginError(w, r, http.StatusUnauthorized, "Invalid email or password. Please try again.")
+		log.Println("Admin login failed: invalid credentials")
+		writeLoginError(w, r, "Invalid email or password. Please try again.")
 		return
 	}
 
@@ -281,4 +285,34 @@ func HandleLogout(w http.ResponseWriter, r *http.Request) {
 	}
 	ClearSessionCookie(w, r)
 	http.Redirect(w, r, "/shop", http.StatusSeeOther)
+}
+
+func HandleAdminSyncKeyElectric(w http.ResponseWriter, r *http.Request) {
+	if r.Method == http.MethodPost {
+		started := catalogsync.TriggerAsyncSync()
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		if started {
+			_, _ = w.Write([]byte(`<span style="color:#65c466;font-weight:700;">Sync started in background (0.5 RPS, +20% markup)...</span>`))
+		} else {
+			st := catalogsync.GetSyncStatus()
+			_, _ = fmt.Fprintf(w, `<span style="color:#fbbf24;font-weight:700;">Sync already running (page %d/%d, %d products)...</span>`, st.CurrentPage, st.TotalPages, st.ProductsSynced)
+		}
+		return
+	}
+
+	st := catalogsync.GetSyncStatus()
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	if st.Running {
+		_, _ = fmt.Fprintf(w, `<span style="color:#fbbf24;font-weight:700;">Running: page %d/%d (%d products, %d new images)</span>`, st.CurrentPage, st.TotalPages, st.ProductsSynced, st.ImagesSaved)
+		return
+	}
+	if st.LastError != "" {
+		_, _ = fmt.Fprintf(w, `<span style="color:#ff9b9b;">Last error: %s</span>`, st.LastError)
+		return
+	}
+	if !st.LastCompletedAt.IsZero() {
+		_, _ = fmt.Fprintf(w, `<span style="color:#65c466;">Last synced %s (%d products, %d new images)</span>`, st.LastCompletedAt.Format("2006-01-02 15:04"), st.ProductsSynced, st.ImagesSaved)
+		return
+	}
+	_, _ = w.Write([]byte(`<span style="color:var(--muted);">Idle — daily sync runs automatically when KEY_ELECTRIC_SYNC_ENABLED=true</span>`))
 }

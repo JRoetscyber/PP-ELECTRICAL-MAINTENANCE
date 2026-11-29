@@ -1,6 +1,8 @@
 package main
 
 import (
+	"context"
+	"flag"
 	"fmt"
 	"log"
 	"net"
@@ -15,6 +17,7 @@ import (
 
 	"p3_website/internal/database"
 	"p3_website/internal/handlers"
+	catalogsync "p3_website/internal/sync"
 	"p3_website/internal/templates"
 )
 
@@ -57,12 +60,16 @@ func csrfOriginMiddleware(next http.Handler) http.Handler {
 		if origin := r.Header.Get("Origin"); origin != "" {
 			u, err := url.Parse(origin)
 			if err != nil || !strings.EqualFold(u.Host, r.Host) {
+				// #nosec G706 -- diagnostic log for CSRF origin mismatch
+				log.Printf("CSRF blocked: origin=%q host=%q path=%s", origin, r.Host, r.URL.Path)
 				http.Error(w, "Forbidden: invalid origin", http.StatusForbidden)
 				return
 			}
 		} else if referer := r.Header.Get("Referer"); referer != "" {
 			u, err := url.Parse(referer)
 			if err != nil || !strings.EqualFold(u.Host, r.Host) {
+				// #nosec G706 -- diagnostic log for CSRF referer mismatch
+				log.Printf("CSRF blocked: referer=%q host=%q path=%s", referer, r.Host, r.URL.Path)
 				http.Error(w, "Forbidden: invalid referer", http.StatusForbidden)
 				return
 			}
@@ -142,6 +149,9 @@ func rateLimitLogin(rl *ipRateLimiter, next http.HandlerFunc) http.HandlerFunc {
 }
 
 func main() {
+	syncNow := flag.Bool("sync-keyelectric", false, "Run Key Electrical catalog sync once and exit")
+	flag.Parse()
+
 	port := resolvePort()
 
 	// 1. Initialize SQLite Database
@@ -152,6 +162,16 @@ func main() {
 	}
 	defer db.Close()
 	log.Printf("Connected to SQLite database at: %s", dbPath)
+
+	if *syncNow {
+		if err := catalogsync.RunKeyElectricSync(context.Background()); err != nil {
+			log.Fatalf("Key Electrical sync failed: %v", err)
+		}
+		return
+	}
+
+	// Start daily Key Electrical supplier sync if enabled via KEY_ELECTRIC_SYNC_ENABLED=true
+	catalogsync.StartDailyScheduler(context.Background())
 
 	// 2. Initialize HTML Templates
 	if err := templates.InitTemplates(); err != nil {
@@ -251,6 +271,7 @@ func main() {
 	mux.HandleFunc("/admin", handlers.RequireAdmin(handlers.HandleAdminDashboard))
 	mux.HandleFunc("/admin/products/save", handlers.RequireAdmin(handlers.HandleAdminSaveProduct))
 	mux.HandleFunc("/admin/products/delete", handlers.RequireAdmin(handlers.HandleAdminDeleteProduct))
+	mux.HandleFunc("/admin/sync-keyelectric", handlers.RequireAdmin(handlers.HandleAdminSyncKeyElectric))
 	mux.HandleFunc("/admin/orders", handlers.RequireAdmin(handlers.HandleAdminOrders))
 	mux.HandleFunc("/admin/orders/status", handlers.RequireAdmin(handlers.HandleAdminUpdateOrderStatus))
 	mux.HandleFunc("/admin/bookings", handlers.RequireAdmin(handlers.HandleAdminBookings))

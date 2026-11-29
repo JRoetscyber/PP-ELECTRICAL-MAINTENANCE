@@ -45,7 +45,7 @@ func GetShopProducts(category, search string) ([]database.Product, []string, err
 		args = append(args, searchParam, searchParam)
 	}
 
-	baseQuery += " ORDER BY id DESC"
+	baseQuery += " ORDER BY id DESC LIMIT 120"
 
 	rows, err := database.DB.Query(baseQuery, args...)
 	if err != nil {

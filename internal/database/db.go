@@ -236,8 +236,8 @@ func migrate(db *sql.DB) error {
 		}
 	}
 
-	// Safe check: Ensure slug column exists on products table
-	var hasSlug bool
+	// Safe check: Ensure slug and supplier sync columns exist on products table
+	existingCols := map[string]bool{}
 	infoRows, err := db.Query("PRAGMA table_info(products)")
 	if err == nil {
 		for infoRows.Next() {
@@ -246,17 +246,28 @@ func migrate(db *sql.DB) error {
 			var notnull, pk int
 			var dflt sql.NullString
 			if err := infoRows.Scan(&cid, &colName, &colType, &notnull, &dflt, &pk); err == nil {
-				if colName == "slug" {
-					hasSlug = true
-					break
-				}
+				existingCols[colName] = true
 			}
 		}
 		_ = infoRows.Close()
 	}
-	if !hasSlug {
-		_, _ = db.Exec("ALTER TABLE products ADD COLUMN slug TEXT")
+	productCols := []struct {
+		name string
+		ddl  string
+	}{
+		{"slug", "ALTER TABLE products ADD COLUMN slug TEXT"},
+		{"source", "ALTER TABLE products ADD COLUMN source TEXT DEFAULT ''"},
+		{"external_id", "ALTER TABLE products ADD COLUMN external_id TEXT DEFAULT ''"},
+		{"sku", "ALTER TABLE products ADD COLUMN sku TEXT DEFAULT ''"},
+		{"supplier_price", "ALTER TABLE products ADD COLUMN supplier_price REAL NOT NULL DEFAULT 0.0"},
+		{"synced_at", "ALTER TABLE products ADD COLUMN synced_at DATETIME"},
 	}
+	for _, c := range productCols {
+		if !existingCols[c.name] {
+			_, _ = db.Exec(c.ddl)
+		}
+	}
+	_, _ = db.Exec("CREATE INDEX IF NOT EXISTS idx_products_source_ext ON products(source, external_id)")
 
 	// Backfill any products missing a slug
 	pRows, err := db.Query("SELECT id, name FROM products WHERE slug IS NULL OR slug = ''")
