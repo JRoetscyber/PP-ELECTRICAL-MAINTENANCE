@@ -367,28 +367,48 @@ func seedDefaultData(db *sql.DB) error {
 		}
 	}
 
-	// Ensure Jonathan has an admin account synced with JONATHAN_ADMIN_PASSWORD when set
+	// Ensure Jonathan has an admin account synced with JONATHAN_ADMIN_PASSWORD when set.
+	// Login email defaults to Jroetscyber@gmail.com and can be overridden with JONATHAN_ADMIN_EMAIL.
+	jonEmail := strings.ToLower(strings.TrimSpace(os.Getenv("JONATHAN_ADMIN_EMAIL")))
+	if jonEmail == "" {
+		jonEmail = "jroetscyber@gmail.com"
+	}
 	jonPass := strings.TrimSpace(os.Getenv("JONATHAN_ADMIN_PASSWORD"))
+
 	var jonID int
-	jonErr := db.QueryRow("SELECT id FROM users WHERE LOWER(email) = 'jonathan@ppelectrical.local'").Scan(&jonID)
+	jonErr := db.QueryRow("SELECT id FROM users WHERE LOWER(email) = ?", jonEmail).Scan(&jonID)
+	if jonErr != nil {
+		// Migrate the legacy placeholder login to the real email, keeping the same account
+		var legacyID int
+		if err := db.QueryRow("SELECT id FROM users WHERE LOWER(email) = 'jonathan@ppelectrical.local'").Scan(&legacyID); err == nil {
+			if _, execErr := db.Exec("UPDATE users SET email = ? WHERE id = ?", jonEmail, legacyID); execErr != nil {
+				log.Printf("Warning: failed to migrate Jonathan admin email: %v", execErr)
+			} else {
+				jonID = legacyID
+				jonErr = nil
+				log.Println("Migrated Jonathan admin login to JONATHAN_ADMIN_EMAIL")
+			}
+		}
+	}
+
 	if jonPass != "" {
 		if jonErr == nil {
 			if _, execErr := db.Exec("UPDATE users SET password_hash = ?, role = 'admin' WHERE id = ?", HashPassword(jonPass), jonID); execErr != nil {
 				log.Printf("Warning: failed to sync Jonathan admin password: %v", execErr)
 			} else {
-				log.Println("Synced Jonathan admin account (jonathan@ppelectrical.local)")
+				log.Println("Synced Jonathan admin account")
 			}
 		} else {
 			if _, execErr := db.Exec(`INSERT INTO users (email, password_hash, full_name, role)
-				VALUES ('jonathan@ppelectrical.local', ?, 'Jonathan', 'admin')`, HashPassword(jonPass)); execErr != nil {
+				VALUES (?, ?, 'Jonathan', 'admin')`, jonEmail, HashPassword(jonPass)); execErr != nil {
 				log.Printf("Warning: failed to insert Jonathan admin account: %v", execErr)
 			} else {
-				log.Println("Seeded Jonathan admin account (jonathan@ppelectrical.local)")
+				log.Println("Seeded Jonathan admin account")
 			}
 		}
 	} else if jonErr != nil {
 		_, _ = db.Exec(`INSERT INTO users (email, password_hash, full_name, role)
-			VALUES ('jonathan@ppelectrical.local', ?, 'Jonathan', 'admin')`, HashPassword(randomInitialPassword()))
+			VALUES (?, ?, 'Jonathan', 'admin')`, jonEmail, HashPassword(randomInitialPassword()))
 		log.Println("JONATHAN_ADMIN_PASSWORD not set; generated random initial password for Jonathan")
 	}
 

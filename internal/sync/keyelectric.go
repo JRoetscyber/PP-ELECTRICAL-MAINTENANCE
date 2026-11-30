@@ -13,7 +13,6 @@ import (
 	"net/http"
 	"net/url"
 	"os"
-	"path/filepath"
 	"regexp"
 	"strconv"
 	"strings"
@@ -463,7 +462,7 @@ func runSyncInternal(ctx context.Context, withImages bool) error {
 		if ctx.Err() != nil {
 			return ctx.Err()
 		}
-		localWebPath, downloaded, imgErr := ensureProductImage(pi.id, pi.slug, pi.src, fetchWithBackoff)
+		localWebPath, downloaded, imgErr := ensureProductImage(pi.src, fetchWithBackoff)
 		if imgErr != nil {
 			log.Printf("Key Electrical image skip (id=%d): %v", pi.id, imgErr)
 			continue
@@ -481,74 +480,14 @@ func runSyncInternal(ctx context.Context, withImages bool) error {
 	}
 	updateSyncProgress(totalPages, totalPages, syncedCount, imagesSaved)
 
+	// Remove cached images no product references any more (replaced photos, legacy names) so the volume never fills up
+	if withImages && maxPages == 0 {
+		removed, keptBytes := cleanupOrphanImages()
+		log.Printf("Key Electrical image cleanup: removed %d unused files, %.1f MB kept", removed, float64(keptBytes)/(1024*1024))
+	}
+
 	log.Printf("Key Electrical catalog sync finished: %d products synced, %d new images saved", syncedCount, imagesSaved)
 	return nil
-}
-
-func ensureProductImage(id int, slug, srcURL string, fetchFn func(string) (*http.Response, error)) (string, bool, error) {
-	u, err := url.Parse(strings.TrimSpace(srcURL))
-	if err != nil {
-		return "", false, err
-	}
-	ext := strings.ToLower(filepath.Ext(u.Path))
-	switch ext {
-	case ".webp", ".jpg", ".jpeg", ".png":
-	default:
-		ext = ".jpg"
-	}
-
-	safeSlug := database.Slugify(slug)
-	if safeSlug == "" {
-		safeSlug = "item"
-	}
-	if len(safeSlug) > 60 {
-		safeSlug = safeSlug[:60]
-	}
-
-	filename := fmt.Sprintf("ke-%d-%s%s", id, safeSlug, ext)
-	diskPath := filepath.Clean(filepath.Join(imageRelDir, filename))
-	absBase, _ := filepath.Abs(imageRelDir)
-	absTarget, _ := filepath.Abs(diskPath)
-	if !strings.HasPrefix(absTarget, absBase+string(filepath.Separator)) {
-		return "", false, errors.New("invalid image path")
-	}
-
-	webPath := "/" + filepath.ToSlash(diskPath)
-
-	if info, statErr := os.Stat(diskPath); statErr == nil && info.Size() > 0 {
-		return webPath, false, nil
-	}
-
-	resp, err := fetchFn(srcURL)
-	if err != nil {
-		return "", false, err
-	}
-	defer resp.Body.Close()
-
-	if resp.StatusCode != http.StatusOK {
-		return "", false, fmt.Errorf("image status %d", resp.StatusCode)
-	}
-
-	// #nosec G304 -- diskPath is sanitized and prefix-checked against imageRelDir above
-	out, err := os.Create(diskPath)
-	if err != nil {
-		return "", false, err
-	}
-
-	written, copyErr := io.Copy(out, io.LimitReader(resp.Body, maxImageBytes))
-	closeErr := out.Close()
-	if copyErr != nil || closeErr != nil || written == 0 {
-		_ = os.Remove(diskPath)
-		if copyErr != nil {
-			return "", false, copyErr
-		}
-		if closeErr != nil {
-			return "", false, closeErr
-		}
-		return "", false, errors.New("empty image")
-	}
-
-	return webPath, true, nil
 }
 
 func upsertSyncedProduct(item wcProduct, markup float64, imgPath, imageURL string, syncTime time.Time) error {
