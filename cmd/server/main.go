@@ -129,11 +129,25 @@ func (rl *ipRateLimiter) allow(ip string) bool {
 }
 
 func clientIP(r *http.Request) string {
-	host, _, err := net.SplitHostPort(strings.TrimSpace(r.RemoteAddr))
-	if err == nil && host != "" {
-		return host
+	remote := r.RemoteAddr
+	if host, _, err := net.SplitHostPort(strings.TrimSpace(r.RemoteAddr)); err == nil && host != "" {
+		remote = host
 	}
-	return r.RemoteAddr
+
+	// Behind Cloudflare/nginx the TCP peer is a private proxy address, so every visitor would share
+	// one rate-limit bucket. Only trust forwarded headers when the direct peer is a private/loopback proxy.
+	if ip := net.ParseIP(remote); ip != nil && (ip.IsPrivate() || ip.IsLoopback()) {
+		if cf := strings.TrimSpace(r.Header.Get("CF-Connecting-IP")); cf != "" && net.ParseIP(cf) != nil {
+			return cf
+		}
+		if xff := strings.TrimSpace(r.Header.Get("X-Forwarded-For")); xff != "" {
+			first := strings.TrimSpace(strings.Split(xff, ",")[0])
+			if net.ParseIP(first) != nil {
+				return first
+			}
+		}
+	}
+	return remote
 }
 
 func rateLimitLogin(rl *ipRateLimiter, next http.HandlerFunc) http.HandlerFunc {
