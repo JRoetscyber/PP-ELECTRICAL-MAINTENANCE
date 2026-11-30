@@ -2,15 +2,15 @@
 <div class="wrap">
   <div class="title">
     <div>
-      <h1>Bookings & Appointments</h1>
-      <p>Schedule site visits, solar assessments, electrical inspections, DB consultations, or maintenance call-outs.</p>
+      <h1>{{cmsVal .CMS "bookings_title" "Bookings & Appointments"}}</h1>
+      <p>{{cmsVal .CMS "bookings_subtitle" "Schedule site visits, solar assessments, electrical inspections, DB consultations, or maintenance call-outs."}}</p>
     </div>
   </div>
 
   <div id="bookingResult"></div>
 
   <section class="panel form" style="max-width:760px;margin:auto;">
-    <h2>Schedule a Site Visit or Inspection</h2>
+    <h2>{{cmsVal .CMS "bookings_card_title" "Schedule a Site Visit or Inspection"}}</h2>
     <form hx-post="/bookings" hx-target="#bookingResult" hx-swap="innerHTML" hx-on::after-request="if(event.detail.successful) this.reset()">
       
       <div class="grid" style="grid-template-columns:1fr 1fr;gap:15px;">

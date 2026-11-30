@@ -118,6 +118,61 @@
 </header>
 
 <main>
+  {{if and (ne .ActiveNav "home") (ne .ActiveNav "login")}}
+  <nav class="siteBreadcrumbBar" aria-label="Breadcrumb">
+    <div class="wrap siteBreadcrumbInner">
+      <div class="siteCrumbTrail">
+        <a href="/">Home</a>
+        <span>/</span>
+        {{if or (eq .ActiveNav "admin") (eq .ActiveNav "admin-cms") (eq .ActiveNav "admin-orders") (eq .ActiveNav "admin-portfolio") (eq .ActiveNav "admin-bookings") (eq .ActiveNav "admin-db")}}
+          {{if eq .ActiveNav "admin"}}
+            <span class="siteCrumbCurrent">Admin Dashboard</span>
+          {{else}}
+            <a href="/admin">Admin Dashboard</a>
+            <span>/</span>
+            <span class="siteCrumbCurrent">
+              {{if eq .ActiveNav "admin-cms"}}Site Content &amp; CMS
+              {{else if eq .ActiveNav "admin-orders"}}EFT Orders
+              {{else if eq .ActiveNav "admin-portfolio"}}Portfolio &amp; Leads
+              {{else if eq .ActiveNav "admin-bookings"}}Bookings
+              {{else if eq .ActiveNav "admin-db"}}Custom DB Requests
+              {{else}}{{.Title}}{{end}}
+            </span>
+          {{end}}
+        {{else}}
+          <span class="siteCrumbCurrent">
+            {{if eq .ActiveNav "shop"}}Electrical Shop
+            {{else if eq .ActiveNav "about"}}About Us
+            {{else if eq .ActiveNav "bookings"}}Book Call-Out
+            {{else if eq .ActiveNav "custom-db"}}Custom DB Request
+            {{else if eq .ActiveNav "quotes"}}Quote Builder
+            {{else if eq .ActiveNav "invoices"}}Invoices &amp; Payments
+            {{else if eq .ActiveNav "portal"}}Customer Portal
+            {{else if eq .ActiveNav "portfolio"}}Portfolio
+            {{else if eq .ActiveNav "cart"}}Shopping Cart
+            {{else if eq .ActiveNav "cocs"}}COCs &amp; Documents
+            {{else}}{{.Title}}{{end}}
+          </span>
+        {{end}}
+      </div>
+
+      <div class="siteQuickJump">
+        {{if .IsAdmin}}
+          {{if eq .ActiveNav "admin-cms"}}
+            <a href="/admin" class="quickPill">← Back to Admin</a>
+          {{else}}
+            <a href="/admin/cms?page={{if eq .ActiveNav "admin"}}home{{else}}{{.ActiveNav}}{{end}}" class="quickPill editCms">Edit Page Text in CMS</a>
+          {{end}}
+        {{end}}
+        <a href="/shop" class="quickPill">Shop</a>
+        <a href="/quotes" class="quickPill">Get Quote</a>
+        <a href="/bookings" class="quickPill">Book Call-Out</a>
+        <a href="/custom-db" class="quickPill">Custom DB</a>
+        <a href="/portal" class="quickPill">Portal</a>
+      </div>
+    </div>
+  </nav>
+  {{end}}
   {{template "content" .}}
 </main>
 

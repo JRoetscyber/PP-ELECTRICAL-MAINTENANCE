@@ -8,7 +8,8 @@ import (
 )
 
 type CMSViewData struct {
-	Contents map[string]database.SiteContent
+	Contents   map[string]database.SiteContent
+	ActivePage string
 }
 
 func GetSiteContentsMap() map[string]database.SiteContent {
@@ -28,7 +29,11 @@ func GetSiteContentsMap() map[string]database.SiteContent {
 
 func HandleAdminCMS(w http.ResponseWriter, r *http.Request) {
 	contents := GetSiteContentsMap()
-	data := CMSViewData{Contents: contents}
+	page := strings.TrimSpace(strings.ToLower(r.URL.Query().Get("page")))
+	data := CMSViewData{
+		Contents:   contents,
+		ActivePage: page,
+	}
 
 	Render(w, r, "admin_cms.html", data, "admin-cms", "Content Management System (CMS) — Admin")
 }
@@ -129,6 +134,12 @@ func HandleAdminSaveCMS(w http.ResponseWriter, r *http.Request) {
 		"company_bio",
 		"footer_hours",
 		"footer_copyright",
+		// Shop, Bookings, Custom DB, Quotes & Portfolio Pages
+		"shop_badge", "shop_title", "shop_subtitle",
+		"bookings_title", "bookings_subtitle", "bookings_card_title",
+		"customdb_title", "customdb_subtitle", "customdb_notice",
+		"quotes_title", "quotes_subtitle",
+		"portfolio_badge", "portfolio_title", "portfolio_subtitle",
 	}
 	for _, k := range keys {
 		val := strings.TrimSpace(r.FormValue(k))

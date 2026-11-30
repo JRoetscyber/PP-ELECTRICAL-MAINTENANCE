@@ -358,12 +358,12 @@ table {
   font-size: var(--m-fs-sm);
 }
 
-/* Sticky mobile bottom bar — keeps actions clear of bottom ~24px gesture bar */
+/* Sticky mobile bottom bar — flush with device safe-area inset */
 .mobileBottomBar {
   padding-top: 0.375rem;
   padding-left: max(0.5rem, var(--sal));
   padding-right: max(0.5rem, var(--sar));
-  padding-bottom: calc(0.375rem + var(--m-gesture-clear));
+  padding-bottom: max(0.375rem, var(--sab));
   gap: 0.25rem;
   background-color: rgba(5, 8, 14, 0.96);
 }

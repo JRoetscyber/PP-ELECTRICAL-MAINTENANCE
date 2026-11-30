@@ -1610,9 +1610,11 @@ th {
   background: #070b12;
   border-right: 1px solid var(--line);
   padding: 20px 14px;
-  height: calc(100vh - 72px);
+  max-height: calc(100vh - 72px);
+  overflow-y: auto;
   position: sticky;
   top: 72px;
+  align-self: start;
 }
 .sidebar h4 {
   color: #778596;
@@ -1641,6 +1643,70 @@ th {
   color: white;
 }
 .sidebar .accent { color: var(--orange); }
+
+/* Site-wide Seamless Breadcrumb & Quick-Jump Bar */
+.siteBreadcrumbBar {
+  background: rgba(7, 11, 18, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 10px 0;
+}
+.siteBreadcrumbInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.siteCrumbTrail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.siteCrumbTrail a {
+  color: #93c5fd;
+  text-decoration: none;
+  font-weight: 600;
+}
+.siteCrumbTrail a:hover {
+  color: var(--orange);
+  text-decoration: underline;
+}
+.siteCrumbCurrent {
+  color: #f8fafc;
+  font-weight: 700;
+}
+.siteQuickJump {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.quickPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+.quickPill:hover {
+  border-color: var(--orange);
+  color: #fff;
+}
+.quickPill.editCms {
+  background: rgba(255, 126, 41, 0.16);
+  border-color: rgba(255, 126, 41, 0.5);
+  color: #fdba74;
+}
 
 /* Modals */
 .modal-overlay {

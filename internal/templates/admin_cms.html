@@ -35,8 +35,20 @@
     <div class="title">
       <div>
         <h1>Content Management System (CMS)</h1>
-        <p>Update site-wide announcements, hero banner, About page content, and marketing messages in real time.</p>
+        <p>Click any page pill below to edit the headings, paragraphs, and wording on that page in real time.</p>
       </div>
+    </div>
+
+    <div class="categoryPillBar" id="cmsPagePills" style="margin-bottom:18px;">
+      <button type="button" class="catPill active" data-page="all" onclick="selectCmsPage('all', this)">All Pages</button>
+      <button type="button" class="catPill" data-page="home" onclick="selectCmsPage('home', this)">Home</button>
+      <button type="button" class="catPill" data-page="about" onclick="selectCmsPage('about', this)">About</button>
+      <button type="button" class="catPill" data-page="shop" onclick="selectCmsPage('shop', this)">Shop</button>
+      <button type="button" class="catPill" data-page="bookings" onclick="selectCmsPage('bookings', this)">Bookings</button>
+      <button type="button" class="catPill" data-page="custom-db" onclick="selectCmsPage('custom-db', this)">Custom DB</button>
+      <button type="button" class="catPill" data-page="quotes" onclick="selectCmsPage('quotes', this)">Quotes</button>
+      <button type="button" class="catPill" data-page="portfolio" onclick="selectCmsPage('portfolio', this)">Portfolio</button>
+      <button type="button" class="catPill" data-page="global" onclick="selectCmsPage('global', this)">Header &amp; Footer</button>
     </div>
 
     <div id="cmsFeedback"></div>
@@ -44,7 +56,7 @@
     <form enctype="multipart/form-data" hx-post="/admin/cms/save" hx-encoding="multipart/form-data" hx-target="#cmsFeedback" hx-swap="innerHTML">
       <div class="grid" style="grid-template-columns:1fr 1fr;gap:24px;">
         
-        <section class="panel form">
+        <section class="panel form" data-cms-page="global">
           <h2>Header, Contact &amp; Footer</h2>
           
           <label>Header Announcement Bar</label>
@@ -72,8 +84,11 @@
           <input type="text" name="footer_copyright" value="{{cmsVal .Data.Contents "footer_copyright" "© 2026 PP Electrical & Maintenance. All rights reserved. SANS 10142-1 Certified Electricians."}}">
         </section>
 
-        <section class="panel form">
-          <h2>Hero Banner &amp; Lead Funnel</h2>
+        <section class="panel form" data-cms-page="home">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <h2 style="margin:0;">Hero Banner &amp; Lead Funnel</h2>
+            <a href="/" class="quickPill">View Home ↗</a>
+          </div>
 
           <label>Hero Top Badge</label>
           <input type="text" name="hero_badge" value="{{cmsVal .Data.Contents "hero_badge" "LICENSED & CERTIFIED SANS 10142-1 ELECTRICAL SERVICES"}}">
@@ -119,8 +134,11 @@
       </div>
 
       <!-- Dedicated About Page & Section Card -->
-      <section class="panel form" style="margin-top:24px;">
-        <h2>About Page &amp; Section</h2>
+      <section class="panel form" data-cms-page="about" style="margin-top:24px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+          <h2 style="margin:0;">About Page &amp; Section</h2>
+          <a href="/about" class="quickPill">View About ↗</a>
+        </div>
         <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px;">
           <div>
             <label>About Title</label>
@@ -157,7 +175,7 @@
       </section>
 
       <!-- Full Page Copy Editor (Services, Stats, Testimonials, Areas) -->
-      <details class="panel form" style="margin-top:20px;">
+      <details class="panel form" data-cms-page="home" style="margin-top:20px;">
         <summary style="cursor:pointer;font-weight:800;font-size:16px;color:white;">Hero Feature Cards &amp; Services Section Copy</summary>
         <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px;margin-top:16px;">
           <div>
@@ -192,7 +210,7 @@
         </div>
       </details>
 
-      <details class="panel form" style="margin-top:16px;">
+      <details class="panel form" data-cms-page="home" style="margin-top:16px;">
         <summary style="cursor:pointer;font-weight:800;font-size:16px;color:white;">Why Choose Us, Stats, Shop/Projects Headers &amp; Areas</summary>
         <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px;margin-top:16px;">
           <div>
@@ -218,7 +236,7 @@
         </div>
       </details>
 
-      <details class="panel form" style="margin-top:16px;">
+      <details class="panel form" data-cms-page="home" style="margin-top:16px;">
         <summary style="cursor:pointer;font-weight:800;font-size:16px;color:white;">Client Testimonials Copy</summary>
         <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px;margin-top:16px;">
           <div>
@@ -237,6 +255,69 @@
         </div>
       </details>
 
+      <section class="panel form" data-cms-page="shop" style="margin-top:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+          <h2 style="margin:0;">Shop Page Copy</h2>
+          <a href="/shop" class="quickPill">View Shop ↗</a>
+        </div>
+        <label>Shop Top Badge</label>
+        <input type="text" name="shop_badge" value="{{cmsVal .Data.Contents "shop_badge" "TESTED SABS & SANS 10142-1 ELECTRICAL EQUIPMENT"}}">
+        <label>Shop Page Headline</label>
+        <input type="text" name="shop_title" value="{{cmsVal .Data.Contents "shop_title" "Electrical & Automation Equipment"}}">
+        <label>Shop Page Paragraph</label>
+        <textarea name="shop_subtitle" style="min-height:65px;">{{cmsVal .Data.Contents "shop_subtitle" "Industrial-grade circuit protection, distribution board switchgear, pure sine wave hybrid inverters, and lithium energy storage backed by certified electrical engineers."}}</textarea>
+      </section>
+
+      <section class="panel form" data-cms-page="bookings" style="margin-top:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+          <h2 style="margin:0;">Bookings Page Copy</h2>
+          <a href="/bookings" class="quickPill">View Bookings ↗</a>
+        </div>
+        <label>Bookings Page Headline</label>
+        <input type="text" name="bookings_title" value="{{cmsVal .Data.Contents "bookings_title" "Bookings & Appointments"}}">
+        <label>Bookings Intro Paragraph</label>
+        <textarea name="bookings_subtitle" style="min-height:65px;">{{cmsVal .Data.Contents "bookings_subtitle" "Schedule site visits, solar assessments, electrical inspections, DB consultations, or maintenance call-outs."}}</textarea>
+        <label>Booking Form Card Title</label>
+        <input type="text" name="bookings_card_title" value="{{cmsVal .Data.Contents "bookings_card_title" "Schedule a Site Visit or Inspection"}}">
+      </section>
+
+      <section class="panel form" data-cms-page="custom-db" style="margin-top:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+          <h2 style="margin:0;">Custom DB Request Page Copy</h2>
+          <a href="/custom-db" class="quickPill">View Custom DB ↗</a>
+        </div>
+        <label>Custom DB Page Headline</label>
+        <input type="text" name="customdb_title" value="{{cmsVal .Data.Contents "customdb_title" "Custom DB & Electrical Board Request"}}">
+        <label>Custom DB Intro Paragraph</label>
+        <textarea name="customdb_subtitle" style="min-height:65px;">{{cmsVal .Data.Contents "customdb_subtitle" "Tell PP Electrical & Maintenance what you need. For specialist and large projects, submit drawings and specifications for a formal quotation."}}</textarea>
+        <label>Custom DB Notice Paragraph</label>
+        <textarea name="customdb_notice" style="min-height:65px;">{{cmsVal .Data.Contents "customdb_notice" "4-way, 12-way, 100-way, 1000-way or a completely custom board. Single-phase, three-phase, AC, DC, automation and specialist industrial applications can all be submitted for review."}}</textarea>
+      </section>
+
+      <section class="panel form" data-cms-page="quotes" style="margin-top:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+          <h2 style="margin:0;">Quotes Page Copy</h2>
+          <a href="/quotes" class="quickPill">View Quotes ↗</a>
+        </div>
+        <label>Quotes Page Headline</label>
+        <input type="text" name="quotes_title" value="{{cmsVal .Data.Contents "quotes_title" "Universal Quote Builder"}}">
+        <label>Quotes Intro Paragraph</label>
+        <textarea name="quotes_subtitle" style="min-height:65px;">{{cmsVal .Data.Contents "quotes_subtitle" "Instant quoting for solar, electrical installations, lighting, custom DBs, automation, and industrial maintenance."}}</textarea>
+      </section>
+
+      <section class="panel form" data-cms-page="portfolio" style="margin-top:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+          <h2 style="margin:0;">Portfolio Page Copy</h2>
+          <a href="/portfolio" class="quickPill">View Portfolio ↗</a>
+        </div>
+        <label>Portfolio Top Badge</label>
+        <input type="text" name="portfolio_badge" value="{{cmsVal .Data.Contents "portfolio_badge" "VERIFIED CASE STUDIES & CLIENT INSTALLATIONS"}}">
+        <label>Portfolio Page Headline</label>
+        <input type="text" name="portfolio_title" value="{{cmsVal .Data.Contents "portfolio_title" "Completed Electrical & Solar Projects"}}">
+        <label>Portfolio Intro Paragraph</label>
+        <textarea name="portfolio_subtitle" style="min-height:65px;">{{cmsVal .Data.Contents "portfolio_subtitle" "From custom 48-way commercial distribution boards and 10kW off-grid solar systems to factory PLC automation lines, inspect our code-compliant engineering work across South Africa."}}</textarea>
+      </section>
+
       <div style="margin-top:20px;">
         <button type="submit" class="btn orange" style="padding:14px 28px;font-size:16px;">
           <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Save &amp; Publish Content Updates
@@ -247,6 +328,23 @@
 </div>
 
 <script>
+function selectCmsPage(page, btn) {
+  document.querySelectorAll('#cmsPagePills .catPill').forEach(function(el) {
+    el.classList.toggle('active', el.dataset.page === page);
+  });
+  document.querySelectorAll('[data-cms-page]').forEach(function(sec) {
+    var match = (page === 'all' || sec.dataset.cmsPage === page);
+    sec.style.display = match ? '' : 'none';
+    if (match && page !== 'all' && sec.tagName === 'DETAILS') {
+      sec.open = true;
+    }
+  });
+}
+(function() {
+  var initial = "{{.Data.ActivePage}}" || "all";
+  var btn = document.querySelector('#cmsPagePills .catPill[data-page="' + initial + '"]');
+  if (btn) selectCmsPage(initial, btn);
+})();
 function previewCmsImg(input, imgId) {
   const img = document.getElementById(imgId);
   if (input.files && input.files[0] && img) {
