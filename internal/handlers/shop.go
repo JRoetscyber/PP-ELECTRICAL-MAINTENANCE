@@ -3,8 +3,6 @@ package handlers
 import (
 	"database/sql"
 	"net/http"
-	"os"
-	"path/filepath"
 	"strconv"
 	"strings"
 
@@ -130,7 +128,7 @@ func GetShopProductsFiltered(f ShopFilter, page, perPage int) ([]database.Produc
 
 	offset := (page - 1) * perPage
 	queryArgs := append(append([]interface{}{}, args...), perPage, offset)
-	baseQuery := "SELECT id, COALESCE(slug, ''), name, category, price, stock, description, symbol, COALESCE(image_path, ''), COALESCE(image_url, '') FROM products" +
+	baseQuery := "SELECT id, COALESCE(slug, ''), name, category, price, stock, description, symbol, COALESCE(image_path, '') FROM products" +
 		whereClause + orderBy + " LIMIT ? OFFSET ?"
 
 	rows, err := database.DB.Query(baseQuery, queryArgs...)
@@ -142,39 +140,21 @@ func GetShopProductsFiltered(f ShopFilter, page, perPage int) ([]database.Produc
 	var products []database.Product
 	for rows.Next() {
 		var p database.Product
-		var img, imgURL, slugStr sql.NullString
-		if err := rows.Scan(&p.ID, &slugStr, &p.Name, &p.Category, &p.Price, &p.Stock, &p.Description, &p.Symbol, &img, &imgURL); err == nil {
+		var img, slugStr sql.NullString
+		if err := rows.Scan(&p.ID, &slugStr, &p.Name, &p.Category, &p.Price, &p.Stock, &p.Description, &p.Symbol, &img); err == nil {
 			if slugStr.Valid && slugStr.String != "" {
 				p.Slug = slugStr.String
 			} else {
 				p.Slug = database.Slugify(p.Name)
 			}
-			p.ImagePath = resolveProductImage(img.String, imgURL.String)
+			if img.Valid {
+				p.ImagePath = img.String
+			}
 			products = append(products, p)
 		}
 	}
 
 	return products, categories, totalCount, nil
-}
-
-// resolveProductImage returns the local cached image when it exists on disk,
-// otherwise falls back to the supplier image URL so the shop never shows broken images
-// while the background image sync is still downloading files.
-func resolveProductImage(localPath, remoteURL string) string {
-	localPath = strings.TrimSpace(localPath)
-	remoteURL = strings.TrimSpace(remoteURL)
-	if localPath == "" {
-		return remoteURL
-	}
-	if strings.HasPrefix(localPath, "/uploads/") {
-		diskPath := filepath.FromSlash(strings.TrimPrefix(localPath, "/"))
-		if info, err := os.Stat(diskPath); err != nil || info.Size() == 0 {
-			if remoteURL != "" {
-				return remoteURL
-			}
-		}
-	}
-	return localPath
 }
 
 func GetShopProducts(category, search string) ([]database.Product, []string, error) {
@@ -252,12 +232,12 @@ func HandleProductDetail(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var p database.Product
-	var img, imgURL, slugStr sql.NullString
-	query := `SELECT id, COALESCE(slug, ''), name, category, price, stock, description, symbol, COALESCE(image_path, ''), COALESCE(image_url, '') 
+	var img, slugStr sql.NullString
+	query := `SELECT id, COALESCE(slug, ''), name, category, price, stock, description, symbol, COALESCE(image_path, '') 
 	          FROM products WHERE slug = ? OR id = ? LIMIT 1`
 	id := ParseInt(slug, 0)
 	err := database.DB.QueryRow(query, slug, id).Scan(
-		&p.ID, &slugStr, &p.Name, &p.Category, &p.Price, &p.Stock, &p.Description, &p.Symbol, &img, &imgURL,
+		&p.ID, &slugStr, &p.Name, &p.Category, &p.Price, &p.Stock, &p.Description, &p.Symbol, &img,
 	)
 	if err != nil {
 		http.NotFound(w, r)
@@ -268,24 +248,28 @@ func HandleProductDetail(w http.ResponseWriter, r *http.Request) {
 	} else {
 		p.Slug = database.Slugify(p.Name)
 	}
-	p.ImagePath = resolveProductImage(img.String, imgURL.String)
+	if img.Valid {
+		p.ImagePath = img.String
+	}
 
 	// Fetch related products in the same category
-	relRows, err := database.DB.Query(`SELECT id, COALESCE(slug, ''), name, category, price, stock, description, symbol, COALESCE(image_path, ''), COALESCE(image_url, '') 
+	relRows, err := database.DB.Query(`SELECT id, COALESCE(slug, ''), name, category, price, stock, description, symbol, COALESCE(image_path, '') 
 		FROM products WHERE category = ? AND id != ? LIMIT 3`, p.Category, p.ID)
 	var related []database.Product
 	if err == nil {
 		defer relRows.Close()
 		for relRows.Next() {
 			var rp database.Product
-			var rImg, rImgURL, rSlug sql.NullString
-			if err := relRows.Scan(&rp.ID, &rSlug, &rp.Name, &rp.Category, &rp.Price, &rp.Stock, &rp.Description, &rp.Symbol, &rImg, &rImgURL); err == nil {
+			var rImg, rSlug sql.NullString
+			if err := relRows.Scan(&rp.ID, &rSlug, &rp.Name, &rp.Category, &rp.Price, &rp.Stock, &rp.Description, &rp.Symbol, &rImg); err == nil {
 				if rSlug.Valid && rSlug.String != "" {
 					rp.Slug = rSlug.String
 				} else {
 					rp.Slug = database.Slugify(rp.Name)
 				}
-				rp.ImagePath = resolveProductImage(rImg.String, rImgURL.String)
+				if rImg.Valid {
+					rp.ImagePath = rImg.String
+				}
 				related = append(related, rp)
 			}
 		}

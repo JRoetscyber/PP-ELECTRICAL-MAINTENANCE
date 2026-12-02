@@ -44,25 +44,6 @@
       <b>Capitec EFT Configured:</b> Bank details are automatically populated on quotes, invoices, and shop checkouts. Data is safely persisted in an embedded SQLite database.
     </div>
 
-    <div class="panel" style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-      <div>
-        <div style="font-weight:800;font-size:15px;">Key Electrical Supplier Sync (+20% Markup)</div>
-        <div id="keyElectricSyncStatus" style="font-size:13px;color:var(--muted);margin-top:4px;">
-          {{if .Data.SyncStatus.Running}}
-            Running: page {{.Data.SyncStatus.CurrentPage}}/{{.Data.SyncStatus.TotalPages}} ({{.Data.SyncStatus.ProductsSynced}} products)
-          {{else if not .Data.SyncStatus.LastCompletedAt.IsZero}}
-            Last synced {{.Data.SyncStatus.LastCompletedAt.Format "2006-01-02 15:04"}} ({{.Data.SyncStatus.ProductsSynced}} products)
-          {{else}}
-            Weekly sync runs every Sunday at 23:00 (UTC+2) when <code>KEY_ELECTRIC_SYNC_ENABLED=true</code> (0.5 RPS, local image cache)
-          {{end}}
-        </div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <button type="button" class="btn dark sm" hx-get="/admin/sync-keyelectric" hx-target="#keyElectricSyncStatus" hx-swap="innerHTML">Refresh Status</button>
-        <button type="button" class="btn orange sm" hx-post="/admin/sync-keyelectric" hx-target="#keyElectricSyncStatus" hx-swap="innerHTML">Sync Key Electrical Now</button>
-      </div>
-    </div>
-
     <div class="cards" style="grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));">
       <div class="stat"><small>Products</small><strong>{{.Data.StatProducts}}</strong></div>
       <div class="stat"><small>Categories</small><strong>{{.Data.StatCats}}</strong></div>

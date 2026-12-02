@@ -1,8 +1,6 @@
 package main
 
 import (
-	"context"
-	"flag"
 	"fmt"
 	"log"
 	"net"
@@ -17,7 +15,6 @@ import (
 
 	"p3_website/internal/database"
 	"p3_website/internal/handlers"
-	catalogsync "p3_website/internal/sync"
 	"p3_website/internal/templates"
 )
 
@@ -163,9 +160,6 @@ func rateLimitLogin(rl *ipRateLimiter, next http.HandlerFunc) http.HandlerFunc {
 }
 
 func main() {
-	syncNow := flag.Bool("sync-keyelectric", false, "Run Key Electrical catalog sync once and exit")
-	flag.Parse()
-
 	port := resolvePort()
 
 	// 1. Initialize SQLite Database
@@ -176,17 +170,6 @@ func main() {
 	}
 	defer db.Close()
 	log.Printf("Connected to SQLite database at: %s", dbPath)
-
-	if *syncNow {
-		if err := catalogsync.RunKeyElectricSync(context.Background()); err != nil {
-			log.Fatalf("Key Electrical sync failed: %v", err)
-		}
-		return
-	}
-
-	// Start daily Key Electrical supplier sync if enabled via KEY_ELECTRIC_SYNC_ENABLED=true
-	catalogsync.StartDailyScheduler(context.Background())
-	catalogsync.StartImageURLBackfill(context.Background())
 
 	// 2. Initialize HTML Templates
 	if err := templates.InitTemplates(); err != nil {
@@ -286,7 +269,6 @@ func main() {
 	mux.HandleFunc("/admin", handlers.RequireAdmin(handlers.HandleAdminDashboard))
 	mux.HandleFunc("/admin/products/save", handlers.RequireAdmin(handlers.HandleAdminSaveProduct))
 	mux.HandleFunc("/admin/products/delete", handlers.RequireAdmin(handlers.HandleAdminDeleteProduct))
-	mux.HandleFunc("/admin/sync-keyelectric", handlers.RequireAdmin(handlers.HandleAdminSyncKeyElectric))
 	mux.HandleFunc("/admin/orders", handlers.RequireAdmin(handlers.HandleAdminOrders))
 	mux.HandleFunc("/admin/orders/status", handlers.RequireAdmin(handlers.HandleAdminUpdateOrderStatus))
 	mux.HandleFunc("/admin/bookings", handlers.RequireAdmin(handlers.HandleAdminBookings))

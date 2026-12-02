@@ -251,27 +251,41 @@ func migrate(db *sql.DB) error {
 		}
 		_ = infoRows.Close()
 	}
-	productCols := []struct {
-		name string
-		ddl  string
-	}{
-		{"slug", "ALTER TABLE products ADD COLUMN slug TEXT"},
-		{"source", "ALTER TABLE products ADD COLUMN source TEXT DEFAULT ''"},
-		{"external_id", "ALTER TABLE products ADD COLUMN external_id TEXT DEFAULT ''"},
-		{"sku", "ALTER TABLE products ADD COLUMN sku TEXT DEFAULT ''"},
-		{"image_url", "ALTER TABLE products ADD COLUMN image_url TEXT DEFAULT ''"},
-		{"supplier_price", "ALTER TABLE products ADD COLUMN supplier_price REAL NOT NULL DEFAULT 0.0"},
-		{"synced_at", "ALTER TABLE products ADD COLUMN synced_at DATETIME"},
+	if !existingCols["slug"] {
+		_, _ = db.Exec("ALTER TABLE products ADD COLUMN slug TEXT")
 	}
-	for _, c := range productCols {
-		if !existingCols[c.name] {
-			_, _ = db.Exec(c.ddl)
-		}
-	}
-	_, _ = db.Exec("CREATE INDEX IF NOT EXISTS idx_products_source_ext ON products(source, external_id)")
 	_, _ = db.Exec("CREATE INDEX IF NOT EXISTS idx_products_category ON products(category)")
 	_, _ = db.Exec("CREATE INDEX IF NOT EXISTS idx_products_stock ON products(stock)")
-	_, _ = db.Exec("UPDATE products SET image_path = REPLACE(image_path, '/static/uploads/products/keyelectric/', '/uploads/products/keyelectric/') WHERE image_path LIKE '/static/uploads/products/keyelectric/%'")
+
+	// Remove all Key Electrical synced products and cached images from existing deployments
+	var removedKE int64
+	if res, delErr := db.Exec("DELETE FROM products WHERE slug LIKE '%-ke-%' OR image_path LIKE '%keyelectric%'"); delErr == nil {
+		n, _ := res.RowsAffected()
+		removedKE += n
+	}
+	if existingCols["source"] {
+		if res, delErr := db.Exec("DELETE FROM products WHERE source = 'keyelectric'"); delErr == nil {
+			n, _ := res.RowsAffected()
+			removedKE += n
+		}
+	}
+	if existingCols["external_id"] {
+		if res, delErr := db.Exec("DELETE FROM products WHERE external_id LIKE 'ke-%'"); delErr == nil {
+			n, _ := res.RowsAffected()
+			removedKE += n
+		}
+	}
+	if existingCols["image_url"] {
+		if res, delErr := db.Exec("DELETE FROM products WHERE image_url LIKE '%keyelectric%'"); delErr == nil {
+			n, _ := res.RowsAffected()
+			removedKE += n
+		}
+	}
+	if removedKE > 0 {
+		log.Printf("Removed %d Key Electrical products from catalog", removedKE)
+	}
+	_ = os.RemoveAll("uploads/products/keyelectric")
+	_ = os.RemoveAll("static/uploads/products/keyelectric")
 
 	// Backfill any products missing a slug
 	pRows, err := db.Query("SELECT id, name FROM products WHERE slug IS NULL OR slug = ''")

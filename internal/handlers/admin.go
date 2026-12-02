@@ -2,14 +2,12 @@ package handlers
 
 import (
 	"database/sql"
-	"fmt"
 	"log"
 	"net/http"
 	"strings"
 	"time"
 
 	"p3_website/internal/database"
-	catalogsync "p3_website/internal/sync"
 )
 
 type AdminDashboardData struct {
@@ -25,7 +23,6 @@ type AdminDashboardData struct {
 	StatCOCs      int
 	StatOrders    int
 	StatPortfolio int
-	SyncStatus    catalogsync.SyncStatus
 }
 
 func HandleAdminDashboard(w http.ResponseWriter, r *http.Request) {
@@ -39,7 +36,6 @@ func HandleAdminDashboard(w http.ResponseWriter, r *http.Request) {
 		Products:   products,
 		Categories: categories,
 		StatCats:   len(categories),
-		SyncStatus: catalogsync.GetSyncStatus(),
 	}
 
 	_ = database.DB.QueryRow("SELECT COUNT(*), COALESCE(SUM(stock), 0) FROM products").Scan(&data.StatProducts, &data.StatStock)
@@ -290,34 +286,4 @@ func HandleLogout(w http.ResponseWriter, r *http.Request) {
 	}
 	ClearSessionCookie(w, r)
 	http.Redirect(w, r, "/shop", http.StatusSeeOther)
-}
-
-func HandleAdminSyncKeyElectric(w http.ResponseWriter, r *http.Request) {
-	if r.Method == http.MethodPost {
-		started := catalogsync.TriggerAsyncSync()
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		if started {
-			_, _ = w.Write([]byte(`<span style="color:#65c466;font-weight:700;">Sync started in background (0.5 RPS, +20% markup)...</span>`))
-		} else {
-			st := catalogsync.GetSyncStatus()
-			_, _ = fmt.Fprintf(w, `<span style="color:#fbbf24;font-weight:700;">Sync already running (page %d/%d, %d products)...</span>`, st.CurrentPage, st.TotalPages, st.ProductsSynced)
-		}
-		return
-	}
-
-	st := catalogsync.GetSyncStatus()
-	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	if st.Running {
-		_, _ = fmt.Fprintf(w, `<span style="color:#fbbf24;font-weight:700;">Running: page %d/%d (%d products, %d new images)</span>`, st.CurrentPage, st.TotalPages, st.ProductsSynced, st.ImagesSaved)
-		return
-	}
-	if st.LastError != "" {
-		_, _ = fmt.Fprintf(w, `<span style="color:#ff9b9b;">Last error: %s</span>`, st.LastError)
-		return
-	}
-	if !st.LastCompletedAt.IsZero() {
-		_, _ = fmt.Fprintf(w, `<span style="color:#65c466;">Last synced %s (%d products, %d new images)</span>`, st.LastCompletedAt.Format("2006-01-02 15:04"), st.ProductsSynced, st.ImagesSaved)
-		return
-	}
-	_, _ = w.Write([]byte(`<span style="color:var(--muted);">Idle — weekly sync runs every Sunday at 23:00 (UTC+2) when KEY_ELECTRIC_SYNC_ENABLED=true</span>`))
 }
